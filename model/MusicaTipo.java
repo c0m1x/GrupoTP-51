@@ -1,5 +1,5 @@
+import java.io.Serializable;
 
-
-public enum  MusicaTipo {
+public enum  MusicaTipo implements Serializable{
     //subClass -> Multimedia e Explícita
 }
