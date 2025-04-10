@@ -18,6 +18,13 @@ public class Utilizador {
         this.pontos = pontos;
     }
 
+    public Utilizador (Utilizador umUtilizador){
+        this.nome = getNome();
+        this.email = getEmail();
+        this.morada = getMorada();
+        this.pontos = getPontos();
+    }
+
     public String getNome() {
         return nome;
     }

@@ -36,6 +36,18 @@ public class Musica {
         this.tipo = tipo;
     }
 
+    public Musica (Musica umaMusica){
+        this.nome = getNome();
+        this.interprete = getInterprete();
+        this.nomeEditora = getNomeEditora();
+        this.letra = getLetra();
+        this.notasMusicais = getNotasMusicais();
+        this.genero = getGenero();
+        this.duracao = getDuracao();
+        this.id = getId();
+        this.tipo = getTipo();
+    }
+
     public void setNome(String nome) {
         this.nome = nome;
     }
