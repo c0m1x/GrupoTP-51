@@ -14,6 +14,11 @@ public class Playlist {
         this.musicas = musicas;
     }
 
+    public Playlist ( Playlist umPlaylist){
+        this.nome = getNome();
+        this.musicas = getMusicas();
+    }
+
     public String getNome() {
         return nome;
     }
@@ -23,13 +28,38 @@ public class Playlist {
     }
 
     public List<Musica> getMusicas() {
-        return musicas;
+        List<Musica> res = new ArrayList<>();
+        for(Musica m : this.musicas) {
+            res.add(m.clone());
+        }
+        return res;
     }
 
     public void setMusicas(List<Musica> musicas) {
-        this.musicas = musicas;
+        this.musicas = new ArrayList<>();
+        for(Musica m : musicas) {
+            this.musicas.add(m.clone());
+        }
     }
 
+    public Playlist clone(){
+        return new Playlist(this);
+    }
+
+    public boolean equals(Object o) {
+        if (o == this) return true;
+        if (o == null || o.getClass() != this.getClass()) return false;
+        Playlist p = (Playlist) o;
+        return this.nome.equals(p.getNome()) &&
+               this.musicas.equals(p.getMusicas());
+    }
+
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Nome da Playlist: ").append(this.nome).append("\n");
+        sb.append(this.musicas.toString());
+        return sb.toString();
+    }
 
 }
 
