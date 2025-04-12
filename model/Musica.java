@@ -119,5 +119,35 @@ public class Musica {
     public String getNome() {
         return nome;
     }
+
+    public Musica clone(){
+        return new Musica(this);
+    }
+
+    public boolean equals(Object o) {
+        if(o==this) return true;
+        if(o==null || o.getClass() != this.getClass()) return false;
+        Musica m = (Musica)o;
+        return this.nome.equals(m.getNome()) && this.interprete.equals(m.getInterprete()) && 
+               this.nomeEditora.equals(m.getNomeEditora()) && this.letra.equals(m.getLetra()) &&
+               this.notasMusicais.equals(m.getNotasMusicais()) && this.genero.equals(m.getGenero()) && 
+               duracao == m.getDuracao() && this.id.equals(m.getId()) &&
+               this.tipo.equals(m.getTipo()); 
+    }
+    
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Nome : ").append(this.nome).append("\n");
+        sb.append("Intérprete: ").append(this.interprete).append("\n");
+        sb.append("Nome Editora: ").append(this.nomeEditora).append("\n");
+        sb.append("Letra: ").append(this.letra).append("\n");
+        sb.append("Notas Musicais: ").append(this.notasMusicais).append("\n");
+        sb.append("Género: ").append(this.genero).append("\n");
+        sb.append("Duração: ").append(this.duracao).append("\n");
+        sb.append("Id: ").append(this.id).append("\n");
+        sb.append("Tipo: ").append(this.tipo).append("\n");
+        return sb.toString();
+    }
+
 }
 

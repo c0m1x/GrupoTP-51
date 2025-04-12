@@ -28,14 +28,41 @@ public class Album {
     }
 
     public List<Musica> getMusicas() {
-        return musicas;
+        List<Musica> res = new ArrayList<>();
+        for(Musica m : this.musicas) {
+            res.add(m.clone());
+        }
+        return res;
     }
 
     public void setMusicas(List<Musica> musicas) {
-        this.musicas = musicas;
+        this.musicas = new ArrayList<>();
+        for(Musica m : musicas) {
+            this.musicas.add(m.clone());
+        }
     }
 
-    
+    public Album clone(){
+        return new Album(this);
+    }
+
+
+    public boolean equals(Object o) {
+        if (o == this) return true;
+        if (o == null || o.getClass() != this.getClass()) return false;
+        Album a = (Album) o;
+        return this.nome.equals(a.getNome()) &&
+               this.musicas.equals(a.getMusicas());
+    }
+
+
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Nome do Álbum: ").append(this.nome).append("\n");
+        sb.append(this.musicas.toString());
+        return sb.toString();
+    }
+
 }
 
 
