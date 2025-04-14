@@ -9,7 +9,6 @@ public class Musica {
     private String genero;
     private Double duracao;
     private String id;
-    private MusicaTipo tipo;
 
 
     public Musica() {
@@ -19,12 +18,11 @@ public class Musica {
         this.letra = "";
         this.notasMusicais = "";
         this.genero = "";
-        this.duracao = null;
+        this.duracao = 0.0;
         this.id = "";
-        this.tipo = null;
     }
 
-    public Musica(String nome, String interprete, String nomeEditora, String letra, String notasMusicais, String genero, Double duracao, String id, MusicaTipo tipo) {
+    public Musica(String nome, String interprete, String nomeEditora, String letra, String notasMusicais, String genero, Double duracao, String id) {
         this.nome = nome;
         this.interprete = interprete;
         this.nomeEditora = nomeEditora;
@@ -33,19 +31,17 @@ public class Musica {
         this.genero = genero;
         this.duracao = duracao;
         this.id = id;
-        this.tipo = tipo;
     }
 
     public Musica (Musica umaMusica){
-        this.nome = getNome();
-        this.interprete = getInterprete();
-        this.nomeEditora = getNomeEditora();
-        this.letra = getLetra();
-        this.notasMusicais = getNotasMusicais();
-        this.genero = getGenero();
-        this.duracao = getDuracao();
-        this.id = getId();
-        this.tipo = getTipo();
+        this.nome = umaMusica.getNome();
+        this.interprete = umaMusica.getInterprete();
+        this.nomeEditora = umaMusica.getNomeEditora();
+        this.letra = umaMusica.getLetra();
+        this.notasMusicais = umaMusica.getNotasMusicais();
+        this.genero = umaMusica.getGenero();
+        this.duracao = umaMusica.getDuracao();
+        this.id = umaMusica.getId();
     }
 
     public void setNome(String nome) {
@@ -78,14 +74,6 @@ public class Musica {
 
     public void setId(String id) {
         this.id = id;
-    }
-
-    public void setTipo(MusicaTipo tipo) {
-        this.tipo = tipo;
-    }
-
-    public MusicaTipo getTipo() {
-        return tipo;
     }
 
     public String getId() {
@@ -131,8 +119,7 @@ public class Musica {
         return this.nome.equals(m.getNome()) && this.interprete.equals(m.getInterprete()) && 
                this.nomeEditora.equals(m.getNomeEditora()) && this.letra.equals(m.getLetra()) &&
                this.notasMusicais.equals(m.getNotasMusicais()) && this.genero.equals(m.getGenero()) && 
-               duracao == m.getDuracao() && this.id.equals(m.getId()) &&
-               this.tipo.equals(m.getTipo()); 
+               duracao == m.getDuracao() && this.id.equals(m.getId()); 
     }
     
     public String toString() {
@@ -145,7 +132,6 @@ public class Musica {
         sb.append("Género: ").append(this.genero).append("\n");
         sb.append("Duração: ").append(this.duracao).append("\n");
         sb.append("Id: ").append(this.id).append("\n");
-        sb.append("Tipo: ").append(this.tipo).append("\n");
         return sb.toString();
     }
 

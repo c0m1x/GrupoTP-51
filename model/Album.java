@@ -15,8 +15,8 @@ public class Album {
     }
 
     public Album (Album umAlbum){
-        this.nome = getNome();
-        this.musicas = getMusicas();
+        this.nome = umAlbum.getNome();
+        this.musicas = umAlbum.getMusicas();
     }
 
     public String getNome() {

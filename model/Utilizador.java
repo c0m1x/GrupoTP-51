@@ -1,28 +1,29 @@
+
 public class Utilizador {
     private String nome;
     private String email;
     private String morada;
-    private int pontos;
+    private PlanoSubscricao plano;
 
     public Utilizador() {
         this.nome = "";
         this.email = "";
         this.morada = "";
-        this.pontos = 0;
+        this.plano = null;
     }
 
-    public Utilizador(String nome, String email, String morada, int pontos) {
+    public Utilizador(String nome, String email, String morada, PlanoSubscricao plano) {
         this.nome = nome;
         this.email = email;
         this.morada = morada;
-        this.pontos = pontos;
+        this.plano = plano;
     }
 
     public Utilizador (Utilizador umUtilizador){
-        this.nome = getNome();
-        this.email = getEmail();
-        this.morada = getMorada();
-        this.pontos = getPontos();
+        this.nome = umUtilizador.getNome();
+        this.email = umUtilizador.getEmail();
+        this.morada = umUtilizador.getMorada();
+        this.plano = umUtilizador.getPlano();
     }
 
     public String getNome() {
@@ -37,8 +38,8 @@ public class Utilizador {
         return morada;
     }
 
-    public int getPontos() {
-        return pontos;
+    public PlanoSubscricao getPlano(){
+        return plano;
     }
 
     public void setNome(String nome) {
@@ -53,8 +54,8 @@ public class Utilizador {
         this.morada = morada;
     }
 
-    public void setPontos(int pontos) {
-        this.pontos = pontos;
+    public void setPlano(PlanoSubscricao plano){
+        this.plano = plano;
     }
 
     public Utilizador clone(){
@@ -68,7 +69,7 @@ public class Utilizador {
         return this.nome.equals(u.getNome()) &&
                this.email.equals(u.getEmail()) &&
                this.morada.equals(u.getMorada()) &&
-               this.pontos == u.getPontos();
+               this.plano.equals(u.getPlano());
     }
 
     public String toString() {
@@ -76,7 +77,7 @@ public class Utilizador {
         sb.append("Nome: ").append(this.nome).append("\n");
         sb.append("Email: ").append(this.email).append("\n");
         sb.append("Morada: ").append(this.morada).append("\n");
-        sb.append("Pontos: ").append(this.pontos);
+        sb.append("Plano: ").append(this.plano).append("\n");
         return sb.toString();
     }
 

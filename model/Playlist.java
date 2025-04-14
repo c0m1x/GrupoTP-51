@@ -15,8 +15,8 @@ public class Playlist {
     }
 
     public Playlist ( Playlist umPlaylist){
-        this.nome = getNome();
-        this.musicas = getMusicas();
+        this.nome = umPlaylist.getNome();
+        this.musicas = umPlaylist.getMusicas();
     }
 
     public String getNome() {
