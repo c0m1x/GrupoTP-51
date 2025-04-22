@@ -1,8 +1,9 @@
 
+
 public class Musica {
 
     private String nome;
-    private String interprete;
+    private String artista;
     private String nomeEditora;
     private String letra;
     private String notasMusicais;
@@ -13,7 +14,7 @@ public class Musica {
 
     public Musica() {
         this.nome = "";
-        this.interprete = "";
+        this.artista = "";
         this.nomeEditora = "";
         this.letra = "";
         this.notasMusicais = "";
@@ -22,9 +23,9 @@ public class Musica {
         this.id = "";
     }
 
-    public Musica(String nome, String interprete, String nomeEditora, String letra, String notasMusicais, String genero, Double duracao, String id) {
+    public Musica(String nome, String artista, String nomeEditora, String letra, String notasMusicais, String genero, Double duracao, String id) {
         this.nome = nome;
-        this.interprete = interprete;
+        this.artista = artista;
         this.nomeEditora = nomeEditora;
         this.letra = letra;
         this.notasMusicais = notasMusicais;
@@ -35,7 +36,7 @@ public class Musica {
 
     public Musica (Musica umaMusica){
         this.nome = umaMusica.getNome();
-        this.interprete = umaMusica.getInterprete();
+        this.artista = umaMusica.getArtista();
         this.nomeEditora = umaMusica.getNomeEditora();
         this.letra = umaMusica.getLetra();
         this.notasMusicais = umaMusica.getNotasMusicais();
@@ -48,8 +49,8 @@ public class Musica {
         this.nome = nome;
     }
 
-    public void setInterprete(String interprete) {
-        this.interprete = interprete;
+    public void setArtista(String artista) {
+        this.artista = artista;
     }
 
     public void setNomeEditora(String nomeEditora) {
@@ -100,32 +101,36 @@ public class Musica {
         return nomeEditora;
     }
 
-    public String getInterprete() {
-        return interprete;
+    public String getArtista() {
+        return artista;
     }
 
     public String getNome() {
         return nome;
     }
 
-    public Musica clone(){
+    public Musica clone() {
         return new Musica(this);
     }
 
     public boolean equals(Object o) {
-        if(o==this) return true;
-        if(o==null || o.getClass() != this.getClass()) return false;
-        Musica m = (Musica)o;
-        return this.nome.equals(m.getNome()) && this.interprete.equals(m.getInterprete()) && 
-               this.nomeEditora.equals(m.getNomeEditora()) && this.letra.equals(m.getLetra()) &&
-               this.notasMusicais.equals(m.getNotasMusicais()) && this.genero.equals(m.getGenero()) && 
-               duracao == m.getDuracao() && this.id.equals(m.getId()); 
+        if (o == this) return true;
+        if (o == null || o.getClass() != this.getClass()) return false;
+        Musica m = (Musica) o;
+        return this.nome.equals(m.getNome()) &&
+               this.artista.equals(m.getArtista()) &&
+               this.nomeEditora.equals(m.getNomeEditora()) &&
+               this.letra.equals(m.getLetra()) &&
+               this.notasMusicais.equals(m.getNotasMusicais()) &&
+               this.genero.equals(m.getGenero()) &&
+               Double.compare(this.duracao, m.getDuracao()) == 0 &&
+               this.id.equals(m.getId());
     }
     
     public String toString() {
         StringBuilder sb = new StringBuilder();
-        sb.append("Nome : ").append(this.nome).append("\n");
-        sb.append("Intérprete: ").append(this.interprete).append("\n");
+        sb.append("Nome: ").append(this.nome).append("\n");
+        sb.append("Intérprete: ").append(this.artista).append("\n");
         sb.append("Nome Editora: ").append(this.nomeEditora).append("\n");
         sb.append("Letra: ").append(this.letra).append("\n");
         sb.append("Notas Musicais: ").append(this.notasMusicais).append("\n");
