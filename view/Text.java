@@ -1,0 +1,123 @@
+package view;
+
+import java.util.Scanner;
+import java.util.List;
+import java.util.ArrayList;
+
+public class Text {
+    private static final Scanner scanner = new Scanner(System.in);
+
+    // Menu inicial (login ou sair)
+    public static void mostrarMenuInicial() {
+        System.out.println("\n🎵 Bem-vindo ao SpotifUM 🎵");
+        System.out.println("1. Entrar no sistema");
+        System.out.println("0. Sair");
+        System.out.print("Escolha uma opção: ");
+    }
+
+    // Menu principal
+    public static void mostrarMenuPrincipal() {
+        System.out.println("\n📋 Menu Principal:");
+        System.out.println("1. Criar utilizador");
+        System.out.println("2. Adicionar música");
+        System.out.println("3. Adicionar álbum");
+        System.out.println("4. Criar playlist");
+        System.out.println("5. Reproduzir conteúdo");
+        System.out.println("6. Gerar playlist automática");
+        System.out.println("7. Ver estatísticas");
+        System.out.println("8. Guardar estado");
+        System.out.println("9. Carregar estado");
+        System.out.println("0. Voltar");
+        System.out.print("Escolha uma opção: ");
+    }
+
+    public static List<String> mostrarCriarUtilizador() {
+        System.out.println("\n👤 Criar novo utilizador");
+        List<String> dados = new ArrayList<>();
+        System.out.print("Nome: ");
+        dados.add(scanner.nextLine());
+        System.out.print("Email: ");
+        dados.add(scanner.nextLine());
+        System.out.print("Morada: ");
+        dados.add(scanner.nextLine());
+        System.out.print("Plano (Free, PremiumBase, PremiumTop): ");
+        dados.add(scanner.nextLine());
+        return dados;
+    }
+
+    public static List<String> mostrarAdicionarMusica() {
+        System.out.println("\n🎵 Adicionar nova música");
+        List<String> dados = new ArrayList<>();
+        System.out.print("Nome da música: ");
+        dados.add(scanner.nextLine());
+        System.out.print("Intérprete: ");
+        dados.add(scanner.nextLine());
+        System.out.print("Editora: ");
+        dados.add(scanner.nextLine());
+        System.out.print("Letra: ");
+        dados.add(scanner.nextLine());
+        System.out.print("Género musical: ");
+        dados.add(scanner.nextLine());
+        System.out.print("Duração (em segundos): ");
+        dados.add(scanner.nextLine());
+        return dados;
+    }
+
+    public static List<String> mostrarAdicionarAlbum() {
+        System.out.println("\n💿 Adicionar novo álbum");
+        List<String> dados = new ArrayList<>();
+        System.out.print("Nome do álbum: ");
+        dados.add(scanner.nextLine());
+        System.out.print("Artista: ");
+        dados.add(scanner.nextLine());
+        return dados;
+    }
+
+    public static List<String> mostrarCriarPlaylist() {
+        System.out.println("\n📻 Criar nova playlist");
+        List<String> dados = new ArrayList<>();
+        System.out.print("Email do utilizador: ");
+        dados.add(scanner.nextLine());
+        System.out.print("Nome da playlist: ");
+        dados.add(scanner.nextLine());
+        return dados;
+    }
+
+    public static List<String> mostrarReproduzirConteudo() {
+        System.out.println("\n▶️ Reproduzir conteúdo");
+        List<String> dados = new ArrayList<>();
+        System.out.print("Email do utilizador: ");
+        dados.add(scanner.nextLine());
+        System.out.print("Tipo (musica/playlist): ");
+        dados.add(scanner.nextLine());
+        System.out.print("ID ou nome do conteúdo: ");
+        dados.add(scanner.nextLine());
+        return dados;
+    }
+
+    public static String mostrarGerarPlaylistAutomatica() {
+        System.out.println("\n⚙️ Gerar playlist automática");
+        System.out.print("Email do utilizador: ");
+        return scanner.nextLine();
+    }
+
+    public static void mostrarMenuEstatisticas() {
+        System.out.println("\n📊 Estatísticas disponíveis:");
+        System.out.println("1. Música mais reproduzida");
+        System.out.println("2. Intérprete mais escutado");
+        System.out.println("3. Utilizador mais ativo");
+        System.out.println("4. Utilizador com mais pontos");
+        System.out.println("5. Género musical mais popular");
+        System.out.println("6. Nº de playlists públicas");
+        System.out.println("7. Utilizador com mais playlists");
+        System.out.print("Escolha uma opção: ");
+    }
+
+    public static void mostrarGuardarEstado() {
+        System.out.println("💾 Estado guardado com sucesso!");
+    }
+
+    public static void mostrarCarregarEstado() {
+        System.out.println("📂 Estado carregado com sucesso!");
+    }
+}
