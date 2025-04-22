@@ -31,9 +31,34 @@ public class GestorUtilizador {
             this.utilizadores.put(entry.getKey(), entry.getValue().clone());
         }
     }
+    
+    public static boolean validarEmail(String email) {
+        if (email == null || email.isBlank()) return false;
+    
+        String[] partes = email.split("@");
+        if (partes.length != 2) return false;
+    
+        String antesDoArroba = partes[0];
+        String depoisDoArroba = partes[1];
+    
+        if (antesDoArroba.isBlank() || depoisDoArroba.isBlank()) return false;
+        if (!depoisDoArroba.contains(".")) return false;
+    
+        String[] dominioPartes = depoisDoArroba.split("\\.");
+        if (dominioPartes.length < 2) return false;
+    
+        for (String parte : dominioPartes) {
+            if (parte.isBlank()) return false;
+        }
+    
+        return true;
+    }
 
     public void adicionarUtilizador(Utilizador u) {
         String email = u.getEmail();
+        if (!validarEmail(email)) {
+            throw new IllegalArgumentException("❌ Email inválido. Tente novamente.");
+        }
         if (this.utilizadores.containsKey(email)) {
             throw new IllegalArgumentException("Já existe um utilizador com esse email.");
         }
@@ -71,4 +96,17 @@ public class GestorUtilizador {
             System.out.println("❌ Erro ao carregar utilizadores: " + e.getMessage());
         }
     }
+
+    public void listarUtilizadores() {
+        if (utilizadores.isEmpty()) {
+            System.out.println("ℹ️ Nenhum utilizador registado.");
+            return;
+        }
+    
+        System.out.println("\n📋 Lista de utilizadores registados:");
+        for (Utilizador u : utilizadores.values()) {
+            System.out.println("- " + u.getNome() + " | " + u.getEmail());
+        }
+    }
+    
 }

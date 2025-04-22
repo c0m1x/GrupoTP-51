@@ -23,9 +23,11 @@ public class Text {
         System.out.println("1. Adicionar música");
         System.out.println("2. Adicionar álbum");
         System.out.println("3. Criar playlist");
+        System.out.println("4. Listar utilizadores"); 
         System.out.println("0. Voltar");
         System.out.print("Escolha uma opção: ");
     }
+    
 
     // Menu do utilizador normal
     public static void mostrarMenuUtilizador() {
@@ -94,7 +96,6 @@ public class Text {
     public static List<String> mostrarReproduzirConteudo() {
         System.out.println("\n▶️ Reproduzir conteúdo");
         List<String> dados = new ArrayList<>();
-        System.out.print("Email do utilizador: ");
         dados.add(scanner.nextLine());
         System.out.print("Tipo (musica/playlist): ");
         dados.add(scanner.nextLine());

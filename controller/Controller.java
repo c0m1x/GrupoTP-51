@@ -1,10 +1,11 @@
 import java.util.*;
 import view.Text;
 
-public class Controler {
+public class Controller {
 
     private static final Scanner scanner = new Scanner(System.in);
     private GestorUtilizador gestorUtilizador = new GestorUtilizador();
+    private GestorLogin gestorLogin = new GestorLogin();
 
     public void menuCorre() {
         boolean sair = false;
@@ -20,13 +21,16 @@ public class Controler {
                 case "2" -> {
                     System.out.print("Email: ");
                     String email = scanner.nextLine();
-                    if (gestorUtilizador.getGestorUtilizador().containsKey(email)) {
+                    try {
+                        gestorLogin.login(email, gestorUtilizador);
                         System.out.println("✅ Login com sucesso!");
                         menuUtilizador();
-                    } else {
-                        System.out.println("❌ Utilizador não encontrado.");
+                        gestorLogin.logout(); // limpa sessão ao sair do menu
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("❌ " + e.getMessage());
                     }
                 }
+                
                 case "3" -> menuAdministrador();
                 case "0" -> {
                     System.out.println("A sair... Até à próxima! 👋");
@@ -82,6 +86,7 @@ public class Controler {
                     List<String> dadosPlaylist = Text.mostrarCriarPlaylist();
                     // criarPlaylist(dadosPlaylist);
                 }
+                case "4" -> gestorUtilizador.listarUtilizadores();
                 case "0" -> voltar = true;
                 default -> System.out.println("Opção inválida. Tente novamente.");
             }
@@ -95,8 +100,11 @@ public class Controler {
             String escolha = scanner.nextLine();
             switch (escolha) {
                 case "2" -> {
-                    List<String> dados = Text.mostrarReproduzirConteudo();
-                    // reproduzirConteudo(dados);
+                    List<String> dados = Text.mostrarReproduzirConteudo(); // já não precisas do email
+                    String tipo = dados.get(0);
+                    String id = dados.get(1);
+                    Utilizador u = gestorLogin.getUtilizadorAtual();
+                    // reproduzirConteudo(u, tipo, id);
                 }
                 case "3" -> {
                     String email = Text.mostrarGerarPlaylistAutomatica();

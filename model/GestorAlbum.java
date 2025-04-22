@@ -1,6 +1,4 @@
-
 import java.util.*;
-import model.Album;
 
 public class GestorAlbum {
     private Map<String, Album> albuns;
