@@ -3,11 +3,10 @@ import java.util.*;
 
 public class GestorUtilizador {
     private Map<String, Utilizador> utilizadores;
-    private static final String CAMINHO_FICHEIRO = "Data/utilizadores.bin";
 
     public GestorUtilizador() {
         this.utilizadores = new HashMap<>();
-        carregarDeFicheiroBinario(CAMINHO_FICHEIRO);
+        carregarDeFicheiroBinario("utilizadores.bin");
     }
 
     public GestorUtilizador(Map<String, Utilizador> utilizadores) {
