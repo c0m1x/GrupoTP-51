@@ -7,26 +7,34 @@ import java.util.ArrayList;
 public class Text {
     private static final Scanner scanner = new Scanner(System.in);
 
-    // Menu inicial (login ou sair)
+    // Menu inicial (criação de admin, login, ou sair)
     public static void mostrarMenuInicial() {
         System.out.println("\n🎵 Bem-vindo ao SpotifUM 🎵");
-        System.out.println("1. Entrar no sistema");
+        System.out.println("1. Criar novo utilizador");
+        System.out.println("2. Login como utilizador");
+        System.out.println("3. Modo administrador");
         System.out.println("0. Sair");
         System.out.print("Escolha uma opção: ");
     }
 
-    // Menu principal
-    public static void mostrarMenuPrincipal() {
-        System.out.println("\n📋 Menu Principal:");
-        System.out.println("1. Criar utilizador");
-        System.out.println("2. Adicionar música");
-        System.out.println("3. Adicionar álbum");
-        System.out.println("4. Criar playlist");
-        System.out.println("5. Reproduzir conteúdo");
-        System.out.println("6. Gerar playlist automática");
-        System.out.println("7. Ver estatísticas");
-        System.out.println("8. Guardar estado");
-        System.out.println("9. Carregar estado");
+    // Menu do administrador
+    public static void mostrarMenuAdministrador() {
+        System.out.println("\n🔧 Modo Administrador:");
+        System.out.println("1. Adicionar música");
+        System.out.println("2. Adicionar álbum");
+        System.out.println("3. Criar playlist");
+        System.out.println("0. Voltar");
+        System.out.print("Escolha uma opção: ");
+    }
+
+    // Menu do utilizador normal
+    public static void mostrarMenuUtilizador() {
+        System.out.println("\n📋 Menu Utilizador:");
+        System.out.println("2. Reproduzir conteúdo");
+        System.out.println("3. Gerar playlist automática");
+        System.out.println("4. Ver estatísticas");
+        System.out.println("5. Guardar estado");
+        System.out.println("6. Carregar estado");
         System.out.println("0. Voltar");
         System.out.print("Escolha uma opção: ");
     }

@@ -1,5 +1,6 @@
+import java.io.Serializable;
 
-public class Utilizador {
+public class Utilizador implements Serializable{
     private String nome;
     private String email;
     private String morada;

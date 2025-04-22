@@ -1,9 +1,10 @@
+import java.util.*;
 import view.Text;
-import java.util.Scanner;
 
 public class Controler {
 
     private static final Scanner scanner = new Scanner(System.in);
+    private GestorUtilizador gestorUtilizador = new GestorUtilizador();
 
     public void menuCorre() {
         boolean sair = false;
@@ -12,7 +13,21 @@ public class Controler {
             String escolha = scanner.nextLine();
 
             switch (escolha) {
-                case "1" -> menuPrincipal(); // login
+                case "1" -> {
+                    List<String> dados = Text.mostrarCriarUtilizador();
+                    criarUtilizador(dados);
+                }
+                case "2" -> {
+                    System.out.print("Email: ");
+                    String email = scanner.nextLine();
+                    if (gestorUtilizador.getGestorUtilizador().containsKey(email)) {
+                        System.out.println("✅ Login com sucesso!");
+                        menuUtilizador();
+                    } else {
+                        System.out.println("❌ Utilizador não encontrado.");
+                    }
+                }
+                case "3" -> menuAdministrador();
                 case "0" -> {
                     System.out.println("A sair... Até à próxima! 👋");
                     sair = true;
@@ -22,57 +37,82 @@ public class Controler {
         }
     }
 
-    private void menuPrincipal() {
+    private void criarUtilizador(List<String> dados) {
+        String nome = dados.get(0);
+        String email = dados.get(1);
+        String morada = dados.get(2);
+        String planoStr = dados.get(3).toUpperCase();
+
+        PlanoSubscricao plano;
+        switch (planoStr) {
+            case "FREE" -> plano = new Free();
+            case "PREMIUMBASE" -> plano = new PremiumBase();
+            case "PREMIUMTOP" -> plano = new PremiumTop();
+            default -> {
+                System.out.println("⚠️ Plano inválido, a definir como FREE por defeito.");
+                plano = new Free();
+            }
+        }
+
+        Utilizador novo = new Utilizador(nome, email, morada, plano);
+        try {
+            gestorUtilizador.adicionarUtilizador(novo);
+            gestorUtilizador.guardarEmFicheiroBinario("utilizadores.bin");
+            System.out.println("✅ Utilizador criado com sucesso!");
+        } catch (IllegalArgumentException e) {
+            System.out.println("❌ Erro: " + e.getMessage());
+        }
+    }
+
+    private void menuAdministrador() {
         boolean voltar = false;
         while (!voltar) {
-            Text.mostrarMenuPrincipal();
+            Text.mostrarMenuAdministrador();
             String escolha = scanner.nextLine();
-
             switch (escolha) {
                 case "1" -> {
-                    Text.mostrarCriarUtilizador();
-                    // Aqui lês os dados e chamas o método correspondente
-                    // ex: criarUtilizador();
+                    List<String> dadosMusica = Text.mostrarAdicionarMusica();
+                    // adicionarMusica(dadosMusica);
                 }
                 case "2" -> {
-                    Text.mostrarAdicionarMusica();
-                    // adicionarMusica();
+                    List<String> dadosAlbum = Text.mostrarAdicionarAlbum();
+                    // adicionarAlbum(dadosAlbum);
                 }
                 case "3" -> {
-                    Text.mostrarAdicionarAlbum();
-                    // adicionarAlbum();
+                    List<String> dadosPlaylist = Text.mostrarCriarPlaylist();
+                    // criarPlaylist(dadosPlaylist);
+                }
+                case "0" -> voltar = true;
+                default -> System.out.println("Opção inválida. Tente novamente.");
+            }
+        }
+    }
+
+    private void menuUtilizador() {
+        boolean voltar = false;
+        while (!voltar) {
+            Text.mostrarMenuUtilizador();
+            String escolha = scanner.nextLine();
+            switch (escolha) {
+                case "2" -> {
+                    List<String> dados = Text.mostrarReproduzirConteudo();
+                    // reproduzirConteudo(dados);
+                }
+                case "3" -> {
+                    String email = Text.mostrarGerarPlaylistAutomatica();
+                    // gerarPlaylist(email);
                 }
                 case "4" -> {
-                    Text.mostrarCriarPlaylist();
-                    // criarPlaylist();
-                }
-                case "5" -> {
-                    Text.mostrarReproduzirConteudo();
-                    // reproduzirConteudo();
-                }
-                case "6" -> {
-                    Text.mostrarGerarPlaylistAutomatica();
-                    // gerarPlaylist();
-                }
-                case "7" -> {
                     Text.mostrarMenuEstatisticas();
-                    String estatistica = scanner.nextLine();
-                    // mostrarEstatistica(estatistica);
+                    String est = scanner.nextLine();
+                    // mostrarEstatistica(est);
                 }
-                case "8" -> {
-                    Text.mostrarGuardarEstado();
-                    // guardarEstado();
-                }
-                case "9" -> {
-                    Text.mostrarCarregarEstado();
-                    // carregarEstado();
-                }
-                case "0" -> {
-                    System.out.println("A voltar ao menu de login...");
-                    voltar = true;
-                }
+                case "5" -> Text.mostrarGuardarEstado(); // guardarEstado()
+                case "6" -> Text.mostrarCarregarEstado(); // carregarEstado()
+                case "0" -> voltar = true;
                 default -> System.out.println("Opção inválida. Tente novamente.");
             }
         }
     }
 }
+
