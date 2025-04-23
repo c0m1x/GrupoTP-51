@@ -1,16 +1,29 @@
 import java.util.*;
 import java.io.Serializable;
 
-public class Dados implements Serializable{
+public class Dados implements Serializable {
     private Map<String, Utilizador> utilizadores;
     private Map<String, Album> albuns;
 
+    private static final String FICHEIRO_UTILIZADORES = "utilizadores.bin";
+
     public Dados() {
-        this.utilizadores = new HashMap<>();
-        this.albuns = new HashMap<>();
+        Optional<Dados> dadosOptional = DadosData.carregarDeFicheiroBinario(FICHEIRO_UTILIZADORES);
+        if (dadosOptional.isPresent()) {
+            Dados d = dadosOptional.get();
+            this.utilizadores = d.getUtilizadorMap();
+            this.albuns = d.getAlbumMap();
+        } else {
+            this.utilizadores = new HashMap<>();
+            this.albuns = new HashMap<>();
+        }
     }
 
-    public Dados(Map<String, Utilizador> utilizadores,Map <String,Album> albuns) {
+    public void guardarDados() {
+        DadosData.guardarEmFicheiroBinario(FICHEIRO_UTILIZADORES, this);
+    }
+
+    public Dados(Map<String, Utilizador> utilizadores, Map<String, Album> albuns) {
         this.utilizadores = utilizadores;
         this.albuns = albuns; 
     }
@@ -37,24 +50,28 @@ public class Dados implements Serializable{
 
     public static boolean validarEmail(String email) {
         if (email == null || email.isBlank()) return false;
-    
+
         String[] partes = email.split("@");
         if (partes.length != 2) return false;
-    
+
         String antesDoArroba = partes[0];
         String depoisDoArroba = partes[1];
-    
+
         if (antesDoArroba.isBlank() || depoisDoArroba.isBlank()) return false;
         if (!depoisDoArroba.contains(".")) return false;
-    
+
         String[] dominioPartes = depoisDoArroba.split("\\.");
         if (dominioPartes.length < 2) return false;
-    
+
         for (String parte : dominioPartes) {
             if (parte.isBlank()) return false;
         }
-    
+
         return true;
+    }
+
+    public boolean existeUtilizador(String email) {
+        return utilizadores.containsKey(email);
     }
 
     public void adicionarUtilizador(Utilizador u) {
@@ -68,13 +85,12 @@ public class Dados implements Serializable{
         this.utilizadores.put(email, u.clone());
     }
 
-
     public void listarUtilizadores() {
         if (utilizadores.isEmpty()) {
             System.out.println("ℹ️ Nenhum utilizador registado.");
             return;
         }
-    
+
         System.out.println("\n📋 Lista de utilizadores registados:");
         for (Utilizador u : utilizadores.values()) {
             System.out.println("- " + u.getNome() + " | " + u.getEmail());
@@ -90,11 +106,12 @@ public class Dados implements Serializable{
     }
 
     public void setAlbumMap(Map<String, Album> albumMap) {
-        this.utilizadores = new HashMap<>();
+        this.albuns = new HashMap<>();
         for (Map.Entry<String, Album> entry : albumMap.entrySet()) {
             this.albuns.put(entry.getKey(), entry.getValue().clone());
         }
     }
+
     public void adicionarAlbum(Album album) {
         if (album != null && !albuns.containsKey(album.getNome())) {
             albuns.put(album.getNome(), album.clone());
@@ -112,24 +129,7 @@ public class Dados implements Serializable{
         }
     }
 
-    public void removerAlbum(String nome){
-        if (albuns.containsKey(nome)) {
-            albuns.remove(nome);
-        }
+    public void removerAlbum(String nome) {
+        albuns.remove(nome);
     }
-    
-    /* public void listarMusicasDeAlbum(String nomeAlbum) {
-        Album album = albuns.get(nomeAlbum);
-        if (album != null) {
-            System.out.println("Músicas do álbum " + nomeAlbum + ":");
-            List<Musica> musicas = album.getMusicas();
-            for (Musica musica : musicas) {
-                System.out.println(musica);
-            }
-        } else {
-            System.out.println("Álbum não encontrado!");
-        }
-    }
-} */
-    
 }
