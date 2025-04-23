@@ -93,7 +93,7 @@ public class Dados implements Serializable {
 
         System.out.println("\n📋 Lista de utilizadores registados:");
         for (Utilizador u : utilizadores.values()) {
-            System.out.println("- " + u.getNome() + " | " + u.getEmail());
+            System.out.println("- " + u.getNome() + " | " + u.getEmail() + " | " + u.getPlano());
         }
     }
 

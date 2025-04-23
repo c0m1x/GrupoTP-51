@@ -22,4 +22,8 @@ public class PremiumTop extends PremiumBase {
     public boolean podeUsarPlaylistsInteligentes() {
         return true;
     }
+
+    public String toString() {
+        return "Plano PremiumTop (" + pontos + " pontos)";
+    }
 }
