@@ -8,17 +8,10 @@ public class PremiumTop extends PremiumBase {
         super(pt);
     }
 
-    @Override
     public int calcularPontosPorReproducao() {
         return (int) Math.round(this.pontos * 0.025);
     }
 
-    @Override
-    public void registarReproducao() {
-        this.pontos += calcularPontosPorReproducao();
-    }
-
-    @Override
     public boolean podeUsarPlaylistsInteligentes() {
         return true;
     }
