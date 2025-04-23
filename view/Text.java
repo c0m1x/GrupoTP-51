@@ -7,38 +7,35 @@ import java.util.ArrayList;
 public class Text {
     private static final Scanner scanner = new Scanner(System.in);
 
-    // Menu inicial (criação de admin, login, ou sair)
-    public static void mostrarMenuInicial() {
+    public static String mostrarMenuInicial() {
         System.out.println("\n🎵 Bem-vindo ao SpotifUM 🎵");
         System.out.println("1. Criar novo utilizador");
         System.out.println("2. Login como utilizador");
         System.out.println("3. Modo administrador");
         System.out.println("0. Sair");
         System.out.print("Escolha uma opção: ");
+        return scanner.nextLine();
     }
 
-    // Menu do administrador
-    public static void mostrarMenuAdministrador() {
-        System.out.println("\n🔧 Modo Administrador:");
-        System.out.println("1. Adicionar música");
-        System.out.println("2. Adicionar álbum");
-        System.out.println("3. Criar playlist");
-        System.out.println("4. Listar utilizadores"); 
-        System.out.println("0. Voltar");
-        System.out.print("Escolha uma opção: ");
+    public static String mostrarEmailLogin() {
+        System.out.print("Email: ");
+        return scanner.nextLine();
     }
-    
 
-    // Menu do utilizador normal
-    public static void mostrarMenuUtilizador() {
-        System.out.println("\n📋 Menu Utilizador:");
-        System.out.println("2. Reproduzir conteúdo");
-        System.out.println("3. Gerar playlist automática");
-        System.out.println("4. Ver estatísticas");
-        System.out.println("5. Guardar estado");
-        System.out.println("6. Carregar estado");
-        System.out.println("0. Voltar");
-        System.out.print("Escolha uma opção: ");
+    public static void mostrarLoginSucesso() {
+        System.out.println("✅ Login com sucesso!");
+    }
+
+    public static void mostrarErroLogin(String erro) {
+        System.out.println("❌ " + erro);
+    }
+
+    public static void mostrarSair() {
+        System.out.println("A sair... Até à próxima! 👋");
+    }
+
+    public static void mostrarOpcaoInvalida() {
+        System.out.println("Opção inválida. Tente novamente.");
     }
 
     public static List<String> mostrarCriarUtilizador() {
@@ -55,42 +52,39 @@ public class Text {
         return dados;
     }
 
-    public static List<String> mostrarAdicionarMusica() {
-        System.out.println("\n🎵 Adicionar nova música");
-        List<String> dados = new ArrayList<>();
-        System.out.print("Nome da música: ");
-        dados.add(scanner.nextLine());
-        System.out.print("Intérprete: ");
-        dados.add(scanner.nextLine());
-        System.out.print("Editora: ");
-        dados.add(scanner.nextLine());
-        System.out.print("Letra: ");
-        dados.add(scanner.nextLine());
-        System.out.print("Género musical: ");
-        dados.add(scanner.nextLine());
-        System.out.print("Duração (em segundos): ");
-        dados.add(scanner.nextLine());
-        return dados;
+    public static void mostrarPlanoInvalido() {
+        System.out.println("⚠️ Plano inválido, a definir como FREE por defeito.");
     }
 
-    public static List<String> mostrarAdicionarAlbum() {
-        System.out.println("\n💿 Adicionar novo álbum");
-        List<String> dados = new ArrayList<>();
-        System.out.print("Nome do álbum: ");
-        dados.add(scanner.nextLine());
-        System.out.print("Artista: ");
-        dados.add(scanner.nextLine());
-        return dados;
+    public static void mostrarUtilizadorCriado() {
+        System.out.println("✅ Utilizador criado com sucesso!");
     }
 
-    public static List<String> mostrarCriarPlaylist() {
-        System.out.println("\n📻 Criar nova playlist");
-        List<String> dados = new ArrayList<>();
-        System.out.print("Email do utilizador: ");
-        dados.add(scanner.nextLine());
-        System.out.print("Nome da playlist: ");
-        dados.add(scanner.nextLine());
-        return dados;
+    public static void mostrarErroUtilizador(String erro) {
+        System.out.println("❌ Erro: " + erro);
+    }
+
+    public static String mostrarMenuAdministrador() {
+        System.out.println("\n🔧 Modo Administrador:");
+        System.out.println("1. Adicionar música");
+        System.out.println("2. Adicionar álbum");
+        System.out.println("3. Criar playlist");
+        System.out.println("4. Listar utilizadores");
+        System.out.println("0. Voltar");
+        System.out.print("Escolha uma opção: ");
+        return scanner.nextLine();
+    }
+
+    public static String mostrarMenuUtilizador() {
+        System.out.println("\n📋 Menu Utilizador:");
+        System.out.println("2. Reproduzir conteúdo");
+        System.out.println("3. Gerar playlist automática");
+        System.out.println("4. Ver estatísticas");
+        System.out.println("5. Guardar estado");
+        System.out.println("6. Carregar estado");
+        System.out.println("0. Voltar");
+        System.out.print("Escolha uma opção: ");
+        return scanner.nextLine();
     }
 
     public static List<String> mostrarReproduzirConteudo() {
@@ -128,5 +122,45 @@ public class Text {
 
     public static void mostrarCarregarEstado() {
         System.out.println("📂 Estado carregado com sucesso!");
+    }
+
+    // Métodos novos para adicionar música, álbum e criar playlist
+
+    public static List<String> mostrarAdicionarMusica() {
+        System.out.println("\n🎵 Adicionar nova música");
+        List<String> dados = new ArrayList<>();
+        System.out.print("Nome da música: ");
+        dados.add(scanner.nextLine());
+        System.out.print("Intérprete: ");
+        dados.add(scanner.nextLine());
+        System.out.print("Editora: ");
+        dados.add(scanner.nextLine());
+        System.out.print("Letra: ");
+        dados.add(scanner.nextLine());
+        System.out.print("Género musical: ");
+        dados.add(scanner.nextLine());
+        System.out.print("Duração (em segundos): ");
+        dados.add(scanner.nextLine());
+        return dados;
+    }
+
+    public static List<String> mostrarAdicionarAlbum() {
+        System.out.println("\n💿 Adicionar novo álbum");
+        List<String> dados = new ArrayList<>();
+        System.out.print("Nome do álbum: ");
+        dados.add(scanner.nextLine());
+        System.out.print("Artista: ");
+        dados.add(scanner.nextLine());
+        return dados;
+    }
+
+    public static List<String> mostrarCriarPlaylist() {
+        System.out.println("\n📻 Criar nova playlist");
+        List<String> dados = new ArrayList<>();
+        System.out.print("Email do utilizador: ");
+        dados.add(scanner.nextLine());
+        System.out.print("Nome da playlist: ");
+        dados.add(scanner.nextLine());
+        return dados;
     }
 }
