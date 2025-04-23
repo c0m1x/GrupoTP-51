@@ -31,4 +31,8 @@ public class PremiumBase extends Free {
     public void registarReproducao() {
         this.pontos += calcularPontosPorReproducao();
     }
+
+    public String toString() {
+        return "Plano PremiumBase (" + pontos + " pontos)";
+    }
 }
