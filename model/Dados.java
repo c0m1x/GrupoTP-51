@@ -48,27 +48,6 @@ public class Dados implements Serializable {
         }
     }
 
-    public static boolean validarEmail(String email) {
-        if (email == null || email.isBlank()) return false;
-
-        String[] partes = email.split("@");
-        if (partes.length != 2) return false;
-
-        String antesDoArroba = partes[0];
-        String depoisDoArroba = partes[1];
-
-        if (antesDoArroba.isBlank() || depoisDoArroba.isBlank()) return false;
-        if (!depoisDoArroba.contains(".")) return false;
-
-        String[] dominioPartes = depoisDoArroba.split("\\.");
-        if (dominioPartes.length < 2) return false;
-
-        for (String parte : dominioPartes) {
-            if (parte.isBlank()) return false;
-        }
-
-        return true;
-    }
 
     public boolean existeUtilizador(String email) {
         return utilizadores.containsKey(email);
@@ -76,9 +55,7 @@ public class Dados implements Serializable {
 
     public void adicionarUtilizador(Utilizador u) {
         String email = u.getEmail();
-        if (!validarEmail(email)) {
-            throw new IllegalArgumentException("❌ Email inválido. Tente novamente.");
-        }
+        
         if (this.utilizadores.containsKey(email)) {
             throw new IllegalArgumentException("Já existe um utilizador com esse email.");
         }
