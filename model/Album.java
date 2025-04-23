@@ -2,6 +2,7 @@ import java.util.*;
 
 public class Album {
     private String nome;
+    private String artista;
     private List <Musica> musicas;
 
     public Album() {
@@ -26,6 +27,15 @@ public class Album {
     public void setNome(String nome) {
         this.nome = nome;
     }
+
+    public String getArtista() {
+        return artista;
+    }
+    
+    public void setArtista(String artista) {
+        this.artista = artista;
+    }
+
 
     public List<Musica> getMusicas() {
         List<Musica> res = new ArrayList<>();

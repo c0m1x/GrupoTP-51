@@ -1,8 +1,8 @@
 package view;
 
-import java.util.Scanner;
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
 
 public class Text {
     private static final Scanner scanner = new Scanner(System.in);
@@ -66,10 +66,9 @@ public class Text {
 
     public static String mostrarMenuAdministrador() {
         System.out.println("\n🔧 Modo Administrador:");
-        System.out.println("1. Adicionar música");
-        System.out.println("2. Adicionar álbum");
-        System.out.println("3. Criar playlist");
-        System.out.println("4. Listar utilizadores");
+        System.out.println("1. Adicionar álbum");
+        System.out.println("2. Criar playlist");
+        System.out.println("3. Listar utilizadores");
         System.out.println("0. Voltar");
         System.out.print("Escolha uma opção: ");
         return scanner.nextLine();
@@ -124,26 +123,58 @@ public class Text {
         System.out.println("📂 Estado carregado com sucesso!");
     }
 
-    // Métodos novos para adicionar música, álbum e criar playlist
-
-    public static List<String> mostrarAdicionarMusica() {
-        System.out.println("\n🎵 Adicionar nova música");
-        List<String> dados = new ArrayList<>();
-        System.out.print("Nome da música: ");
-        dados.add(scanner.nextLine());
-        System.out.print("Intérprete: ");
-        dados.add(scanner.nextLine());
-        System.out.print("Editora: ");
-        dados.add(scanner.nextLine());
-        System.out.print("Letra: ");
-        dados.add(scanner.nextLine());
-        System.out.print("Género musical: ");
-        dados.add(scanner.nextLine());
-        System.out.print("Duração (em segundos): ");
-        dados.add(scanner.nextLine());
-        return dados;
+    public static void mostrarErroAdicionarAlbum(String mensagem) {
+        System.out.println("❌ Erro ao adicionar álbum: " + mensagem);
     }
 
+    public static void mostrarAlbumAdicionadoComSucesso() {
+        System.out.println("✅ Álbum adicionado com sucesso!");
+    }
+    
+    
+    // Métodos novos para adicionar música, álbum e criar playlist
+
+    public static List<String> mostrarAdicionarAlbumComMusicas() {
+        Scanner sc = new Scanner(System.in);
+        List<String> dados = new ArrayList<>();
+        System.out.print("🎵 Nome do álbum: ");
+        dados.add(sc.nextLine());
+        System.out.print("🎤 Artista: ");
+        dados.add(sc.nextLine());
+        System.out.print("🎶 Quantas músicas deseja adicionar? ");
+        int n = Integer.parseInt(sc.nextLine());
+        dados.add(String.valueOf(n));
+        
+        for (int i = 0; i < n; i++) {
+            System.out.println("→ Música " + (i + 1) + ":");
+            System.out.print("  Título: ");
+            dados.add(sc.nextLine());
+            System.out.print("  Nome da editora: ");
+            dados.add(sc.nextLine());
+            System.out.print("  Letra: ");
+            dados.add(sc.nextLine());
+            System.out.print("  Notas musicais: ");
+            dados.add(sc.nextLine());
+            System.out.print("  Género: ");
+            dados.add(sc.nextLine());
+            String duracao;
+            while (true) {
+                System.out.print("  Duração (em segundos): ");
+                duracao = sc.nextLine();
+                try {
+                    Integer.parseInt(duracao);
+                    break;
+                } catch (NumberFormatException e) {
+                    System.out.println("⚠️ Duração inválida. Insira um número inteiro.");
+                }
+            }
+            dados.add(duracao);
+            System.out.print("  ID único da música: ");
+            dados.add(sc.nextLine());
+        }
+        return dados;
+    }
+    
     public static List<String> mostrarAdicionarAlbum() {
         System.out.println("\n💿 Adicionar novo álbum");
         List<String> dados = new ArrayList<>();

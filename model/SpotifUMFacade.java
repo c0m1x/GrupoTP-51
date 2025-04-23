@@ -1,6 +1,8 @@
 import java.util.*;
+
 public class SpotifUMFacade {
     private static final String FICHEIRO_UTILIZADORES = "utilizadores.bin";
+    private static final String FICHEIRO_ALBUNS = "albuns.bin";
 
     private Utilizador utilizadorAtual;
     private Album albumAtual;
@@ -15,12 +17,32 @@ public class SpotifUMFacade {
     }
 
     private Dados carregarDados() {
-        Optional<Dados> dadosOptional = DadosData.carregarDeFicheiroBinario(FICHEIRO_UTILIZADORES);
-        return dadosOptional.orElseGet(Dados::new); // Se não existir, cria novo
+        Optional<Dados> utilizadoresOptional = DadosData.carregarDeFicheiroBinario(FICHEIRO_UTILIZADORES);
+        Optional<Dados> albunsOptional = DadosData.carregarDeFicheiroBinario(FICHEIRO_ALBUNS);
+
+        Dados dados = utilizadoresOptional.orElseGet(Dados::new);
+
+        // Se carregar os álbuns separadamente, mescla com o objeto dados
+        albunsOptional.ifPresent(dadosAlbuns -> {
+            Map<String, Album> albuns = dadosAlbuns.getAlbumMap();
+            for (Map.Entry<String, Album> entry : albuns.entrySet()) {
+                dados.adicionarAlbum(entry.getValue());
+            }
+        });
+
+        return dados;
     }
 
     private void guardarDados() {
-        DadosData.guardarEmFicheiroBinario(FICHEIRO_UTILIZADORES, this.dados);
+        // Guardar utilizadores
+        Dados dadosUtilizadores = new Dados();
+        dadosUtilizadores.setUtilizadorMap(this.dados.getUtilizadorMap());
+        DadosData.guardarEmFicheiroBinario(FICHEIRO_UTILIZADORES, dadosUtilizadores);
+
+        // Guardar álbuns
+        Dados dadosAlbuns = new Dados();
+        dadosAlbuns.setAlbumMap(this.dados.getAlbumMap());
+        DadosData.guardarEmFicheiroBinario(FICHEIRO_ALBUNS, dadosAlbuns);
     }
 
     public void login(String email) {
@@ -66,7 +88,7 @@ public class SpotifUMFacade {
 
     public void adicionarUtilizador(Utilizador u) {
         dados.adicionarUtilizador(u);
-        guardarDados(); // guardar após alteração
+        guardarDados();
     }
 
     public void listarUtilizadores() {
@@ -75,7 +97,7 @@ public class SpotifUMFacade {
 
     public void adicionarAlbum(Album album) {
         dados.adicionarAlbum(album);
-        guardarDados(); // exemplo se também quiseres guardar álbuns
+        guardarDados(); // salvar também os álbuns
     }
 
 }
