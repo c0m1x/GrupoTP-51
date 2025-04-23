@@ -1,9 +1,13 @@
+import java.io.Serializable;
 import java.util.*;
 
-public class Album {
+public class Album implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String nome;
     private String artista;
-    private List <Musica> musicas;
+    private List<Musica> musicas;
+
 
     public Album() {
         this.nome = "";
@@ -31,7 +35,7 @@ public class Album {
     public String getArtista() {
         return artista;
     }
-    
+
     public void setArtista(String artista) {
         this.artista = artista;
     }

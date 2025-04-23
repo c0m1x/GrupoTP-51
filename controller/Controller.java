@@ -108,7 +108,6 @@ public class Controller {
     }
 
     private void adicionarAlbumComMusicas(List<String> dadosAlbum) {
-        try {
             String nomeAlbum = dadosAlbum.get(0);
             String artista = dadosAlbum.get(1); // usado em cada música
             String generoAlbum = dadosAlbum.get(2); // não usado na classe Album, mas pode ser útil no futuro
@@ -129,12 +128,8 @@ public class Controller {
                 musicas.add(m);
             }
     
-            Album album = new Album(nomeAlbum, musicas);
-            gestor.adicionarAlbum(album);
-            Text.mostrarAlbumAdicionadoComSucesso();
-        } catch (Exception e) {
-            Text.mostrarErroAdicionarAlbum("Erro ao adicionar álbum: " + e.getMessage());
-        }
+            gestor.adicionarAlbum(nomeAlbum, musicas);
+
     }
     
     

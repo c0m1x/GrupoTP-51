@@ -6,22 +6,33 @@ public class Dados implements Serializable {
     private Map<String, Album> albuns;
 
     private static final String FICHEIRO_UTILIZADORES = "utilizadores.bin";
+    private static final String FICHEIRO_ALBUNS = "albuns.bin";
+
 
     public Dados() {
-        Optional<Dados> dadosOptional = DadosData.carregarDeFicheiroBinario(FICHEIRO_UTILIZADORES);
-        if (dadosOptional.isPresent()) {
-            Dados d = dadosOptional.get();
+        Optional<Dados> dadosUtilizadores = DadosData.carregarDeFicheiroBinario(FICHEIRO_UTILIZADORES);
+        Optional<Map<String, Album>> dadosAlbuns = DadosData.carregarDeFicheiroBinario(FICHEIRO_ALBUNS);
+    
+        if (dadosUtilizadores.isPresent()) {
+            Dados d = dadosUtilizadores.get();
             this.utilizadores = d.getUtilizadorMap();
-            this.albuns = d.getAlbumMap();
         } else {
             this.utilizadores = new HashMap<>();
-            this.albuns = new HashMap<>();
         }
+    
+        this.albuns = dadosAlbuns.orElse(new HashMap<>());
     }
+    
 
-    public void guardarDados() {
+    public void guardarUtilizadores() {
         DadosData.guardarEmFicheiroBinario(FICHEIRO_UTILIZADORES, this);
     }
+    
+    public void guardarAlbuns() {
+        DadosData.guardarEmFicheiroBinario(FICHEIRO_ALBUNS, this.albuns);
+    }
+    
+    
 
     public Dados(Map<String, Utilizador> utilizadores, Map<String, Album> albuns) {
         this.utilizadores = utilizadores;
