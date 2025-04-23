@@ -40,5 +40,9 @@ public class Free implements PlanoSubscricao {
     public boolean podeUsarPlaylistsInteligentes() {
         return false;
     }
+
+    public String toString() {
+        return "Plano Normal (" + pontos + " pontos)";
+    }
 }
 
