@@ -39,7 +39,7 @@ public class Controller {
         String email = dadosInput.get(1);
         String morada = dadosInput.get(2);
         String planoStr = dadosInput.get(3).toUpperCase();
-
+    
         PlanoSubscricao plano = switch (planoStr) {
             case "FREE" -> new Free();
             case "PREMIUMBASE" -> new PremiumBase();
@@ -49,10 +49,9 @@ public class Controller {
                 yield new Free();
             }
         };
-
-        Utilizador novo = new Utilizador(nome, email, morada, plano);
+    
         try {
-            gestor.adicionarUtilizador(novo);
+            gestor.adicionarUtilizador(nome, email, morada, plano);
             Text.mostrarUtilizadorCriado();
         } catch (IllegalArgumentException e) {
             Text.mostrarErroUtilizador(e.getMessage());
@@ -92,8 +91,8 @@ public class Controller {
                     List<String> dados = Text.mostrarReproduzirConteudo();
                     String tipo = dados.get(0);
                     String id = dados.get(1);
-                    Utilizador u = gestor.getUtilizadorAtual();
-                    // reproduzirConteudo(u, tipo, id);
+                    String email = gestor.getEmailUtilizadorAtual();
+                    // reproduzirConteudo(email, tipo, id);
                 }
                 case "3" -> {
                     String email = Text.mostrarGerarPlaylistAutomatica();
