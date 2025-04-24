@@ -94,8 +94,7 @@ public class Controller {
                 }
                 case "4" -> {
                     Text.mostrarMenuEstatisticas();
-                    //String est = Text.mostrarMenuEstatisticas();
-                    // mostrarEstatistica(est);
+                    // mostrarEstatistica(Text.mostrarMenuEstatisticas());
                 }
                 case "5" -> Text.mostrarGuardarEstado();
                 case "6" -> Text.mostrarCarregarEstado();
@@ -109,34 +108,34 @@ public class Controller {
         List<String> dadosAlbum = Text.mostrarAdicionarAlbum();
         String nomeAlbum = dadosAlbum.get(0);
         String artista = dadosAlbum.get(1);
+        List<Musica> musicas = new ArrayList<>();
 
-        try {
-            gestor.iniciarCriacaoAlbum(nomeAlbum, artista);
-
-            boolean adicionarMais = true;
-            while (adicionarMais) {
-                List<String> dadosMusica = Text.mostrarAdicionarMusica();
-                try {
-                    gestor.adicionarMusicaAoAlbum(
-                        dadosMusica.get(0), // título
-                        dadosMusica.get(1), // artista
-                        dadosMusica.get(2), // editora
-                        dadosMusica.get(3), // letra
-                        dadosMusica.get(4), // notas
-                        dadosMusica.get(5), // género
-                        Double.parseDouble(dadosMusica.get(6)) // duração
-                    );
-                } catch (Exception e) {
-                    System.out.println("❌ Erro ao adicionar música: " + e.getMessage());
-                }
-
-                String continuar = Text.perguntarSeAdicionaMaisMusica();
-                if (!continuar.equalsIgnoreCase("s")) {
-                    adicionarMais = false;
-                }
+        boolean adicionarMais = true;
+        while (adicionarMais) {
+            List<String> dadosMusica = Text.mostrarAdicionarMusica();
+            try {
+                Musica m = new Musica(
+                    dadosMusica.get(0), // título
+                    dadosMusica.get(1), // artista
+                    dadosMusica.get(2), // editora
+                    dadosMusica.get(3), // letra
+                    dadosMusica.get(4), // notas
+                    dadosMusica.get(5), // género
+                    Double.parseDouble(dadosMusica.get(6)) // duração
+                );
+                musicas.add(m);
+            } catch (Exception e) {
+                System.out.println("❌ Erro ao adicionar música: " + e.getMessage());
             }
 
-            gestor.finalizarCriacaoAlbum();
+            String continuar = Text.perguntarSeAdicionaMaisMusica();
+            if (!continuar.equalsIgnoreCase("s")) {
+                adicionarMais = false;
+            }
+        }
+
+        try {
+            gestor.criarAlbum(nomeAlbum, artista, musicas);
             Text.mostrarAlbumAdicionadoComSucesso();
         } catch (Exception e) {
             Text.mostrarErroAdicionarAlbum(e.getMessage());

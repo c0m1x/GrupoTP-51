@@ -106,6 +106,16 @@ public class Dados implements Serializable {
         this.albuns.put(nome, a.clone());
     }
 
+    public void criarAlbum(String nome, String artista, List<Musica> musicas) {
+        if (albuns.containsKey(nome)) {
+            throw new IllegalArgumentException("Já existe um álbum com esse nome.");
+        }
+
+        Album album = new Album(nome, artista, musicas);
+        adicionarAlbum(album);
+        guardarAlbuns();
+    }
+
     public void listarAlbuns() {
         if (albuns.isEmpty()) {
             System.out.println("ℹ️ Nenhum álbum registado.");
