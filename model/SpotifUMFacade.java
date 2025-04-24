@@ -34,10 +34,8 @@ public class SpotifUMFacade {
         return this.emailUtilizadorAtual;
     }
 
-    public void adicionarUtilizador(String nome, String email, String morada, PlanoSubscricao plano) {
-        Utilizador u = new Utilizador(nome, email, morada, plano);
-        dados.adicionarUtilizador(u);
-        dados.guardarUtilizadores();
+    public void criarUtilizador(String nome, String email, String morada, PlanoSubscricao plano){
+        dados.criarUtilizador(nome,email,morada,plano);
     }
 
     public void listarUtilizadores() {

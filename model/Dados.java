@@ -22,14 +22,6 @@ public class Dados implements Serializable {
         this.albuns = dadosAlbuns.orElse(new HashMap<>());
     }
 
-    public void guardarUtilizadores() {
-        DadosData.guardarEmFicheiroBinario(FICHEIRO_UTILIZADORES, this);
-    }
-
-    public void guardarAlbuns() {
-        DadosData.guardarEmFicheiroBinario(FICHEIRO_ALBUNS, this.albuns);
-    }
-
     public Dados(Map<String, Utilizador> utilizadores, Map<String, Album> albuns) {
         this.utilizadores = utilizadores;
         this.albuns = albuns;
@@ -41,6 +33,10 @@ public class Dados implements Serializable {
     }
 
     // UTILIZADORES
+
+    public void guardarUtilizadores() {
+        DadosData.guardarEmFicheiroBinario(FICHEIRO_UTILIZADORES, this);
+    }
 
     public Map<String, Utilizador> getUtilizadorMap() {
         Map<String, Utilizador> res = new HashMap<>();
@@ -63,11 +59,21 @@ public class Dados implements Serializable {
 
     public void adicionarUtilizador(Utilizador u) {
         String email = u.getEmail();
-        if (this.utilizadores.containsKey(email)) {
+        if (existeUtilizador(email)) {
             throw new IllegalArgumentException("Já existe um utilizador com esse email.");
         }
         this.utilizadores.put(email, u.clone());
     }
+
+    public void criarUtilizador(String nome, String email, String morada, PlanoSubscricao plano) {
+        if (existeUtilizador(email)) {
+            throw new IllegalArgumentException("Já existe um utilizador com esse email.");
+        }
+        Utilizador u = new Utilizador(nome, email, morada, plano);
+        adicionarUtilizador(u);
+        guardarUtilizadores();
+    }
+
 
     public void listarUtilizadores() {
         if (utilizadores.isEmpty()) {
@@ -82,6 +88,10 @@ public class Dados implements Serializable {
     }
 
     // ALBUNS
+
+    public void guardarAlbuns() {
+        DadosData.guardarEmFicheiroBinario(FICHEIRO_ALBUNS, this.albuns);
+    }
 
     public Map<String, Album> getAlbumMap() {
         Map<String, Album> res = new HashMap<>();
@@ -110,7 +120,6 @@ public class Dados implements Serializable {
         if (albuns.containsKey(nome)) {
             throw new IllegalArgumentException("Já existe um álbum com esse nome.");
         }
-
         Album album = new Album(nome, artista, musicas);
         adicionarAlbum(album);
         guardarAlbuns();

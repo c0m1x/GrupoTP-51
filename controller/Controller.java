@@ -34,29 +34,6 @@ public class Controller {
         }
     }
 
-    private void criarUtilizador(List<String> dadosInput) {
-        String nome = dadosInput.get(0);
-        String email = dadosInput.get(1);
-        String morada = dadosInput.get(2);
-        String planoStr = dadosInput.get(3).toUpperCase();
-
-        PlanoSubscricao plano = switch (planoStr) {
-            case "FREE" -> new Free();
-            case "PREMIUMBASE" -> new PremiumBase();
-            case "PREMIUMTOP" -> new PremiumTop();
-            default -> {
-                Text.mostrarPlanoInvalido();
-                yield new Free();
-            }
-        };
-
-        try {
-            gestor.adicionarUtilizador(nome, email, morada, plano);
-            Text.mostrarUtilizadorCriado();
-        } catch (IllegalArgumentException e) {
-            Text.mostrarErroUtilizador(e.getMessage());
-        }
-    }
 
     private void menuAdministrador() {
         boolean voltar = false;
@@ -64,8 +41,8 @@ public class Controller {
             String escolha = Text.mostrarMenuAdministrador();
             switch (escolha) {
                 case "1" ->{ 
-                    List<String> dados = Text.mostrarAdicionarAlbum();
-                    criarAlbum(dados);}
+                    List<String> dadosAlbum = Text.mostrarAdicionarAlbum();
+                    criarAlbum(dadosAlbum);}
                 case "2" -> {
                     List<String> dadosPlaylist = Text.mostrarCriarPlaylist();
                     // criarPlaylist(dadosPlaylist);
@@ -106,6 +83,32 @@ public class Controller {
         }
     }
 
+    //CRIA USER
+    private void criarUtilizador(List<String> dadosInput) {
+        String nome = dadosInput.get(0);
+        String email = dadosInput.get(1);
+        String morada = dadosInput.get(2);
+        String planoStr = dadosInput.get(3).toUpperCase();
+
+        PlanoSubscricao plano = switch (planoStr) {
+            case "FREE" -> new Free();
+            case "PREMIUMBASE" -> new PremiumBase();
+            case "PREMIUMTOP" -> new PremiumTop();
+            default -> {
+                Text.mostrarPlanoInvalido();
+                yield new Free();
+            }
+        };
+
+        try {
+            gestor.criarUtilizador(nome, email, morada, plano);
+            Text.mostrarUtilizadorCriado();
+        } catch (IllegalArgumentException e) {
+            Text.mostrarErroUtilizador(e.getMessage());
+        }
+    }
+
+    //CRIA ALBUM
     private void criarAlbum(List<String> dadosInput) {
         String nomeAlbum = dadosInput.get(0);
         String artista = dadosInput.get(1);
