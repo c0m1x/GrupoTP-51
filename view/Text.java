@@ -22,12 +22,9 @@ public class Text {
         do {
             System.out.print("Email: ");
             email = scanner.nextLine();
-            
-            if (!validarEmail(email)) {
+            if (!validarEmail(email))
                 System.out.println("❌ Email inválido. Por favor, introduza um email válido.");
-            }
         } while (!validarEmail(email));
-        
         return email;
     }
 
@@ -50,35 +47,46 @@ public class Text {
     public static List<String> mostrarCriarUtilizador() {
         System.out.println("\n👤 Criar novo utilizador");
         List<String> dados = new ArrayList<>();
-        
-        System.out.print("Nome: ");
-        dados.add(scanner.nextLine());
-        
+
+        String nome;
+        do {
+            System.out.print("Nome: ");
+            nome = scanner.nextLine();
+            if (!validarNome(nome))
+                System.out.println("❌ Nome inválido. Deve ter pelo menos 2 caracteres.");
+        } while (!validarNome(nome));
+        dados.add(nome);
+
         String email;
         do {
             System.out.print("Email: ");
             email = scanner.nextLine();
-            
-            if (!validarEmail(email)) {
+            if (!validarEmail(email))
                 System.out.println("❌ Email inválido. Por favor, introduza um email válido.");
-            }
         } while (!validarEmail(email));
         dados.add(email);
-        
+
         String morada;
         do {
             System.out.print("Morada: ");
             morada = scanner.nextLine();
-            
-            if (morada == null || morada.isBlank()) {
+            if (!validarMorada(morada))
                 System.out.println("❌ Morada inválida. Por favor, introduza uma morada válida.");
-            }
-        } while (morada == null || morada.isBlank());
+        } while (!validarMorada(morada));
         dados.add(morada);
-        
-        System.out.print("Plano (Free, PremiumBase, PremiumTop): ");
-        dados.add(scanner.nextLine());
-        
+
+        String plano;
+        do {
+            System.out.print("Plano (Free, PremiumBase, PremiumTop): ");
+            plano = scanner.nextLine();
+            if (!validarPlano(plano)) {
+                mostrarPlanoInvalido();
+                plano = "Free";
+                break;
+            }
+        } while (!validarPlano(plano));
+        dados.add(plano);
+
         return dados;
     }
 
@@ -119,27 +127,32 @@ public class Text {
     public static List<String> mostrarReproduzirConteudo() {
         System.out.println("\n▶️ Reproduzir conteúdo");
         List<String> dados = new ArrayList<>();
-        dados.add(scanner.nextLine());
-        System.out.print("Tipo (musica/playlist): ");
-        dados.add(scanner.nextLine());
+        String tipo;
+        do {
+            System.out.print("Tipo (musica/playlist): ");
+            tipo = scanner.nextLine();
+            if (!validarTipoConteudo(tipo))
+                System.out.println("❌ Tipo inválido. Escolha entre 'musica' ou 'playlist'.");
+        } while (!validarTipoConteudo(tipo));
+        dados.add(tipo);
+
         System.out.print("ID ou nome do conteúdo: ");
         dados.add(scanner.nextLine());
+
         return dados;
     }
 
     public static String mostrarGerarPlaylistAutomatica() {
         System.out.println("\n⚙️ Gerar playlist automática");
-        
+
         String email;
         do {
             System.out.print("Email do utilizador: ");
             email = scanner.nextLine();
-            
-            if (!validarEmail(email)) {
+            if (!validarEmail(email))
                 System.out.println("❌ Email inválido. Por favor, introduza um email válido.");
-            }
         } while (!validarEmail(email));
-        
+
         return email;
     }
 
@@ -170,37 +183,52 @@ public class Text {
     public static void mostrarAlbumAdicionadoComSucesso() {
         System.out.println("✅ Álbum adicionado com sucesso!");
     }
-    
-    
-    // Métodos novos para adicionar música, álbum e criar playlist
 
     public static List<String> mostrarAdicionarAlbumComMusicas() {
-        Scanner sc = new Scanner(System.in);
+        System.out.println("\n💿 Adicionar novo álbum com músicas");
         List<String> dados = new ArrayList<>();
+
         System.out.print("🎵 Nome do álbum: ");
-        dados.add(sc.nextLine());
+        dados.add(scanner.nextLine());
+
         System.out.print("🎤 Artista: ");
-        dados.add(sc.nextLine());
-        System.out.print("🎶 Quantas músicas deseja adicionar? ");
-        int n = Integer.parseInt(sc.nextLine());
-        dados.add(String.valueOf(n));
-        
+        dados.add(scanner.nextLine());
+
+        int n;
+        while (true) {
+            System.out.print("🎶 Quantas músicas deseja adicionar? ");
+            String input = scanner.nextLine();
+            if (validarNumeroMusicas(input)) {
+                n = Integer.parseInt(input);
+                dados.add(input);
+                break;
+            } else {
+                System.out.println("⚠️ Número inválido. Introduza um número inteiro positivo.");
+            }
+        }
+
         for (int i = 0; i < n; i++) {
             System.out.println("→ Música " + (i + 1) + ":");
+
             System.out.print("  Título: ");
-            dados.add(sc.nextLine());
+            dados.add(scanner.nextLine());
+
             System.out.print("  Nome da editora: ");
-            dados.add(sc.nextLine());
+            dados.add(scanner.nextLine());
+
             System.out.print("  Letra: ");
-            dados.add(sc.nextLine());
+            dados.add(scanner.nextLine());
+
             System.out.print("  Notas musicais: ");
-            dados.add(sc.nextLine());
+            dados.add(scanner.nextLine());
+
             System.out.print("  Género: ");
-            dados.add(sc.nextLine());
+            dados.add(scanner.nextLine());
+
             String duracao;
             while (true) {
                 System.out.print("  Duração (em segundos): ");
-                duracao = sc.nextLine();
+                duracao = scanner.nextLine();
                 try {
                     Integer.parseInt(duracao);
                     break;
@@ -209,12 +237,14 @@ public class Text {
                 }
             }
             dados.add(duracao);
+
             System.out.print("  ID único da música: ");
-            dados.add(sc.nextLine());
+            dados.add(scanner.nextLine());
         }
+
         return dados;
     }
-    
+
     public static List<String> mostrarAdicionarAlbum() {
         System.out.println("\n💿 Adicionar novo álbum");
         List<String> dados = new ArrayList<>();
@@ -228,45 +258,64 @@ public class Text {
     public static List<String> mostrarCriarPlaylist() {
         System.out.println("\n📻 Criar nova playlist");
         List<String> dados = new ArrayList<>();
-        
+
         String email;
         do {
             System.out.print("Email do utilizador: ");
             email = scanner.nextLine();
-            
-            if (!validarEmail(email)) {
+            if (!validarEmail(email))
                 System.out.println("❌ Email inválido. Por favor, introduza um email válido.");
-            }
         } while (!validarEmail(email));
         dados.add(email);
-        
+
         System.out.print("Nome da playlist: ");
         dados.add(scanner.nextLine());
+
         return dados;
     }
 
-///////////////////////////////Funções auxiliares de validação de texto //////////////////////////////////////
-    
-/// Função para validar o formato de um email
+    /////////// Funções de validação //////////
+
     public static boolean validarEmail(String email) {
         if (email == null || email.isBlank()) return false;
-
         String[] partes = email.split("@");
         if (partes.length != 2) return false;
-
         String antesDoArroba = partes[0];
         String depoisDoArroba = partes[1];
-
         if (antesDoArroba.isBlank() || depoisDoArroba.isBlank()) return false;
         if (!depoisDoArroba.contains(".")) return false;
-
-        String[] dominioPartes = depoisDoArroba.split("\\.");
-        if (dominioPartes.length < 2) return false;
-
-        for (String parte : dominioPartes) {
+        for (String parte : depoisDoArroba.split("\\.")) {
             if (parte.isBlank()) return false;
         }
-
         return true;
+    }
+
+    public static boolean validarNome(String nome) {
+        return nome != null && !nome.isBlank() && nome.length() >= 2;
+    }
+
+    public static boolean validarMorada(String morada) {
+        return morada != null && !morada.isBlank();
+    }
+
+    public static boolean validarPlano(String plano) {
+        if (plano == null || plano.isBlank()) return false;
+        String p = plano.trim().toLowerCase();
+        return p.equals("free") || p.equals("premiumbase") || p.equals("premiumtop");
+    }
+
+    public static boolean validarTipoConteudo(String tipo) {
+        if (tipo == null || tipo.isBlank()) return false;
+        String t = tipo.trim().toLowerCase();
+        return t.equals("musica") || t.equals("playlist");
+    }
+
+    public static boolean validarNumeroMusicas(String numeroMusicas) {
+        try {
+            int num = Integer.parseInt(numeroMusicas);
+            return num > 0;
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 }
