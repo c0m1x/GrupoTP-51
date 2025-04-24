@@ -57,12 +57,6 @@ public class Album implements Serializable {
         for(Musica m : musicas) {
             this.musicas.add(m.clone());
         }
-    }
-
-    public void adicionaMusica(Musica m) {
-        if (m != null && !this.musicas.contains(m)) {
-            this.musicas.add(m.clone());
-        }
     }    
 
     public Album clone(){

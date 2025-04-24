@@ -177,6 +177,8 @@ public class Text {
         System.out.println("📂 Estado carregado com sucesso!");
     }
 
+    //ALBUNS
+    
     public static void mostrarErroAdicionarAlbum(String mensagem) {
         System.out.println("❌ Erro ao adicionar álbum: " + mensagem);
     }
@@ -185,63 +187,6 @@ public class Text {
         System.out.println("✅ Álbum adicionado com sucesso!");
     }
 
-    //public static List<String> mostrarAdicionarAlbumComMusicas() {
-    //    System.out.println("\n💿 Adicionar novo álbum com músicas");
-    //    List<String> dados = new ArrayList<>();
-//
-    //    System.out.print("🎵 Nome do álbum: ");
-    //    dados.add(scanner.nextLine());
-//
-    //    System.out.print("🎤 Artista: ");
-    //    dados.add(scanner.nextLine());
-//
-    //    int n;
-    //    while (true) {
-    //        System.out.print("🎶 Quantas músicas deseja adicionar? ");
-    //        String input = scanner.nextLine();
-    //        if (validarNumeroMusicas(input)) {
-    //            n = Integer.parseInt(input);
-    //            dados.add(input);
-    //            break;
-    //        } else {
-    //            System.out.println("⚠️ Número inválido. Introduza um número inteiro positivo.");
-    //        }
-    //    }
-//
-    //    for (int i = 0; i < n; i++) {
-    //        System.out.println("→ Música " + (i + 1) + ":");
-//
-    //        System.out.print("  Título: ");
-    //        dados.add(scanner.nextLine());
-//
-    //        System.out.print("  Nome da editora: ");
-    //        dados.add(scanner.nextLine());
-//
-    //        System.out.print("  Letra: ");
-    //        dados.add(scanner.nextLine());
-//
-    //        System.out.print("  Notas musicais: ");
-    //        dados.add(scanner.nextLine());
-//
-    //        System.out.print("  Género: ");
-    //        dados.add(scanner.nextLine());
-//
-    //        String duracao;
-    //        while (true) {
-    //            System.out.print("  Duração (em segundos): ");
-    //            duracao = scanner.nextLine();
-    //            try {
-    //                Integer.parseInt(duracao);
-    //                break;
-    //            } catch (NumberFormatException e) {
-    //                System.out.println("⚠️ Duração inválida. Insira um número inteiro.");
-    //            }
-    //        }
-    //        dados.add(duracao);
-    //    }
-//
-    //    return dados;
-    //}
 
     public static List<String> mostrarAdicionarAlbum() {
         System.out.println("\n💿 Adicionar novo álbum");
@@ -250,25 +195,6 @@ public class Text {
         dados.add(scanner.nextLine());
         System.out.print("Artista: ");
         dados.add(scanner.nextLine());
-        return dados;
-    }
-
-    public static List<String> mostrarCriarPlaylist() {
-        System.out.println("\n📻 Criar nova playlist");
-        List<String> dados = new ArrayList<>();
-
-        String email;
-        do {
-            System.out.print("Email do utilizador: ");
-            email = scanner.nextLine();
-            if (!validarEmail(email))
-                System.out.println("❌ Email inválido. Por favor, introduza um email válido.");
-        } while (!validarEmail(email));
-        dados.add(email);
-
-        System.out.print("Nome da playlist: ");
-        dados.add(scanner.nextLine());
-
         return dados;
     }
 
@@ -314,6 +240,27 @@ public class Text {
         return scanner.nextLine().trim();
     }
     
+
+
+    public static List<String> mostrarCriarPlaylist() {
+        System.out.println("\n📻 Criar nova playlist");
+        List<String> dados = new ArrayList<>();
+
+        String email;
+        do {
+            System.out.print("Email do utilizador: ");
+            email = scanner.nextLine();
+            if (!validarEmail(email))
+                System.out.println("❌ Email inválido. Por favor, introduza um email válido.");
+        } while (!validarEmail(email));
+        dados.add(email);
+
+        System.out.print("Nome da playlist: ");
+        dados.add(scanner.nextLine());
+
+        return dados;
+    }
+
     
 
     /////////// Funções de validação //////////
@@ -352,12 +299,4 @@ public class Text {
         return t.equals("musica") || t.equals("playlist");
     }
 
-    public static boolean validarNumeroMusicas(String numeroMusicas) {
-        try {
-            int num = Integer.parseInt(numeroMusicas);
-            return num > 0;
-        } catch (NumberFormatException e) {
-            return false;
-        }
-    }
 }

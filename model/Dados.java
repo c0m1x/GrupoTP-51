@@ -1,7 +1,6 @@
 import java.util.*;
 import java.io.Serializable;
 
-
 public class Dados implements Serializable {
     private Map<String, Utilizador> utilizadores;
     private Map<String, Album> albuns;
@@ -9,41 +8,39 @@ public class Dados implements Serializable {
     private static final String FICHEIRO_UTILIZADORES = "utilizadores.bin";
     private static final String FICHEIRO_ALBUNS = "albuns.bin";
 
-
     public Dados() {
         Optional<Dados> dadosUtilizadores = DadosData.carregarDeFicheiroBinario(FICHEIRO_UTILIZADORES);
         Optional<Map<String, Album>> dadosAlbuns = DadosData.carregarDeFicheiroBinario(FICHEIRO_ALBUNS);
-    
+
         if (dadosUtilizadores.isPresent()) {
             Dados d = dadosUtilizadores.get();
             this.utilizadores = d.getUtilizadorMap();
         } else {
             this.utilizadores = new HashMap<>();
         }
-    
+
         this.albuns = dadosAlbuns.orElse(new HashMap<>());
     }
-    
 
     public void guardarUtilizadores() {
         DadosData.guardarEmFicheiroBinario(FICHEIRO_UTILIZADORES, this);
     }
-    
+
     public void guardarAlbuns() {
         DadosData.guardarEmFicheiroBinario(FICHEIRO_ALBUNS, this.albuns);
     }
-    
-    
 
     public Dados(Map<String, Utilizador> utilizadores, Map<String, Album> albuns) {
         this.utilizadores = utilizadores;
-        this.albuns = albuns; 
+        this.albuns = albuns;
     }
 
     public Dados(Dados umGestor) {
         this.utilizadores = umGestor.getUtilizadorMap();
         this.albuns = umGestor.getAlbumMap();
     }
+
+    // UTILIZADORES
 
     public Map<String, Utilizador> getUtilizadorMap() {
         Map<String, Utilizador> res = new HashMap<>();
@@ -60,14 +57,12 @@ public class Dados implements Serializable {
         }
     }
 
-
     public boolean existeUtilizador(String email) {
         return utilizadores.containsKey(email);
     }
 
     public void adicionarUtilizador(Utilizador u) {
         String email = u.getEmail();
-        
         if (this.utilizadores.containsKey(email)) {
             throw new IllegalArgumentException("Já existe um utilizador com esse email.");
         }
@@ -86,6 +81,8 @@ public class Dados implements Serializable {
         }
     }
 
+    // ALBUNS
+
     public Map<String, Album> getAlbumMap() {
         Map<String, Album> res = new HashMap<>();
         for (Map.Entry<String, Album> entry : this.albuns.entrySet()) {
@@ -103,20 +100,19 @@ public class Dados implements Serializable {
 
     public void adicionarAlbum(Album a) {
         String nome = a.getNome();
-        
         if (this.albuns.containsKey(nome)) {
             throw new IllegalArgumentException("Já existe um álbum com esse nome.");
         }
         this.albuns.put(nome, a.clone());
     }
-    
+
     public void listarAlbuns() {
         if (albuns.isEmpty()) {
-            System.out.println("ℹ️ Nenhum album registado.");
+            System.out.println("ℹ️ Nenhum álbum registado.");
             return;
         }
 
-        System.out.println("\n📋 Lista de albuns registados:");
+        System.out.println("\n📋 Lista de álbuns registados:");
         for (Album a : albuns.values()) {
             System.out.println("- " + a.getNome() + " | " + a.getArtista() + " | " + a.getMusicas());
         }

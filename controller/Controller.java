@@ -19,7 +19,7 @@ public class Controller {
                         gestor.login(email);
                         Text.mostrarLoginSucesso();
                         menuUtilizador();
-                        gestor.logout(); // limpa sessão ao sair
+                        gestor.logout();
                     } catch (IllegalArgumentException e) {
                         Text.mostrarErroLogin(e.getMessage());
                     }
@@ -39,7 +39,7 @@ public class Controller {
         String email = dadosInput.get(1);
         String morada = dadosInput.get(2);
         String planoStr = dadosInput.get(3).toUpperCase();
-    
+
         PlanoSubscricao plano = switch (planoStr) {
             case "FREE" -> new Free();
             case "PREMIUMBASE" -> new PremiumBase();
@@ -49,7 +49,7 @@ public class Controller {
                 yield new Free();
             }
         };
-    
+
         try {
             gestor.adicionarUtilizador(nome, email, morada, plano);
             Text.mostrarUtilizadorCriado();
@@ -63,9 +63,7 @@ public class Controller {
         while (!voltar) {
             String escolha = Text.mostrarMenuAdministrador();
             switch (escolha) {
-                case "1" -> { // Agora o "2" cria o álbum + músicas
-                criarAlbum();
-                }
+                case "1" -> criarAlbum();
                 case "2" -> {
                     List<String> dadosPlaylist = Text.mostrarCriarPlaylist();
                     // criarPlaylist(dadosPlaylist);
@@ -77,7 +75,7 @@ public class Controller {
             }
         }
     }
-    
+
     private void menuUtilizador() {
         boolean voltar = false;
         while (!voltar) {
@@ -106,46 +104,42 @@ public class Controller {
             }
         }
     }
-  
+
     private void criarAlbum() {
         List<String> dadosAlbum = Text.mostrarAdicionarAlbum();
         String nomeAlbum = dadosAlbum.get(0);
         String artista = dadosAlbum.get(1);
-    
-        List<Musica> musicas = new ArrayList<>();
-    
-        boolean adicionarMais = true;
-        while (adicionarMais) {
-            List<String> dadosMusica = Text.mostrarAdicionarMusica();
-            try {
-                Musica m = new Musica(
-                    dadosMusica.get(0), // título
-                    dadosMusica.get(1), // artista
-                    dadosMusica.get(2), // editora
-                    dadosMusica.get(3), // letra
-                    dadosMusica.get(4), // notas
-                    dadosMusica.get(5), // género
-                    Double.parseDouble(dadosMusica.get(6)) // duração
-                );
-                musicas.add(m);
-            } catch (Exception e) {
-                System.out.println("❌ Erro ao criar música: " + e.getMessage());
-            }
-    
-            String continuar = Text.perguntarSeAdicionaMaisMusica();
-            if (!continuar.equalsIgnoreCase("s")) {
-                adicionarMais = false;
-            }
-        }
-    
+
         try {
-            gestor.adicionarAlbum(nomeAlbum, artista, musicas);
+            gestor.iniciarCriacaoAlbum(nomeAlbum, artista);
+
+            boolean adicionarMais = true;
+            while (adicionarMais) {
+                List<String> dadosMusica = Text.mostrarAdicionarMusica();
+                try {
+                    gestor.adicionarMusicaAoAlbum(
+                        dadosMusica.get(0), // título
+                        dadosMusica.get(1), // artista
+                        dadosMusica.get(2), // editora
+                        dadosMusica.get(3), // letra
+                        dadosMusica.get(4), // notas
+                        dadosMusica.get(5), // género
+                        Double.parseDouble(dadosMusica.get(6)) // duração
+                    );
+                } catch (Exception e) {
+                    System.out.println("❌ Erro ao adicionar música: " + e.getMessage());
+                }
+
+                String continuar = Text.perguntarSeAdicionaMaisMusica();
+                if (!continuar.equalsIgnoreCase("s")) {
+                    adicionarMais = false;
+                }
+            }
+
+            gestor.finalizarCriacaoAlbum();
             Text.mostrarAlbumAdicionadoComSucesso();
         } catch (Exception e) {
             Text.mostrarErroAdicionarAlbum(e.getMessage());
         }
     }
-    
-    
-    
 }
