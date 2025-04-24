@@ -18,8 +18,17 @@ public class Text {
     }
 
     public static String mostrarEmailLogin() {
-        System.out.print("Email: ");
-        return scanner.nextLine();
+        String email;
+        do {
+            System.out.print("Email: ");
+            email = scanner.nextLine();
+            
+            if (!validarEmail(email)) {
+                System.out.println("❌ Email inválido. Por favor, introduza um email válido.");
+            }
+        } while (!validarEmail(email));
+        
+        return email;
     }
 
     public static void mostrarLoginSucesso() {
@@ -41,14 +50,35 @@ public class Text {
     public static List<String> mostrarCriarUtilizador() {
         System.out.println("\n👤 Criar novo utilizador");
         List<String> dados = new ArrayList<>();
+        
         System.out.print("Nome: ");
         dados.add(scanner.nextLine());
-        System.out.print("Email: ");
-        dados.add(scanner.nextLine());
-        System.out.print("Morada: ");
-        dados.add(scanner.nextLine());
+        
+        String email;
+        do {
+            System.out.print("Email: ");
+            email = scanner.nextLine();
+            
+            if (!validarEmail(email)) {
+                System.out.println("❌ Email inválido. Por favor, introduza um email válido.");
+            }
+        } while (!validarEmail(email));
+        dados.add(email);
+        
+        String morada;
+        do {
+            System.out.print("Morada: ");
+            morada = scanner.nextLine();
+            
+            if (morada == null || morada.isBlank()) {
+                System.out.println("❌ Morada inválida. Por favor, introduza uma morada válida.");
+            }
+        } while (morada == null || morada.isBlank());
+        dados.add(morada);
+        
         System.out.print("Plano (Free, PremiumBase, PremiumTop): ");
         dados.add(scanner.nextLine());
+        
         return dados;
     }
 
@@ -99,8 +129,18 @@ public class Text {
 
     public static String mostrarGerarPlaylistAutomatica() {
         System.out.println("\n⚙️ Gerar playlist automática");
-        System.out.print("Email do utilizador: ");
-        return scanner.nextLine();
+        
+        String email;
+        do {
+            System.out.print("Email do utilizador: ");
+            email = scanner.nextLine();
+            
+            if (!validarEmail(email)) {
+                System.out.println("❌ Email inválido. Por favor, introduza um email válido.");
+            }
+        } while (!validarEmail(email));
+        
+        return email;
     }
 
     public static void mostrarMenuEstatisticas() {
@@ -188,10 +228,45 @@ public class Text {
     public static List<String> mostrarCriarPlaylist() {
         System.out.println("\n📻 Criar nova playlist");
         List<String> dados = new ArrayList<>();
-        System.out.print("Email do utilizador: ");
-        dados.add(scanner.nextLine());
+        
+        String email;
+        do {
+            System.out.print("Email do utilizador: ");
+            email = scanner.nextLine();
+            
+            if (!validarEmail(email)) {
+                System.out.println("❌ Email inválido. Por favor, introduza um email válido.");
+            }
+        } while (!validarEmail(email));
+        dados.add(email);
+        
         System.out.print("Nome da playlist: ");
         dados.add(scanner.nextLine());
         return dados;
+    }
+
+///////////////////////////////Funções auxiliares de validação de texto //////////////////////////////////////
+    
+/// Função para validar o formato de um email
+    public static boolean validarEmail(String email) {
+        if (email == null || email.isBlank()) return false;
+
+        String[] partes = email.split("@");
+        if (partes.length != 2) return false;
+
+        String antesDoArroba = partes[0];
+        String depoisDoArroba = partes[1];
+
+        if (antesDoArroba.isBlank() || depoisDoArroba.isBlank()) return false;
+        if (!depoisDoArroba.contains(".")) return false;
+
+        String[] dominioPartes = depoisDoArroba.split("\\.");
+        if (dominioPartes.length < 2) return false;
+
+        for (String parte : dominioPartes) {
+            if (parte.isBlank()) return false;
+        }
+
+        return true;
     }
 }
