@@ -1,6 +1,7 @@
 import java.util.*;
 import java.io.Serializable;
 
+
 public class Dados implements Serializable {
     private Map<String, Utilizador> utilizadores;
     private Map<String, Album> albuns;
@@ -100,21 +101,29 @@ public class Dados implements Serializable {
         }
     }
 
-    public void adicionarAlbum(Album album) {
-        if (album != null && !albuns.containsKey(album.getNome())) {
-            albuns.put(album.getNome(), album.clone());
+    public void adicionarAlbum(Album a) {
+        String nome = a.getNome();
+        
+        if (this.albuns.containsKey(nome)) {
+            throw new IllegalArgumentException("Já existe um álbum com esse nome.");
+        }
+        this.albuns.put(nome, a.clone());
+    }
+    
+    public void listarAlbuns() {
+        if (albuns.isEmpty()) {
+            System.out.println("ℹ️ Nenhum album registado.");
+            return;
+        }
+
+        System.out.println("\n📋 Lista de albuns registados:");
+        for (Album a : albuns.values()) {
+            System.out.println("- " + a.getNome() + " | " + a.getArtista() + " | " + a.getMusicas());
         }
     }
 
     public Album procurarAlbum(String nome) {
         return albuns.get(nome);
-    }
-
-    public void adicionarMusicasAoAlbum(String nomeAlbum, Musica musica) {
-        Album album = albuns.get(nomeAlbum);
-        if (album != null && musica != null) {
-            album.getMusicas().add(musica.clone());
-        }
     }
 
     public void removerAlbum(String nome) {

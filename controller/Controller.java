@@ -64,14 +64,14 @@ public class Controller {
             String escolha = Text.mostrarMenuAdministrador();
             switch (escolha) {
                 case "1" -> { // Agora o "2" cria o álbum + músicas
-                    List<String> dadosAlbum = Text.mostrarAdicionarAlbumComMusicas();
-                    adicionarAlbumComMusicas(dadosAlbum);
+                criarAlbum();
                 }
                 case "2" -> {
                     List<String> dadosPlaylist = Text.mostrarCriarPlaylist();
                     // criarPlaylist(dadosPlaylist);
                 }
                 case "3" -> gestor.listarUtilizadores();
+                case "4" -> gestor.listarAlbuns();
                 case "0" -> voltar = true;
                 default -> Text.mostrarOpcaoInvalida();
             }
@@ -106,31 +106,46 @@ public class Controller {
             }
         }
     }
-
-    private void adicionarAlbumComMusicas(List<String> dadosAlbum) {
-            String nomeAlbum = dadosAlbum.get(0);
-            String artista = dadosAlbum.get(1); // usado em cada música
-            String generoAlbum = dadosAlbum.get(2); // não usado na classe Album, mas pode ser útil no futuro
-            int numMusicas = Integer.parseInt(dadosAlbum.get(3));
+  
+    private void criarAlbum() {
+        List<String> dadosAlbum = Text.mostrarAdicionarAlbum();
+        String nomeAlbum = dadosAlbum.get(0);
+        String artista = dadosAlbum.get(1);
     
-            List<Musica> musicas = new ArrayList<>();
-            for (int i = 0; i < numMusicas; i++) {
-                int offset = 4 + i * 7;
-                String nome = dadosAlbum.get(offset);              // Título da música
-                String nomeEditora = dadosAlbum.get(offset + 1);
-                String letra = dadosAlbum.get(offset + 2);
-                String notasMusicais = dadosAlbum.get(offset + 3);
-                String genero = dadosAlbum.get(offset + 4);
-                double duracao = Double.parseDouble(dadosAlbum.get(offset + 5));
-                String id = dadosAlbum.get(offset + 6);
+        List<Musica> musicas = new ArrayList<>();
     
-                Musica m = new Musica(nome, artista, nomeEditora, letra, notasMusicais, genero, duracao, id);
+        boolean adicionarMais = true;
+        while (adicionarMais) {
+            List<String> dadosMusica = Text.mostrarAdicionarMusica();
+            try {
+                Musica m = new Musica(
+                    dadosMusica.get(0), // título
+                    dadosMusica.get(1), // artista
+                    dadosMusica.get(2), // editora
+                    dadosMusica.get(3), // letra
+                    dadosMusica.get(4), // notas
+                    dadosMusica.get(5), // género
+                    Double.parseDouble(dadosMusica.get(6)) // duração
+                );
                 musicas.add(m);
+            } catch (Exception e) {
+                System.out.println("❌ Erro ao criar música: " + e.getMessage());
             }
     
-            gestor.adicionarAlbum(nomeAlbum, musicas);
-
+            String continuar = Text.perguntarSeAdicionaMaisMusica();
+            if (!continuar.equalsIgnoreCase("s")) {
+                adicionarMais = false;
+            }
+        }
+    
+        try {
+            gestor.adicionarAlbum(nomeAlbum, artista, musicas);
+            Text.mostrarAlbumAdicionadoComSucesso();
+        } catch (Exception e) {
+            Text.mostrarErroAdicionarAlbum(e.getMessage());
+        }
     }
+    
     
     
 }

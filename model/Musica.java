@@ -10,7 +10,7 @@ public class Musica implements Serializable {
     private String notasMusicais;
     private String genero;
     private Double duracao;
-    private String id;
+
 
 
     public Musica() {
@@ -21,10 +21,9 @@ public class Musica implements Serializable {
         this.notasMusicais = "";
         this.genero = "";
         this.duracao = 0.0;
-        this.id = "";
     }
 
-    public Musica(String nome, String artista, String nomeEditora, String letra, String notasMusicais, String genero, Double duracao, String id) {
+    public Musica(String nome, String artista, String nomeEditora, String letra, String notasMusicais, String genero, Double duracao) {
         this.nome = nome;
         this.artista = artista;
         this.nomeEditora = nomeEditora;
@@ -32,7 +31,6 @@ public class Musica implements Serializable {
         this.notasMusicais = notasMusicais;
         this.genero = genero;
         this.duracao = duracao;
-        this.id = id;
     }
 
     public Musica (Musica umaMusica){
@@ -43,7 +41,6 @@ public class Musica implements Serializable {
         this.notasMusicais = umaMusica.getNotasMusicais();
         this.genero = umaMusica.getGenero();
         this.duracao = umaMusica.getDuracao();
-        this.id = umaMusica.getId();
     }
 
     public void setNome(String nome) {
@@ -72,14 +69,6 @@ public class Musica implements Serializable {
 
     public void setDuracao(Double duracao) {
         this.duracao = duracao;
-    }
-
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public String getId() {
-        return id;
     }
 
     public Double getDuracao() {
@@ -124,8 +113,7 @@ public class Musica implements Serializable {
                this.letra.equals(m.getLetra()) &&
                this.notasMusicais.equals(m.getNotasMusicais()) &&
                this.genero.equals(m.getGenero()) &&
-               Double.compare(this.duracao, m.getDuracao()) == 0 &&
-               this.id.equals(m.getId());
+               Double.compare(this.duracao, m.getDuracao()) == 0;
     }
     
     public String toString() {
@@ -137,7 +125,6 @@ public class Musica implements Serializable {
         sb.append("Notas Musicais: ").append(this.notasMusicais).append("\n");
         sb.append("Género: ").append(this.genero).append("\n");
         sb.append("Duração: ").append(this.duracao).append("\n");
-        sb.append("Id: ").append(this.id).append("\n");
         return sb.toString();
     }
 

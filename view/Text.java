@@ -107,6 +107,7 @@ public class Text {
         System.out.println("1. Adicionar álbum");
         System.out.println("2. Criar playlist");
         System.out.println("3. Listar utilizadores");
+        System.out.println("4. Listar albuns");
         System.out.println("0. Voltar");
         System.out.print("Escolha uma opção: ");
         return scanner.nextLine();
@@ -184,66 +185,63 @@ public class Text {
         System.out.println("✅ Álbum adicionado com sucesso!");
     }
 
-    public static List<String> mostrarAdicionarAlbumComMusicas() {
-        System.out.println("\n💿 Adicionar novo álbum com músicas");
-        List<String> dados = new ArrayList<>();
-
-        System.out.print("🎵 Nome do álbum: ");
-        dados.add(scanner.nextLine());
-
-        System.out.print("🎤 Artista: ");
-        dados.add(scanner.nextLine());
-
-        int n;
-        while (true) {
-            System.out.print("🎶 Quantas músicas deseja adicionar? ");
-            String input = scanner.nextLine();
-            if (validarNumeroMusicas(input)) {
-                n = Integer.parseInt(input);
-                dados.add(input);
-                break;
-            } else {
-                System.out.println("⚠️ Número inválido. Introduza um número inteiro positivo.");
-            }
-        }
-
-        for (int i = 0; i < n; i++) {
-            System.out.println("→ Música " + (i + 1) + ":");
-
-            System.out.print("  Título: ");
-            dados.add(scanner.nextLine());
-
-            System.out.print("  Nome da editora: ");
-            dados.add(scanner.nextLine());
-
-            System.out.print("  Letra: ");
-            dados.add(scanner.nextLine());
-
-            System.out.print("  Notas musicais: ");
-            dados.add(scanner.nextLine());
-
-            System.out.print("  Género: ");
-            dados.add(scanner.nextLine());
-
-            String duracao;
-            while (true) {
-                System.out.print("  Duração (em segundos): ");
-                duracao = scanner.nextLine();
-                try {
-                    Integer.parseInt(duracao);
-                    break;
-                } catch (NumberFormatException e) {
-                    System.out.println("⚠️ Duração inválida. Insira um número inteiro.");
-                }
-            }
-            dados.add(duracao);
-
-            System.out.print("  ID único da música: ");
-            dados.add(scanner.nextLine());
-        }
-
-        return dados;
-    }
+    //public static List<String> mostrarAdicionarAlbumComMusicas() {
+    //    System.out.println("\n💿 Adicionar novo álbum com músicas");
+    //    List<String> dados = new ArrayList<>();
+//
+    //    System.out.print("🎵 Nome do álbum: ");
+    //    dados.add(scanner.nextLine());
+//
+    //    System.out.print("🎤 Artista: ");
+    //    dados.add(scanner.nextLine());
+//
+    //    int n;
+    //    while (true) {
+    //        System.out.print("🎶 Quantas músicas deseja adicionar? ");
+    //        String input = scanner.nextLine();
+    //        if (validarNumeroMusicas(input)) {
+    //            n = Integer.parseInt(input);
+    //            dados.add(input);
+    //            break;
+    //        } else {
+    //            System.out.println("⚠️ Número inválido. Introduza um número inteiro positivo.");
+    //        }
+    //    }
+//
+    //    for (int i = 0; i < n; i++) {
+    //        System.out.println("→ Música " + (i + 1) + ":");
+//
+    //        System.out.print("  Título: ");
+    //        dados.add(scanner.nextLine());
+//
+    //        System.out.print("  Nome da editora: ");
+    //        dados.add(scanner.nextLine());
+//
+    //        System.out.print("  Letra: ");
+    //        dados.add(scanner.nextLine());
+//
+    //        System.out.print("  Notas musicais: ");
+    //        dados.add(scanner.nextLine());
+//
+    //        System.out.print("  Género: ");
+    //        dados.add(scanner.nextLine());
+//
+    //        String duracao;
+    //        while (true) {
+    //            System.out.print("  Duração (em segundos): ");
+    //            duracao = scanner.nextLine();
+    //            try {
+    //                Integer.parseInt(duracao);
+    //                break;
+    //            } catch (NumberFormatException e) {
+    //                System.out.println("⚠️ Duração inválida. Insira um número inteiro.");
+    //            }
+    //        }
+    //        dados.add(duracao);
+    //    }
+//
+    //    return dados;
+    //}
 
     public static List<String> mostrarAdicionarAlbum() {
         System.out.println("\n💿 Adicionar novo álbum");
@@ -273,6 +271,50 @@ public class Text {
 
         return dados;
     }
+
+    public static List<String> mostrarAdicionarMusica() {
+        List<String> dados = new ArrayList<>();
+    
+        System.out.print("🎵 Título da música: ");
+        dados.add(scanner.nextLine());
+    
+        System.out.print("🎤 Artista: ");
+        dados.add(scanner.nextLine());
+    
+        System.out.print("🏷️ Nome da editora: ");
+        dados.add(scanner.nextLine());
+    
+        System.out.print("📝 Letra: ");
+        dados.add(scanner.nextLine());
+    
+        System.out.print("🎼 Notas musicais: ");
+        dados.add(scanner.nextLine());
+    
+        System.out.print("🎧 Género: ");
+        dados.add(scanner.nextLine());
+    
+        String duracao;
+        while (true) {
+            System.out.print("⏱️ Duração (em minutos, ex: 3.5): ");
+            duracao = scanner.nextLine();
+            try {
+                Double.parseDouble(duracao);
+                break;
+            } catch (NumberFormatException e) {
+                System.out.println("⚠️ Duração inválida. Insira um número (ex: 2.75).");
+            }
+        }
+        dados.add(duracao);
+    
+        return dados;
+    }
+
+    public static String perguntarSeAdicionaMaisMusica() {
+        System.out.print("➕ Deseja adicionar outra música? (s/n): ");
+        return scanner.nextLine().trim();
+    }
+    
+    
 
     /////////// Funções de validação //////////
 

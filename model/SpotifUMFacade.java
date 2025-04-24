@@ -1,4 +1,4 @@
-import java.util.List;
+import java.util.*;
 
 public class SpotifUMFacade {
 
@@ -53,14 +53,13 @@ public class SpotifUMFacade {
     public void listarAlbuns() {
         dados.listarAlbuns();
     }
-    public void adicionarAlbum(String nome, List<Musica> musicas) {
-        Album album = new Album(nome, musicas);
-        dados.adicionarAlbum(album);
-        dados.guardarAlbuns(); // 
-    }
-
-
     
-
-    // outros métodos de fachada (reproduzir conteúdo, playlists, estatísticas etc.) podem ser adicionados aqui
+    public void adicionarAlbum(String nome, String artista, List<Musica> musicas) {
+        Album album = new Album(nome, artista, musicas);
+        dados.adicionarAlbum(album);
+        dados.guardarAlbuns();
+    }
+    
+    
 }
+

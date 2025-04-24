@@ -11,16 +11,19 @@ public class Album implements Serializable {
 
     public Album() {
         this.nome = "";
+        this.artista = "";
         this.musicas = new ArrayList<>();
     }
 
-    public Album(String nome, List<Musica> musicas) {
+    public Album(String nome, String artista, List<Musica> musicas) {
         this.nome = nome;
+        this.artista = artista;
         this.musicas = musicas;
     }
 
     public Album (Album umAlbum){
         this.nome = umAlbum.getNome();
+        this.artista=umAlbum.getArtista();
         this.musicas = umAlbum.getMusicas();
     }
 
@@ -56,6 +59,12 @@ public class Album implements Serializable {
         }
     }
 
+    public void adicionaMusica(Musica m) {
+        if (m != null && !this.musicas.contains(m)) {
+            this.musicas.add(m.clone());
+        }
+    }    
+
     public Album clone(){
         return new Album(this);
     }
@@ -65,7 +74,7 @@ public class Album implements Serializable {
         if (o == this) return true;
         if (o == null || o.getClass() != this.getClass()) return false;
         Album a = (Album) o;
-        return this.nome.equals(a.getNome()) &&
+        return this.nome.equals(a.getNome()) && this.artista.equals(a.getArtista()) &&
                this.musicas.equals(a.getMusicas());
     }
 
@@ -73,9 +82,12 @@ public class Album implements Serializable {
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("Nome do Álbum: ").append(this.nome).append("\n");
+        sb.append("Nome do Artista: ").append(this.artista).append("\n");
         sb.append(this.musicas.toString());
         return sb.toString();
     }
+
+    
 
 }
 
