@@ -63,7 +63,9 @@ public class Controller {
         while (!voltar) {
             String escolha = Text.mostrarMenuAdministrador();
             switch (escolha) {
-                case "1" -> criarAlbum();
+                case "1" ->{ 
+                    List<String> dados = Text.mostrarAdicionarAlbum();
+                    criarAlbum(dados);}
                 case "2" -> {
                     List<String> dadosPlaylist = Text.mostrarCriarPlaylist();
                     // criarPlaylist(dadosPlaylist);
@@ -104,10 +106,9 @@ public class Controller {
         }
     }
 
-    private void criarAlbum() {
-        List<String> dadosAlbum = Text.mostrarAdicionarAlbum();
-        String nomeAlbum = dadosAlbum.get(0);
-        String artista = dadosAlbum.get(1);
+    private void criarAlbum(List<String> dadosInput) {
+        String nomeAlbum = dadosInput.get(0);
+        String artista = dadosInput.get(1);
         List<Musica> musicas = new ArrayList<>();
 
         boolean adicionarMais = true;
