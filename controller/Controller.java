@@ -118,26 +118,18 @@ public class Controller {
         while (adicionarMais) {
             List<String> dadosMusica = Text.mostrarAdicionarMusica();
             try {
-                Musica m = new Musica(
-                    dadosMusica.get(0), // título
-                    dadosMusica.get(1), // artista
-                    dadosMusica.get(2), // editora
-                    dadosMusica.get(3), // letra
-                    dadosMusica.get(4), // notas
-                    dadosMusica.get(5), // género
-                    Double.parseDouble(dadosMusica.get(6)) // duração
-                );
+                Musica m = gestor.criarMusica(dadosMusica); 
                 musicas.add(m);
             } catch (Exception e) {
                 System.out.println("❌ Erro ao adicionar música: " + e.getMessage());
             }
-
+        
             String continuar = Text.perguntarSeAdicionaMaisMusica();
             if (!continuar.equalsIgnoreCase("s")) {
                 adicionarMais = false;
             }
         }
-
+        
         try {
             gestor.criarAlbum(nomeAlbum, artista, musicas);
             Text.mostrarAlbumAdicionadoComSucesso();

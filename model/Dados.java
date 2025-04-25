@@ -144,4 +144,23 @@ public class Dados implements Serializable {
     public void removerAlbum(String nome) {
         albuns.remove(nome);
     }
+
+    //MUSICAS
+    public Musica criarMusica(List<String> dadosMusica) {
+        if (dadosMusica.size() != 7) {
+            throw new IllegalArgumentException("Dados incompletos para criar uma música.");
+        }
+    
+        return new Musica(
+            dadosMusica.get(0), // título
+            dadosMusica.get(1), // artista
+            dadosMusica.get(2), // editora
+            dadosMusica.get(3), // letra
+            dadosMusica.get(4), // notas
+            dadosMusica.get(5), // género
+            Double.parseDouble(dadosMusica.get(6)) // duração
+        );
+    }
+    
+    
 }
