@@ -53,5 +53,16 @@ public class SpotifUMFacade {
     public Musica criarMusica(List<String> dadosMusica) {
         return dados.criarMusica(dadosMusica);
     }
+
+    public Musica procurarMusica(String nomeAlbum, String nomeMusica) {
+        return dados.procurarMusica(nomeAlbum, nomeMusica);
+    }
     
+    public void criarPlaylist(String nome, List<Musica> musicas) {
+        dados.criarPlaylist(nome, musicas);
+    }
+    
+    public void listarPlaylists(){
+        dados.listarPlaylists();
+    }
 }

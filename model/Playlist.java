@@ -1,6 +1,7 @@
+import java.io.Serializable;
 import java.util.*;
 
-public class Playlist {
+public class Playlist implements Serializable{
     private String nome;
     private List <Musica> musicas;
 
@@ -40,6 +41,10 @@ public class Playlist {
         for(Musica m : musicas) {
             this.musicas.add(m.clone());
         }
+    }
+
+    public void adicionarMusica(Musica musica) {
+        this.musicas.add(musica);
     }
 
     public Playlist clone(){

@@ -44,11 +44,12 @@ public class Controller {
                     List<String> dadosAlbum = Text.mostrarAdicionarAlbum();
                     criarAlbum(dadosAlbum);}
                 case "2" -> {
-                    List<String> dadosPlaylist = Text.mostrarCriarPlaylist();
-                    // criarPlaylist(dadosPlaylist);
+                    List<String> dadosPlaylist = Text.mostrarCriarPlaylistAdmin();
+                    criarPlaylist(dadosPlaylist);
                 }
                 case "3" -> gestor.listarUtilizadores();
                 case "4" -> gestor.listarAlbuns();
+                case "5" -> gestor.listarPlaylists();
                 case "0" -> voltar = true;
                 default -> Text.mostrarOpcaoInvalida();
             }
@@ -135,6 +136,33 @@ public class Controller {
             Text.mostrarAlbumAdicionadoComSucesso();
         } catch (Exception e) {
             Text.mostrarErroAdicionarAlbum(e.getMessage());
+        }
+    }
+
+    //CRIA PLAYLIST
+    private void criarPlaylist(List<String> dadosInput) {
+        if (dadosInput.isEmpty()) {
+            Text.mostrarErroAdicionarPlaylist("Dados insuficientes para criar playlist.");
+            return;
+        }
+
+        String nomePlaylist = dadosInput.get(0);
+        List<Musica> musicas = new ArrayList<>();
+
+        try {
+            for (int i = 1; i < dadosInput.size(); i += 2) {
+                String nomeAlbum = dadosInput.get(i);
+                String nomeMusica = dadosInput.get(i + 1);
+                Musica musica = gestor.procurarMusica(nomeAlbum, nomeMusica);
+                musicas.add(musica);
+            }
+
+            gestor.criarPlaylist(nomePlaylist, musicas);
+            Text.mostrarPlaylistCriada();
+        } catch (IllegalArgumentException e) {
+            Text.mostrarErroAdicionarPlaylist(e.getMessage());
+        } catch (IndexOutOfBoundsException e) {
+            Text.mostrarErroAdicionarPlaylist("Dados de música incompletos.");
         }
     }
 }

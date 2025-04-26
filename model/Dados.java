@@ -4,13 +4,16 @@ import java.io.Serializable;
 public class Dados implements Serializable {
     private Map<String, Utilizador> utilizadores;
     private Map<String, Album> albuns;
+    private Map<String,Playlist> playlists;
 
     private static final String FICHEIRO_UTILIZADORES = "utilizadores.bin";
     private static final String FICHEIRO_ALBUNS = "albuns.bin";
+    private static final String FICHEIRO_PLAYLISTS = "playlists.bin";
 
     public Dados() {
         Optional<Dados> dadosUtilizadores = DadosData.carregarDeFicheiroBinario(FICHEIRO_UTILIZADORES);
         Optional<Map<String, Album>> dadosAlbuns = DadosData.carregarDeFicheiroBinario(FICHEIRO_ALBUNS);
+        Optional<Map<String, Playlist>> dadosPlaylists = DadosData.carregarDeFicheiroBinario(FICHEIRO_PLAYLISTS);
 
         if (dadosUtilizadores.isPresent()) {
             Dados d = dadosUtilizadores.get();
@@ -18,18 +21,20 @@ public class Dados implements Serializable {
         } else {
             this.utilizadores = new HashMap<>();
         }
-
+        this.playlists = dadosPlaylists.orElse(new HashMap<>());
         this.albuns = dadosAlbuns.orElse(new HashMap<>());
     }
 
-    public Dados(Map<String, Utilizador> utilizadores, Map<String, Album> albuns) {
+    public Dados(Map<String, Utilizador> utilizadores, Map<String, Album> albuns, Map <String,Playlist> playlists) {
         this.utilizadores = utilizadores;
         this.albuns = albuns;
+        this.playlists = playlists;
     }
 
     public Dados(Dados umGestor) {
         this.utilizadores = umGestor.getUtilizadorMap();
         this.albuns = umGestor.getAlbumMap();
+        this.playlists = umGestor.getPlaylistMap();
     }
 
     // UTILIZADORES
@@ -161,6 +166,65 @@ public class Dados implements Serializable {
             Double.parseDouble(dadosMusica.get(6)) // duração
         );
     }
+
+    //PLAYLISTS
+    public void guardarPlaylists() {
+        DadosData.guardarEmFicheiroBinario(FICHEIRO_PLAYLISTS, this.playlists);
+    }
+
+    public Map<String, Playlist> getPlaylistMap() {
+        Map<String, Playlist> res = new HashMap<>();
+        for (Map.Entry<String, Playlist> entry : this.playlists.entrySet()) {
+            res.put(entry.getKey(), entry.getValue().clone());
+        }
+        return res;
+    }
+
+    public void setPlaylistMap(Map<String, Playlist> playlistMap) {
+        this.playlists = new HashMap<>();
+        for (Map.Entry<String, Playlist> entry : playlistMap.entrySet()) {
+            this.playlists.put(entry.getKey(), entry.getValue().clone());
+        }
+    }
+
+    public Musica procurarMusica(String nomeAlbum, String nomeMusica) {
+        Album album = albuns.get(nomeAlbum);
+        if (album == null) {
+            throw new IllegalArgumentException("Álbum não encontrado: " + nomeAlbum);
+        }
+
+        for (Musica m : album.getMusicas()) {
+            if (m.getNome().equalsIgnoreCase(nomeMusica)) {
+                return m.clone(); // devolvemos clone para manter encapsulamento
+            }
+        }
+
+        throw new IllegalArgumentException("Música não encontrada: " + nomeMusica + " no álbum " + nomeAlbum);
+    }
+    
+    public void criarPlaylist(String nome, List<Musica> musicas) {
+        if (playlists.containsKey(nome)) {
+            throw new IllegalArgumentException("Já existe uma playlist com esse nome.");
+        }
+        Playlist p = new Playlist();
+        p.setNome(nome);
+        for (Musica m : musicas) {
+            p.adicionarMusica(m.clone());
+        }
+        playlists.put(nome, p);
+        guardarPlaylists();
+    }
     
     
+    public void listarPlaylists() {
+        if (playlists.isEmpty()) {
+            System.out.println("ℹ️ Nenhuma playlist criada.");
+            return;
+        }
+    
+        System.out.println("\n📋 Lista de playlists:");
+        for (Playlist p : playlists.values()) {
+            System.out.println("- " + p.getNome() + " (" + p.getMusicas().size() + " músicas)");
+        }
+    }
 }

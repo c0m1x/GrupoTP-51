@@ -108,6 +108,7 @@ public class Text {
         System.out.println("2. Criar playlist");
         System.out.println("3. Listar utilizadores");
         System.out.println("4. Listar albuns");
+        System.out.println("5. Listar Playlists");
         System.out.println("0. Voltar");
         System.out.print("Escolha uma opção: ");
         return scanner.nextLine();
@@ -241,25 +242,42 @@ public class Text {
     }
     
 
+    //PLAYLISTS
 
-    public static List<String> mostrarCriarPlaylist() {
+    public static void mostrarErroAdicionarPlaylist(String mensagem) {
+        System.out.println("❌ Erro ao adicionar playlist: " + mensagem);
+    }
+
+    public static void mostrarPlaylistCriada() {
+        System.out.println("✅ Playlist criada com sucesso!");
+    }
+
+    public static List<String> mostrarCriarPlaylistAdmin() {
         System.out.println("\n📻 Criar nova playlist");
         List<String> dados = new ArrayList<>();
-
-        String email;
-        do {
-            System.out.print("Email do utilizador: ");
-            email = scanner.nextLine();
-            if (!validarEmail(email))
-                System.out.println("❌ Email inválido. Por favor, introduza um email válido.");
-        } while (!validarEmail(email));
-        dados.add(email);
-
+    
         System.out.print("Nome da playlist: ");
         dados.add(scanner.nextLine());
-
+    
+        boolean adicionarMais = true;
+        while (adicionarMais) {
+            System.out.print("Nome do álbum da música: ");
+            String album = scanner.nextLine();
+            dados.add(album);
+    
+            System.out.print("Nome da música a adicionar: ");
+            String musica = scanner.nextLine();
+            dados.add(musica);
+    
+            String resposta = perguntarSeAdicionaMaisMusica();
+            if (!resposta.equalsIgnoreCase("s")) {
+                adicionarMais = false;
+            }
+        }
+    
         return dados;
     }
+    
 
     
 
