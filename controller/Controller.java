@@ -61,6 +61,16 @@ public class Controller {
         while (!voltar) {
             String escolha = Text.mostrarMenuUtilizador();
             switch (escolha) {
+                case "1" -> {
+                    String email = gestor.getEmailUtilizadorAtual();
+                    if(gestor.podeUtilizadorCriarPlaylist(email)){
+                        List<String> dadosPlaylist = Text.mostrarCriarPlaylistUtilizador();
+                        criarPlaylist(dadosPlaylist);
+                    } else {
+                        Text.mostrarErroCriarPlaylist();
+                    }
+                    
+                }
                 case "2" -> {
                     List<String> dados = Text.mostrarReproduzirConteudo();
                     String tipo = dados.get(0);

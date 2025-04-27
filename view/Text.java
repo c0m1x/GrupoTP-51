@@ -116,6 +116,7 @@ public class Text {
 
     public static String mostrarMenuUtilizador() {
         System.out.println("\n📋 Menu Utilizador:");
+        System.out.println("1. Criar playlist");
         System.out.println("2. Reproduzir conteúdo");
         System.out.println("3. Gerar playlist automática");
         System.out.println("4. Ver estatísticas");
@@ -276,6 +277,36 @@ public class Text {
         }
     
         return dados;
+    }
+
+    public static List<String> mostrarCriarPlaylistUtilizador() {
+        System.out.println("\n🎵 Criar nova playlist personalizada");
+        List<String> dados = new ArrayList<>();
+        
+        System.out.print("Nome da playlist: ");
+        dados.add(scanner.nextLine());
+        
+        boolean adicionarMais = true;
+        while (adicionarMais) {
+            System.out.print("Nome do álbum da música: ");
+            String album = scanner.nextLine();
+            dados.add(album);
+        
+            System.out.print("Nome da música a adicionar: ");
+            String musica = scanner.nextLine();
+            dados.add(musica);
+        
+            String resposta = perguntarSeAdicionaMaisMusica();
+            if (!resposta.equalsIgnoreCase("s")) {
+                adicionarMais = false;
+            }
+        }
+        
+        return dados;
+    }
+
+    public static void mostrarErroCriarPlaylist() {
+        System.out.println("❌ A sua conta não permite criar playlists.");
     }
     
 
