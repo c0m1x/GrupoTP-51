@@ -112,7 +112,51 @@ public class Utilizador implements Serializable{
             return;
         }
 
-        this.playlistsPrivadas.add(p);
+        for (Playlist playlist : playlistsPrivadas) {
+            if (playlist.getNome().equalsIgnoreCase(p.getNome())) {
+                System.out.println("❌ Já existe uma playlist com o nome '" + p.getNome() + "'.");
+                return;
+            }
+        }
+
+        this.playlistsPrivadas.add(p.clone());
         System.out.println("✅ Playlist '" + p.getNome() + "' adicionada com sucesso.");
+    }
+
+    public boolean criarPlaylist(String nome) {
+        if (!podeCriarPlaylist()) {
+            System.out.println("❌ Não tem permissão para criar playlists privadas.");
+            return false;
+        }
+        
+ 
+        for (Playlist playlist : playlistsPrivadas) {
+            if (playlist.getNome().equalsIgnoreCase(nome)) {
+                System.out.println("❌ Já existe uma playlist com o nome '" + nome + "'.");
+                return false;
+            }
+        }
+            
+        Playlist novaPlaylist = new Playlist(nome);
+        playlistsPrivadas.add(novaPlaylist);
+        System.out.println("✅ Playlist '" + nome + "' criada com sucesso.");
+        return true;
+    }
+
+    public boolean adicionarMusicaAPlaylist(String nomePlaylist, Musica musica) {
+        if (musica == null) {
+            System.out.println("❌ Música inválida.");
+            return false;
+        }
+
+        for (Playlist playlist : playlistsPrivadas) {
+            if (playlist.getNome().equalsIgnoreCase(nomePlaylist)) {
+                playlist.adicionarMusica(musica);  
+                System.out.println("✅ Música '" + musica.getNome() + "' adicionada à playlist '" + nomePlaylist + "' com sucesso.");
+                return true;
+            }
+        }
+        System.out.println("❌ Playlist não encontrada.");
+        return false;
     }
 }
