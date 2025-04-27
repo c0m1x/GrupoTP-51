@@ -98,8 +98,9 @@ public class Utilizador implements Serializable{
     }
 
 
+  
     public boolean isFree() {
-        return this.plano instanceof Free;
+        return this.plano.getClass().getSimpleName().equals("Free");
     }
     
     public boolean podeCriarPlaylist() {

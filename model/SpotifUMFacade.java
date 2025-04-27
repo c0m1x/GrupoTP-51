@@ -65,4 +65,8 @@ public class SpotifUMFacade {
     public void listarPlaylists(){
         dados.listarPlaylists();
     }
+
+    public boolean podeUtilizadorCriarPlaylist(String email) {
+        return dados.podeUtilizadorCriarPlaylist(email);
+    }
 }

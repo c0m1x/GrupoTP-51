@@ -92,6 +92,18 @@ public class Dados implements Serializable {
         }
     }
 
+
+ 
+    public boolean podeUtilizadorCriarPlaylist(String email) {
+
+       if (!existeUtilizador(email)) {
+            return false;
+        }
+        Utilizador utilizador = utilizadores.get(email);
+
+        return utilizador.podeCriarPlaylist();
+    }
+
     // ALBUNS
 
     public void guardarAlbuns() {
