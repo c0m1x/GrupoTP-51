@@ -86,8 +86,12 @@ public class Controller {
                     Text.mostrarMenuEstatisticas();
                     // mostrarEstatistica(Text.mostrarMenuEstatisticas());
                 }
-                case "5" -> Text.mostrarGuardarEstado();
-                case "6" -> Text.mostrarCarregarEstado();
+                case "5" -> {
+                    String email = gestor.getEmailUtilizadorAtual();
+                    gestor.listarPlaylistsPrivadas(email);
+                }
+                case "6" -> Text.mostrarGuardarEstado();
+                case "7" -> Text.mostrarCarregarEstado();
                 case "0" -> voltar = true;
                 default -> Text.mostrarOpcaoInvalida();
             }
@@ -167,7 +171,8 @@ public class Controller {
                 musicas.add(musica);
             }
 
-            gestor.criarPlaylist(nomePlaylist, musicas);
+            String email = gestor.getEmailUtilizadorAtual();
+            gestor.criarPlaylist(nomePlaylist, musicas, email); 
             Text.mostrarPlaylistCriada();
         } catch (IllegalArgumentException e) {
             Text.mostrarErroAdicionarPlaylist(e.getMessage());

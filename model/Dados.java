@@ -214,19 +214,27 @@ public class Dados implements Serializable {
         throw new IllegalArgumentException("Música não encontrada: " + nomeMusica + " no álbum " + nomeAlbum);
     }
     
-    public void criarPlaylist(String nome, List<Musica> musicas) {
+    public void criarPlaylist(String nome, List<Musica> musicas, String email) {
         if (playlists.containsKey(nome)) {
             throw new IllegalArgumentException("Já existe uma playlist com esse nome.");
         }
-        Playlist p = new Playlist();
-        p.setNome(nome);
-        for (Musica m : musicas) {
-            p.adicionarMusica(m.clone());
-        }
-        playlists.put(nome, p);
-        guardarPlaylists();
-    }
     
+        Playlist playlist = new Playlist(nome, musicas);
+    
+        // Guarda no sistema geral
+        playlists.put(nome, playlist);
+    
+        // Guarda no utilizador
+        Utilizador utilizador = utilizadores.get(email);
+        if (utilizador != null) {
+            utilizador.adicionarPlaylist(playlist);
+        } else {
+            throw new IllegalArgumentException("Utilizador não encontrado.");
+        }
+    
+        guardarPlaylists();
+        guardarUtilizadores(); // já que alteraste o utilizador
+    }
     
     public void listarPlaylists() {
         if (playlists.isEmpty()) {
@@ -239,4 +247,25 @@ public class Dados implements Serializable {
             System.out.println("- " + p.getNome() + " (" + p.getMusicas().size() + " músicas)");
         }
     }
+    
+    public void listarPlaylistsPrivadas(String email) {
+        Utilizador utilizador = utilizadores.get(email);
+        
+        if (utilizador == null) {
+            System.out.println("❌ Utilizador não encontrado.");
+            return;
+        }
+    
+        List<Playlist> playlistsPrivadas = utilizador.getPlaylistsPrivadas(); // método que deves ter no Utilizador
+        if (playlistsPrivadas.isEmpty()) {
+            System.out.println("ℹ️ O utilizador não tem playlists privadas.");
+            return;
+        }
+    
+        System.out.println("\n📋 Playlists privadas de " + utilizador.getNome() + ":");
+        for (Playlist p : playlistsPrivadas) {
+            System.out.println("- " + p.getNome() + " (" + p.getMusicas().size() + " músicas)");
+        }
+    }
+    
 }

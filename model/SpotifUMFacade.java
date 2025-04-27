@@ -58,15 +58,21 @@ public class SpotifUMFacade {
         return dados.procurarMusica(nomeAlbum, nomeMusica);
     }
     
-    public void criarPlaylist(String nome, List<Musica> musicas) {
-        dados.criarPlaylist(nome, musicas);
-    }
+    public void criarPlaylist(String nome, List<Musica> musicas, String email) {
+        dados.criarPlaylist(nome, musicas, email);
+    }    
     
     public void listarPlaylists(){
         dados.listarPlaylists();
     }
 
+    public void listarPlaylistsPrivadas(String email){
+        dados.listarPlaylistsPrivadas(email);
+    }
+
     public boolean podeUtilizadorCriarPlaylist(String email) {
         return dados.podeUtilizadorCriarPlaylist(email);
     }
+
+    
 }
