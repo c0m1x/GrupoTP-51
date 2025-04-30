@@ -121,9 +121,9 @@ public class Text {
         System.out.println("3. Gerar playlist automática");
         System.out.println("4. Ver estatísticas");
         System.out.println("5. Listar Playlists do Utilizador");
-        System.out.println("6. Adicionar Playlist á biblioteca");
-        System.out.println("6. Guardar estado");
-        System.out.println("7. Carregar estado");
+        System.out.println("6. Adicionar Playlist à biblioteca");
+        System.out.println("7. Guardar estado");
+        System.out.println("8. Carregar estado");
         System.out.println("0. Voltar");
         System.out.print("Escolha uma opção: ");
         return scanner.nextLine();
