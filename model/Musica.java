@@ -22,10 +22,9 @@ public class Musica implements Serializable {
         this.notasMusicais = "";
         this.genero = "";
         this.duracao = 0.0;
-        this.contador = 0;
     }
 
-    public Musica(String nome, String artista, String nomeEditora, String letra, String notasMusicais, String genero, Double duracao, int contador) {
+    public Musica(String nome, String artista, String nomeEditora, String letra, String notasMusicais, String genero, Double duracao) {
         this.nome = nome;
         this.artista = artista;
         this.nomeEditora = nomeEditora;
@@ -33,7 +32,7 @@ public class Musica implements Serializable {
         this.notasMusicais = notasMusicais;
         this.genero = genero;
         this.duracao = duracao;
-        this.contador = contador;
+        this.contador = 0;
 
     }
 

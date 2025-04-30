@@ -123,15 +123,6 @@ public class SpotifUMFacade implements Serializable {
         albuns.remove(nome);
     }
 
-    // Músicas
-    public Musica criarMusica(List<String> dadosMusica) {
-        if (dadosMusica.size() != 7)
-            throw new IllegalArgumentException("Dados incompletos para criar uma música.");
-        return new Musica(dadosMusica.get(0), dadosMusica.get(1), dadosMusica.get(2),
-                          dadosMusica.get(3), dadosMusica.get(4), dadosMusica.get(5),
-                          Double.parseDouble(dadosMusica.get(6)));
-    }
-
     public Musica procurarMusica(String nomeAlbum, String nomeMusica) {
         Album album = albuns.get(nomeAlbum);
         if (album == null) {

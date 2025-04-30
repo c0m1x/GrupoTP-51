@@ -146,7 +146,15 @@ public class Controller {
         while (adicionarMais) {
             List<String> dadosMusica = Text.mostrarAdicionarMusica();
             try {
-                Musica m = gestor.criarMusica(dadosMusica); 
+                Musica m = new Musica(
+                    dadosMusica.get(0), // título
+                    dadosMusica.get(1), // artista
+                    dadosMusica.get(2), // editora
+                    dadosMusica.get(3), // letra
+                    dadosMusica.get(4), // notas
+                    dadosMusica.get(5), // género
+                    Double.parseDouble(dadosMusica.get(6))
+                ); 
                 musicas.add(m);
             } catch (Exception e) {
                 System.out.println("❌ Erro ao adicionar música: " + e.getMessage());
