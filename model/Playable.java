@@ -1,5 +1,5 @@
 public interface Playable{
-    public void reproduzirAleatorio();
-    public void reproduirNormal();
+    public void reproduzirAleatorio(Utilizador utilizador);
+    public void reproduzirNormal(Utilizador utilizador);
     
 }

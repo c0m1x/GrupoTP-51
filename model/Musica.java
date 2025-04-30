@@ -10,6 +10,7 @@ public class Musica implements Serializable {
     private String notasMusicais;
     private String genero;
     private Double duracao;
+    private int contador;
 
 
 
@@ -21,9 +22,10 @@ public class Musica implements Serializable {
         this.notasMusicais = "";
         this.genero = "";
         this.duracao = 0.0;
+        this.contador = 0;
     }
 
-    public Musica(String nome, String artista, String nomeEditora, String letra, String notasMusicais, String genero, Double duracao) {
+    public Musica(String nome, String artista, String nomeEditora, String letra, String notasMusicais, String genero, Double duracao, int contador) {
         this.nome = nome;
         this.artista = artista;
         this.nomeEditora = nomeEditora;
@@ -31,6 +33,8 @@ public class Musica implements Serializable {
         this.notasMusicais = notasMusicais;
         this.genero = genero;
         this.duracao = duracao;
+        this.contador = contador;
+
     }
 
     public Musica (Musica umaMusica){
@@ -41,6 +45,7 @@ public class Musica implements Serializable {
         this.notasMusicais = umaMusica.getNotasMusicais();
         this.genero = umaMusica.getGenero();
         this.duracao = umaMusica.getDuracao();
+        this.contador = umaMusica.getContador();
     }
 
     public void setNome(String nome) {
@@ -71,6 +76,10 @@ public class Musica implements Serializable {
         this.duracao = duracao;
     }
 
+    public void setContador(int contador){
+        this.contador = contador;
+    }
+
     public Double getDuracao() {
         return duracao;
     }
@@ -99,6 +108,9 @@ public class Musica implements Serializable {
         return nome;
     }
 
+    public Integer getContador(){
+        return contador;
+    }
     public Musica clone() {
         return new Musica(this);
     }
@@ -126,6 +138,10 @@ public class Musica implements Serializable {
         sb.append("Género: ").append(this.genero).append("\n");
         sb.append("Duração: ").append(this.duracao).append("\n");
         return sb.toString();
+    }
+
+    public void registarReproducao(){
+        this.contador++;
     }
 
 }

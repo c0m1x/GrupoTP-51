@@ -1,7 +1,7 @@
 import java.io.Serializable;
 import java.util.*;
 
-public class Playlist implements Serializable{
+public class Playlist implements Playable, Serializable{
     private String nome;
     private List <Musica> musicas;
 
@@ -64,6 +64,25 @@ public class Playlist implements Serializable{
         sb.append("Nome da Playlist: ").append(this.nome).append("\n");
         sb.append(this.musicas.toString());
         return sb.toString();
+    }
+
+    public void reproduzirNormal(Utilizador utilizador) {
+        for (Musica musica : this.musicas) {
+            // Fazer alguma cena com a musica aqui depois (tipo o historico) 
+            musica.registarReproducao();   
+            utilizador.getPlano().registarReproducao();
+        }
+    }
+    
+    public void reproduzirAleatorio(Utilizador utilizador) {
+        List<Musica> musicasAleatorias = new ArrayList<>(this.musicas);
+        Collections.shuffle(musicasAleatorias);
+    
+        for (Musica musica : musicasAleatorias) {
+            // Fazer alguma cena com a musica aqui depois (tipo o historico)
+            musica.registarReproducao();
+            utilizador.getPlano().registarReproducao();
+        }
     }
 
 }
