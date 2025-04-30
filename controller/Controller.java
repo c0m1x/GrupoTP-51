@@ -1,5 +1,5 @@
 import java.util.*;
-import view.Text;
+
 
 public class Controller {
     private SpotifUMFacade gestor = new SpotifUMFacade();
