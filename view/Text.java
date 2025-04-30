@@ -131,21 +131,27 @@ public class Text {
 
     public static List<String> mostrarReproduzirConteudo() {
         System.out.println("\n▶️ Reproduzir conteúdo");
-        List<String> dados = new ArrayList<>();
-        String tipo;
-        do {
-            System.out.print("Tipo (musica/playlist): ");
-            tipo = scanner.nextLine();
-            if (!validarTipoConteudo(tipo))
-                System.out.println("❌ Tipo inválido. Escolha entre 'musica' ou 'playlist'.");
-        } while (!validarTipoConteudo(tipo));
-        dados.add(tipo);
-
-        System.out.print("ID ou nome do conteúdo: ");
-        dados.add(scanner.nextLine());
-
-        return dados;
+        System.out.println("Escolha o tipo de conteúdo:");
+        System.out.println("1. Playlist");
+        System.out.println("2. Música");
+        System.out.println("3. Álbum");
+    
+        String tipo = "";
+        while (tipo.isEmpty()) {
+            switch (scanner.nextLine().trim()) {
+                case "1" -> tipo = "playlist";
+                case "2" -> tipo = "musica";
+                case "3" -> tipo = "album";
+                default -> System.out.println("❌ Opção inválida. Por favor, escolha 1, 2 ou 3.");
+            }
+        }
+    
+        System.out.print("Nome do conteúdo: ");
+        String nome = scanner.nextLine().trim();
+    
+        return List.of(tipo, nome);
     }
+    
 
     public static String mostrarGerarPlaylistAutomatica() {
         System.out.println("\n⚙️ Gerar playlist automática");
