@@ -1,78 +1,206 @@
+import java.io.Serializable;
 import java.util.*;
 
-public class SpotifUMFacade {
+public class SpotifUMFacade implements Serializable {
+    private Utilizador UtilizadorAtual;
+    private Map<String, Utilizador> utilizadores;
+    private Map<String, Album> albuns;
+    private Map<String, Playlist> playlists;
 
-    private String emailUtilizadorAtual;
-    private String nomePlaylistAtual;
-    private Dados dados;
+    private static final String FICHEIRO_UTILIZADORES = "utilizadores.bin";
+    private static final String FICHEIRO_ALBUNS = "albuns.bin";
+    private static final String FICHEIRO_PLAYLISTS = "playlists.bin";
 
     public SpotifUMFacade() {
-        this.dados = new Dados();
-        this.emailUtilizadorAtual = null;
-        this.nomePlaylistAtual = null;
+        Optional<SpotifUMFacade> dadosUtilizadores = DadosData.carregarDeFicheiroBinario(FICHEIRO_UTILIZADORES);
+        Optional<Map<String, Album>> dadosAlbuns = DadosData.carregarDeFicheiroBinario(FICHEIRO_ALBUNS);
+        Optional<Map<String, Playlist>> dadosPlaylists = DadosData.carregarDeFicheiroBinario(FICHEIRO_PLAYLISTS);
+
+        if (dadosUtilizadores.isPresent()) {
+            SpotifUMFacade s = dadosUtilizadores.get();
+            this.utilizadores = s.getUtilizadorMap();
+        } else {
+            this.utilizadores = new HashMap<>();
+        }
+        this.albuns = dadosAlbuns.orElse(new HashMap<>());
+        this.playlists = dadosPlaylists.orElse(new HashMap<>());
+        this.UtilizadorAtual = null;
     }
 
+    // Sessão
     public void login(String email) {
-        if (dados.existeUtilizador(email)) {
-            this.emailUtilizadorAtual = email;
-            this.nomePlaylistAtual = null;
+        Utilizador u = utilizadores.get(email);
+        if (u != null) {
+            this.UtilizadorAtual = u;
         } else {
             throw new IllegalArgumentException("Utilizador não encontrado.");
         }
     }
 
     public void logout() {
-        this.emailUtilizadorAtual = null;
-        this.nomePlaylistAtual = null;
+        this.UtilizadorAtual = null;
     }
 
     public boolean isSessaoAtiva() {
-        return this.emailUtilizadorAtual != null;
+        return this.UtilizadorAtual != null;
     }
 
     public String getEmailUtilizadorAtual() {
-        return this.emailUtilizadorAtual;
+        if (UtilizadorAtual == null) return null;
+        return UtilizadorAtual.getEmail();
     }
 
-    public void criarUtilizador(String nome, String email, String morada, PlanoSubscricao plano){
-        dados.criarUtilizador(nome,email,morada,plano);
+    // Utilizadores
+    public void guardarUtilizadores() {
+        DadosData.guardarEmFicheiroBinario(FICHEIRO_UTILIZADORES, this);
+    }
+
+    public Map<String, Utilizador> getUtilizadorMap() {
+        Map<String, Utilizador> res = new HashMap<>();
+        for (Map.Entry<String, Utilizador> entry : this.utilizadores.entrySet()) {
+            res.put(entry.getKey(), entry.getValue().clone());
+        }
+        return res;
+    }
+
+    public boolean existeUtilizador(String email) {
+        return utilizadores.containsKey(email);
+    }
+
+    public void criarUtilizador(String nome, String email, String morada, PlanoSubscricao plano) {
+        if (existeUtilizador(email)) {
+            throw new IllegalArgumentException("Já existe um utilizador com esse email.");
+        }
+        Utilizador u = new Utilizador(nome, email, morada, plano);
+        utilizadores.put(email, u.clone());
+        guardarUtilizadores();
     }
 
     public void listarUtilizadores() {
-        dados.listarUtilizadores();
+        if (utilizadores.isEmpty()) {
+            System.out.println("ℹ️ Nenhum utilizador registado.");
+            return;
+        }
+        System.out.println("\n📋 Lista de utilizadores registados:");
+        for (Utilizador u : utilizadores.values()) {
+            System.out.println("- " + u.getNome() + " | " + u.getEmail() + " | " + u.getPlano());
+        }
+    }
+
+    public boolean podeUtilizadorCriarPlaylist() {
+        return UtilizadorAtual != null && UtilizadorAtual.podeCriarPlaylist();
+    }
+
+    // Álbuns
+    public void guardarAlbuns() {
+        DadosData.guardarEmFicheiroBinario(FICHEIRO_ALBUNS, this.albuns);
     }
 
     public void criarAlbum(String nome, String artista, List<Musica> musicas) {
-        dados.criarAlbum(nome, artista, musicas);
+        if (albuns.containsKey(nome)) {
+            throw new IllegalArgumentException("Já existe um álbum com esse nome.");
+        }
+        Album album = new Album(nome, artista, musicas);
+        albuns.put(nome, album.clone());
+        guardarAlbuns();
     }
 
     public void listarAlbuns() {
-        dados.listarAlbuns();
+        if (albuns.isEmpty()) {
+            System.out.println("ℹ️ Nenhum álbum registado.");
+            return;
+        }
+        System.out.println("\n📋 Lista de álbuns registados:");
+        for (Album a : albuns.values()) {
+            System.out.println("- " + a.getNome() + " | " + a.getArtista() + " | " + a.getMusicas());
+        }
     }
-    
+
+    public Album procurarAlbum(String nome) {
+        return albuns.get(nome);
+    }
+
+    public void removerAlbum(String nome) {
+        albuns.remove(nome);
+    }
+
+    // Músicas
     public Musica criarMusica(List<String> dadosMusica) {
-        return dados.criarMusica(dadosMusica);
+        if (dadosMusica.size() != 7)
+            throw new IllegalArgumentException("Dados incompletos para criar uma música.");
+        return new Musica(dadosMusica.get(0), dadosMusica.get(1), dadosMusica.get(2),
+                          dadosMusica.get(3), dadosMusica.get(4), dadosMusica.get(5),
+                          Double.parseDouble(dadosMusica.get(6)));
     }
 
     public Musica procurarMusica(String nomeAlbum, String nomeMusica) {
-        return dados.procurarMusica(nomeAlbum, nomeMusica);
-    }
-    
-    public void criarPlaylist(String nome, List<Musica> musicas, String email) {
-        dados.criarPlaylist(nome, musicas, email);
-    }    
-    
-    public void listarPlaylists(){
-        dados.listarPlaylists();
+        Album album = albuns.get(nomeAlbum);
+        if (album == null) {
+            throw new IllegalArgumentException("Álbum não encontrado: " + nomeAlbum);
+        }
+
+        for (Musica m : album.getMusicas()) {
+            if (m.getNome().equalsIgnoreCase(nomeMusica)) {
+                return m.clone(); // devolvemos clone para manter encapsulamento
+            }
+        }
+
+        throw new IllegalArgumentException("Música não encontrada: " + nomeMusica + " no álbum " + nomeAlbum);
     }
 
-    public void listarPlaylistsPrivadas(String email){
-        dados.listarPlaylistsPrivadas(email);
+    // Playlists
+    public void guardarPlaylists() {
+        DadosData.guardarEmFicheiroBinario(FICHEIRO_PLAYLISTS, playlists);
     }
 
-    public boolean podeUtilizadorCriarPlaylist(String email) {
-        return dados.podeUtilizadorCriarPlaylist(email);
+    public void criarPlaylist(String nome, List<Musica> musicas, boolean publica) {
+        if (UtilizadorAtual == null) throw new IllegalStateException("Nenhum utilizador com sessão ativa.");
+        Playlist playlist = new Playlist(nome, musicas);
+        if (publica && (UtilizadorAtual.getPlano() instanceof PremiumBase || UtilizadorAtual.getPlano() instanceof PremiumTop)) {
+            playlists.put(nome, playlist);
+        } else if (publica) {
+            System.out.println("⚠️ A playlist será criada como privada, pois o plano não permite públicas.");
+        }
+        UtilizadorAtual.adicionarPlaylist(playlist);
+        guardarPlaylists();
+        guardarUtilizadores();
     }
 
-    
+    public void listarPlaylists() {
+        if (playlists.isEmpty()) {
+            System.out.println("ℹ️ Nenhuma playlist criada.");
+            return;
+        }
+        System.out.println("\n📋 Lista de playlists:");
+        for (Playlist p : playlists.values()) {
+            System.out.println("- " + p.getNome() + " (" + p.getMusicas().size() + " músicas)");
+        }
+    }
+
+    public void listarPlaylistsPrivadas() {
+        if (UtilizadorAtual == null) {
+            System.out.println("❌ Utilizador não encontrado.");
+            return;
+        }
+        List<Playlist> priv = UtilizadorAtual.getPlaylistsPrivadas();
+        if (priv.isEmpty()) {
+            System.out.println("ℹ️ O utilizador não tem playlists privadas.");
+            return;
+        }
+        System.out.println("\n📋 Playlists privadas de " + UtilizadorAtual.getNome() + ":");
+        for (Playlist p : priv) {
+            System.out.println("- " + p.getNome() + " (" + p.getMusicas().size() + " músicas)");
+        }
+    }
+
+    public void adicionarPlaylistDoSistemaAoUtilizador(String nomePlaylist) {
+        if (UtilizadorAtual == null)
+            throw new IllegalStateException("Nenhum utilizador com sessão ativa.");
+        Playlist p = playlists.get(nomePlaylist);
+        if (p == null) throw new IllegalArgumentException("Playlist não encontrada.");
+        if (!(UtilizadorAtual.getPlano() instanceof PremiumBase || UtilizadorAtual.getPlano() instanceof PremiumTop))
+            throw new IllegalArgumentException("Apenas utilizadores premium podem adicionar playlists do sistema.");
+        UtilizadorAtual.adicionarPlaylist(p);
+        guardarUtilizadores();
+    }
 }

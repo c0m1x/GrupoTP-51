@@ -121,6 +121,7 @@ public class Text {
         System.out.println("3. Gerar playlist automática");
         System.out.println("4. Ver estatísticas");
         System.out.println("5. Listar Playlists do Utilizador");
+        System.out.println("6. Adicionar Playlist á biblioteca");
         System.out.println("6. Guardar estado");
         System.out.println("7. Carregar estado");
         System.out.println("0. Voltar");
@@ -280,11 +281,21 @@ public class Text {
         return dados;
     }
 
+    public static String mostrarAdicionarPlaylistSistema() {
+        System.out.println("\n📥 Adicionar playlist à biblioteca");
+        System.out.print("Nome da playlist a adicionar: ");
+        return scanner.nextLine();
+    }
+    
+    
     public static List<String> mostrarCriarPlaylistUtilizador() {
         System.out.println("\n🎵 Criar nova playlist personalizada");
         List<String> dados = new ArrayList<>();
         
         System.out.print("Nome da playlist: ");
+        dados.add(scanner.nextLine());
+
+        System.out.print("A playlist será pública? (s/n): ");
         dados.add(scanner.nextLine());
         
         boolean adicionarMais = true;

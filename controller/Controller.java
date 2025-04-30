@@ -62,14 +62,16 @@ public class Controller {
             String escolha = Text.mostrarMenuUtilizador();
             switch (escolha) {
                 case "1" -> {
-                    String email = gestor.getEmailUtilizadorAtual();
-                    if(gestor.podeUtilizadorCriarPlaylist(email)){
+                    if (gestor.podeUtilizadorCriarPlaylist()) {
                         List<String> dadosPlaylist = Text.mostrarCriarPlaylistUtilizador();
-                        criarPlaylist(dadosPlaylist);
+                        try {
+                            criarPlaylist(dadosPlaylist);
+                        } catch (IllegalArgumentException e) {
+                            System.out.println("⚠️ Erro: " + e.getMessage());
+                        }
                     } else {
                         Text.mostrarErroCriarPlaylist();
-                    }
-                    
+                    }                    
                 }
                 case "2" -> {
                     List<String> dados = Text.mostrarReproduzirConteudo();
@@ -88,10 +90,21 @@ public class Controller {
                 }
                 case "5" -> {
                     String email = gestor.getEmailUtilizadorAtual();
-                    gestor.listarPlaylistsPrivadas(email);
+                    gestor.listarPlaylistsPrivadas();
                 }
-                case "6" -> Text.mostrarGuardarEstado();
-                case "7" -> Text.mostrarCarregarEstado();
+                case "6" -> {
+                    String email = gestor.getEmailUtilizadorAtual();
+                    String nomePlaylist = Text.mostrarAdicionarPlaylistSistema();
+                    try {
+                        gestor.adicionarPlaylistDoSistemaAoUtilizador(nomePlaylist);
+                        System.out.println("✅ Playlist adicionada com sucesso à sua coleção.");
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("❌ Erro: " + e.getMessage());
+                    }
+                }
+                
+                case "7" -> Text.mostrarGuardarEstado();
+                case "8" -> Text.mostrarCarregarEstado();
                 case "0" -> voltar = true;
                 default -> Text.mostrarOpcaoInvalida();
             }
@@ -154,30 +167,24 @@ public class Controller {
     }
 
     //CRIA PLAYLIST
-    private void criarPlaylist(List<String> dadosInput) {
-        if (dadosInput.isEmpty()) {
-            Text.mostrarErroAdicionarPlaylist("Dados insuficientes para criar playlist.");
-            return;
-        }
-
-        String nomePlaylist = dadosInput.get(0);
+    private void criarPlaylist(List<String> dadosPlaylist) {
+        String nome = dadosPlaylist.get(0);
+        boolean publica = dadosPlaylist.get(1).equalsIgnoreCase("s");
+        String email = gestor.getEmailUtilizadorAtual();
+    
         List<Musica> musicas = new ArrayList<>();
-
-        try {
-            for (int i = 1; i < dadosInput.size(); i += 2) {
-                String nomeAlbum = dadosInput.get(i);
-                String nomeMusica = dadosInput.get(i + 1);
-                Musica musica = gestor.procurarMusica(nomeAlbum, nomeMusica);
-                musicas.add(musica);
+        for (int i = 2; i < dadosPlaylist.size(); i += 2) {
+            String nomeAlbum = dadosPlaylist.get(i);
+            String nomeMusica = dadosPlaylist.get(i + 1);
+            try {
+                Musica m = gestor.procurarMusica(nomeAlbum, nomeMusica);
+                musicas.add(m);
+            } catch (IllegalArgumentException e) {
+                System.out.println("⚠️ Erro ao adicionar música: " + e.getMessage());
             }
-
-            String email = gestor.getEmailUtilizadorAtual();
-            gestor.criarPlaylist(nomePlaylist, musicas, email); 
-            Text.mostrarPlaylistCriada();
-        } catch (IllegalArgumentException e) {
-            Text.mostrarErroAdicionarPlaylist(e.getMessage());
-        } catch (IndexOutOfBoundsException e) {
-            Text.mostrarErroAdicionarPlaylist("Dados de música incompletos.");
         }
+    
+        gestor.criarPlaylist(nome, musicas, publica);
     }
+    
 }

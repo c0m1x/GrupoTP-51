@@ -97,7 +97,6 @@ public class Utilizador implements Serializable{
         return sb.toString();
     }
 
-
   
     public boolean isFree() {
         return this.plano.getClass().getSimpleName().equals("Free");
@@ -108,6 +107,12 @@ public class Utilizador implements Serializable{
     }
 
     public void adicionarPlaylist(Playlist p) {
+        for (Playlist existente : this.playlistsPrivadas) {
+            if (existente.getNome().equals(p.getNome())) {
+                throw new IllegalArgumentException("A playlist já existe nas playlists privadas do utilizador.");
+            }
+        }
         this.playlistsPrivadas.add(p.clone());
     }
+    
 }
