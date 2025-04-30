@@ -12,13 +12,12 @@ public class SpotifUMFacade implements Serializable {
     private static final String FICHEIRO_PLAYLISTS = "playlists.bin";
 
     public SpotifUMFacade() {
-        Optional<SpotifUMFacade> dadosUtilizadores = DadosData.carregarDeFicheiroBinario(FICHEIRO_UTILIZADORES);
+        Optional<Map<String, Utilizador>> dadosUtilizadores = DadosData.carregarDeFicheiroBinario(FICHEIRO_UTILIZADORES);
         Optional<Map<String, Album>> dadosAlbuns = DadosData.carregarDeFicheiroBinario(FICHEIRO_ALBUNS);
         Optional<Map<String, Playlist>> dadosPlaylists = DadosData.carregarDeFicheiroBinario(FICHEIRO_PLAYLISTS);
 
         if (dadosUtilizadores.isPresent()) {
-            SpotifUMFacade s = dadosUtilizadores.get();
-            this.utilizadores = s.getUtilizadorMap();
+            this.utilizadores = dadosUtilizadores.get();
         } else {
             this.utilizadores = new HashMap<>();
         }
@@ -52,7 +51,7 @@ public class SpotifUMFacade implements Serializable {
 
     // Utilizadores
     public void guardarUtilizadores() {
-        DadosData.guardarEmFicheiroBinario(FICHEIRO_UTILIZADORES, this);
+        DadosData.guardarEmFicheiroBinario(FICHEIRO_UTILIZADORES, this.utilizadores);
     }
 
     public Map<String, Utilizador> getUtilizadorMap() {

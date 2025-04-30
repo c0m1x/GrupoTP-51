@@ -170,7 +170,6 @@ public class Controller {
     private void criarPlaylist(List<String> dadosPlaylist) {
         String nome = dadosPlaylist.get(0);
         boolean publica = dadosPlaylist.get(1).equalsIgnoreCase("s");
-        String email = gestor.getEmailUtilizadorAtual();
     
         List<Musica> musicas = new ArrayList<>();
         for (int i = 2; i < dadosPlaylist.size(); i += 2) {
