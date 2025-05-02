@@ -144,17 +144,34 @@ public class SpotifUMFacade implements Serializable {
     }
 
     public void criarPlaylist(String nome, List<Musica> musicas, boolean publica) {
-        if (UtilizadorAtual == null) throw new IllegalStateException("Nenhum utilizador com sessão ativa.");
+        if (UtilizadorAtual == null)
+            throw new IllegalStateException("Nenhum utilizador com sessão ativa.");
+        
         Playlist playlist = new Playlist(nome, musicas);
-        if (publica && (UtilizadorAtual.getPlano() instanceof PremiumBase || UtilizadorAtual.getPlano() instanceof PremiumTop)) {
-            playlists.put(nome, playlist);
-        } else if (publica) {
-            System.out.println("⚠️ A playlist será criada como privada, pois o plano não permite públicas.");
+    
+        boolean podeSerPublica = UtilizadorAtual.getPlano() instanceof PremiumBase ||
+                                 UtilizadorAtual.getPlano() instanceof PremiumTop;
+    
+        if (publica) {
+            if (podeSerPublica) {
+                playlists.put(nome, playlist);
+            } else {
+                System.out.println("⚠️ A playlist será criada como privada, pois o plano não permite públicas.");
+            }
         }
+    
         UtilizadorAtual.adicionarPlaylist(playlist);
         guardarPlaylists();
         guardarUtilizadores();
     }
+    
+
+    public void criarPlaylistPublicaAdmin(String nome, List<Musica> musicas) {
+        Playlist playlist = new Playlist(nome, musicas);
+        playlists.put(nome, playlist);
+        guardarPlaylists();
+    }
+    
 
     public void listarPlaylists() {
         if (playlists.isEmpty()) {

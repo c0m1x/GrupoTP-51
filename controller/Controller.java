@@ -45,7 +45,7 @@ public class Controller {
                     criarAlbum(dadosAlbum);}
                 case "2" -> {
                     List<String> dadosPlaylist = Text.mostrarCriarPlaylistAdmin();
-                    criarPlaylist(dadosPlaylist);
+                    criarPlaylistAdmin(dadosPlaylist);
                 }
                 case "3" -> gestor.listarUtilizadores();
                 case "4" -> gestor.listarAlbuns();
@@ -65,7 +65,7 @@ public class Controller {
                     if (gestor.podeUtilizadorCriarPlaylist()) {
                         List<String> dadosPlaylist = Text.mostrarCriarPlaylistUtilizador();
                         try {
-                            criarPlaylist(dadosPlaylist);
+                            criarPlaylistUtilizador(dadosPlaylist);
                         } catch (IllegalArgumentException e) {
                             System.out.println("⚠️ Erro: " + e.getMessage());
                         }
@@ -175,12 +175,13 @@ public class Controller {
     }
 
     //CRIA PLAYLIST
-    private void criarPlaylist(List<String> dadosPlaylist) {
+    private void criarPlaylistUtilizador(List<String> dadosPlaylist) {
         String nome = dadosPlaylist.get(0);
         boolean publica = dadosPlaylist.get(1).equalsIgnoreCase("s");
     
         List<Musica> musicas = new ArrayList<>();
         for (int i = 2; i < dadosPlaylist.size(); i += 2) {
+            if (i + 1 >= dadosPlaylist.size()) break; // evita o erro de índice
             String nomeAlbum = dadosPlaylist.get(i);
             String nomeMusica = dadosPlaylist.get(i + 1);
             try {
@@ -193,5 +194,27 @@ public class Controller {
     
         gestor.criarPlaylist(nome, musicas, publica);
     }
+    
+    private void criarPlaylistAdmin(List<String> dadosPlaylist) {
+        String nome = dadosPlaylist.get(0);
+    
+        List<Musica> musicas = new ArrayList<>();
+        for (int i = 1; i < dadosPlaylist.size(); i += 2) {
+            if (i + 1 >= dadosPlaylist.size()) break;
+            String nomeAlbum = dadosPlaylist.get(i);
+            String nomeMusica = dadosPlaylist.get(i + 1);
+            try {
+                Musica m = gestor.procurarMusica(nomeAlbum, nomeMusica);
+                musicas.add(m);
+            } catch (IllegalArgumentException e) {
+                System.out.println("⚠️ Erro ao adicionar música: " + e.getMessage());
+            }
+        }
+    
+        gestor.criarPlaylistPublicaAdmin(nome, musicas);
+        System.out.println("✅ Playlist pública criada com sucesso pelo administrador.");
+    }
+    
+    
     
 }
