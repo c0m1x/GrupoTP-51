@@ -195,7 +195,6 @@ public class Controller extends Observable implements Observer{
                 System.out.println("⚠️ Erro ao adicionar música: " + e.getMessage());
             }
         }
-    
         gestor.criarPlaylist(nome, musicas, publica);
     }
     
@@ -204,7 +203,9 @@ public class Controller extends Observable implements Observer{
     
         List<Musica> musicas = new ArrayList<>();
         for (int i = 1; i < dadosPlaylist.size(); i += 2) {
+            
             if (i + 1 >= dadosPlaylist.size()) break;
+            
             String nomeAlbum = dadosPlaylist.get(i);
             String nomeMusica = dadosPlaylist.get(i + 1);
             try {
@@ -214,9 +215,7 @@ public class Controller extends Observable implements Observer{
                 System.out.println("⚠️ Erro ao adicionar música: " + e.getMessage());
             }
         }
-    
         gestor.criarPlaylistPublicaAdmin(nome, musicas);
-        System.out.println("✅ Playlist pública criada com sucesso pelo administrador.");
     }
     
     
