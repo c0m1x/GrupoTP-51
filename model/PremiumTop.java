@@ -20,4 +20,8 @@ public class PremiumTop extends PremiumBase {
     public String toString() {
         return "Plano PremiumTop (" + pontos + " pontos)";
     }
+
+    public String getModoReproducao() {
+        return "normal";
+    }
 }

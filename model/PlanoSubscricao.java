@@ -33,4 +33,5 @@ public abstract class PlanoSubscricao implements Serializable {
 
     public abstract int calcularPontosPorReproducao();
     public abstract boolean podeUsarPlaylistsInteligentes();
+    public abstract String getModoReproducao();
 }

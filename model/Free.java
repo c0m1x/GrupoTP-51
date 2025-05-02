@@ -24,4 +24,8 @@ public class Free extends PlanoSubscricao {
     public String toString() {
         return "Plano Normal (" + pontos + " pontos)";
     }
+
+    public String getModoReproducao() {
+        return "aleatorio"; 
+    }
 }

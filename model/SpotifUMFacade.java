@@ -53,6 +53,11 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         return UtilizadorAtual.getEmail();
     }
 
+    public PlanoSubscricao getPlanoUtilizadorAtual() {
+        if (UtilizadorAtual == null) return null;
+        return UtilizadorAtual.getPlano();
+    }
+
     // Utilizadores
     public void guardarUtilizadores() {
         DadosData.guardarEmFicheiroBinario(FICHEIRO_UTILIZADORES, this.utilizadores);
@@ -94,6 +99,14 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     public boolean podeUtilizadorCriarPlaylist() {
         return UtilizadorAtual != null && UtilizadorAtual.podeCriarPlaylist();
     }
+
+    public Utilizador getUtilizadorAtual() {
+        if (this.UtilizadorAtual == null) return null;
+        return this.UtilizadorAtual.clone(); 
+    }
+    
+
+    
 
     // Álbuns
     public void guardarAlbuns() {
@@ -222,4 +235,34 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         guardarUtilizadores();
         this.notificarObservers("Playlist adicionada com sucesso ao User");
     }
+
+    public Playlist procurarPlaylist(String nome) {
+
+        if (playlists.containsKey(nome)) {
+            return playlists.get(nome);
+        }
+    
+        if (UtilizadorAtual != null) {
+            for (Playlist p : UtilizadorAtual.getPlaylistsPrivadas()) {
+                if (p.getNome().equalsIgnoreCase(nome)) {
+                    return p;
+                }
+            }
+        }
+        
+        return null;
+    }
+    
+    public Musica procurarMusicaEmTodosAlbuns(String nomeMusica) {
+        for (Album album : albuns.values()) {
+            for (Musica m : album.getMusicas()) {
+                if (m.getNome().equalsIgnoreCase(nomeMusica)) {
+                    return m.clone();
+                }
+            }
+        }
+        return null;
+    }
 }
+
+
