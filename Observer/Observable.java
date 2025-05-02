@@ -13,9 +13,7 @@ public class Observable {
         observers.remove(obs);
     }
 
-    public void notificarObservers(String evento, Object dados) {
-        for (Observer obs : observers) {
-            obs.update(evento, dados);
-        }
+    public void notificarObservers(Object value) {
+        this.observers.forEach(o -> o.update(this, value));
     }
 }

@@ -1,8 +1,18 @@
 import java.util.*;
 
 
-public class Controller {
-    private SpotifUMFacade gestor = new SpotifUMFacade();
+public class Controller extends Observable implements Observer{
+    private SpotifUMFacade gestor;
+
+    public Controller(SpotifUMFacade modelo) {
+        this.gestor = modelo;
+        this.gestor.adicionarObserver(this); // Observa o modelo
+    }
+    
+    @Override
+    public void update(Observable source, Object dados) {
+        this.notificarObservers(dados);
+    }
 
     public void menuCorre() {
         boolean sair = false;
@@ -17,7 +27,6 @@ public class Controller {
                     String email = Text.mostrarEmailLogin();
                     try {
                         gestor.login(email);
-                        Text.mostrarLoginSucesso();
                         menuUtilizador();
                         gestor.logout();
                     } catch (IllegalArgumentException e) {
@@ -42,7 +51,8 @@ public class Controller {
             switch (escolha) {
                 case "1" ->{ 
                     List<String> dadosAlbum = Text.mostrarAdicionarAlbum();
-                    criarAlbum(dadosAlbum);}
+                    criarAlbum(dadosAlbum);
+                }
                 case "2" -> {
                     List<String> dadosPlaylist = Text.mostrarCriarPlaylistAdmin();
                     criarPlaylistAdmin(dadosPlaylist);
@@ -93,18 +103,13 @@ public class Controller {
                     gestor.listarPlaylistsPrivadas();
                 }
                 case "6" -> {
-                    String email = gestor.getEmailUtilizadorAtual();
                     String nomePlaylist = Text.mostrarAdicionarPlaylistSistema();
                     try {
                         gestor.adicionarPlaylistDoSistemaAoUtilizador(nomePlaylist);
-                        System.out.println("✅ Playlist adicionada com sucesso à sua coleção.");
                     } catch (IllegalArgumentException e) {
                         System.out.println("❌ Erro: " + e.getMessage());
                     }
                 }
-                
-                case "7" -> Text.mostrarGuardarEstado();
-                case "8" -> Text.mostrarCarregarEstado();
                 case "0" -> voltar = true;
                 default -> Text.mostrarOpcaoInvalida();
             }
@@ -130,7 +135,6 @@ public class Controller {
 
         try {
             gestor.criarUtilizador(nome, email, morada, plano);
-            Text.mostrarUtilizadorCriado();
         } catch (IllegalArgumentException e) {
             Text.mostrarErroUtilizador(e.getMessage());
         }
@@ -168,7 +172,6 @@ public class Controller {
         
         try {
             gestor.criarAlbum(nomeAlbum, artista, musicas);
-            Text.mostrarAlbumAdicionadoComSucesso();
         } catch (Exception e) {
             Text.mostrarErroAdicionarAlbum(e.getMessage());
         }

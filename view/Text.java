@@ -2,8 +2,26 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-public class Text {
+public class Text implements Observer{
     private static final Scanner scanner = new Scanner(System.in);
+
+    private Controller controlador;
+
+    public Text(Controller controlador) {
+        this.controlador = controlador;
+        this.controlador.adicionarObserver(this); // Observa o controlador
+    }
+
+    public void correrMenu() {
+        controlador.menuCorre();
+    }
+
+    @Override
+    public void update(Observable source, Object dados) {
+        if (dados instanceof String mensagem) {
+            System.out.println(mensagem);
+        }
+    }
 
     public static String mostrarMenuInicial() {
         System.out.println("\n🎵 Bem-vindo ao SpotifUM 🎵");
@@ -24,10 +42,6 @@ public class Text {
                 System.out.println("❌ Email inválido. Por favor, introduza um email válido.");
         } while (!validarEmail(email));
         return email;
-    }
-
-    public static void mostrarLoginSucesso() {
-        System.out.println("✅ Login com sucesso!");
     }
 
     public static void mostrarErroLogin(String erro) {
@@ -92,10 +106,6 @@ public class Text {
         System.out.println("⚠️ Plano inválido, a definir como FREE por defeito.");
     }
 
-    public static void mostrarUtilizadorCriado() {
-        System.out.println("✅ Utilizador criado com sucesso!");
-    }
-
     public static void mostrarErroUtilizador(String erro) {
         System.out.println("❌ Erro: " + erro);
     }
@@ -120,8 +130,6 @@ public class Text {
         System.out.println("4. Ver estatísticas");
         System.out.println("5. Listar Playlists do Utilizador");
         System.out.println("6. Adicionar Playlist à biblioteca");
-        System.out.println("7. Guardar estado");
-        System.out.println("8. Carregar estado");
         System.out.println("0. Voltar");
         System.out.print("Escolha uma opção: ");
         return scanner.nextLine();
@@ -177,24 +185,12 @@ public class Text {
         System.out.print("Escolha uma opção: ");
     }
 
-    public static void mostrarGuardarEstado() {
-        System.out.println("💾 Estado guardado com sucesso!");
-    }
-
-    public static void mostrarCarregarEstado() {
-        System.out.println("📂 Estado carregado com sucesso!");
-    }
 
     //ALBUNS
     
     public static void mostrarErroAdicionarAlbum(String mensagem) {
         System.out.println("❌ Erro ao adicionar álbum: " + mensagem);
     }
-
-    public static void mostrarAlbumAdicionadoComSucesso() {
-        System.out.println("✅ Álbum adicionado com sucesso!");
-    }
-
 
     public static List<String> mostrarAdicionarAlbum() {
         System.out.println("\n💿 Adicionar novo álbum");
@@ -253,10 +249,6 @@ public class Text {
 
     public static void mostrarErroAdicionarPlaylist(String mensagem) {
         System.out.println("❌ Erro ao adicionar playlist: " + mensagem);
-    }
-
-    public static void mostrarPlaylistCriada() {
-        System.out.println("✅ Playlist criada com sucesso!");
     }
 
     public static List<String> mostrarCriarPlaylistAdmin() {

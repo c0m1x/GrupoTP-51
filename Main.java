@@ -1,10 +1,14 @@
 public class Main {
     public static void main(String[] args) {
         try {
-            new Controller().menuCorre();
+            SpotifUMFacade modelo = new SpotifUMFacade();
+            Controller controlador = new Controller(modelo);
+            Text vista = new Text(controlador);
+
+            // Iniciar a aplicação a partir da view
+            vista.correrMenu();
         } catch (Exception e) {
             System.out.println("Erro fatal: " + e.getMessage() + " [" + e + "]");
         }
     }
 }
-

@@ -1,6 +1,6 @@
 
 // Observer.java
 public interface Observer {
-    void update(String evento, Object dados);
+    void update(Observable source, Object dados);
 }
 
