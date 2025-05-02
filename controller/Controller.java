@@ -99,7 +99,6 @@ public class Controller extends Observable implements Observer{
                     // mostrarEstatistica(Text.mostrarMenuEstatisticas());
                 }
                 case "5" -> {
-                    String email = gestor.getEmailUtilizadorAtual();
                     gestor.listarPlaylistsPrivadas();
                 }
                 case "6" -> {
@@ -184,7 +183,9 @@ public class Controller extends Observable implements Observer{
     
         List<Musica> musicas = new ArrayList<>();
         for (int i = 2; i < dadosPlaylist.size(); i += 2) {
-            if (i + 1 >= dadosPlaylist.size()) break; // evita o erro de índice
+            
+            if (i + 1 >= dadosPlaylist.size()) break;
+
             String nomeAlbum = dadosPlaylist.get(i);
             String nomeMusica = dadosPlaylist.get(i + 1);
             try {

@@ -2,12 +2,13 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Utilizador implements Serializable{
+public class Utilizador implements Serializable {
     private String nome;
     private String email;
     private String morada;
     private PlanoSubscricao plano;
     private List<Playlist> playlistsPrivadas;
+    private List<Historico> historico;
 
     public Utilizador() {
         this.nome = "";
@@ -15,24 +16,28 @@ public class Utilizador implements Serializable{
         this.morada = "";
         this.plano = null;
         this.playlistsPrivadas = new ArrayList<>();
+        this.historico = new ArrayList<>();
     }
 
-    public Utilizador(String nome, String email, String morada, PlanoSubscricao plano ) {
+    public Utilizador(String nome, String email, String morada, PlanoSubscricao plano) {
         this.nome = nome;
         this.email = email;
         this.morada = morada;
         this.plano = plano;
         this.playlistsPrivadas = new ArrayList<>();
+        this.historico = new ArrayList<>();
     }
 
-    public Utilizador (Utilizador umUtilizador){
+    public Utilizador(Utilizador umUtilizador) {
         this.nome = umUtilizador.getNome();
         this.email = umUtilizador.getEmail();
         this.morada = umUtilizador.getMorada();
         this.plano = umUtilizador.getPlano();
         this.playlistsPrivadas = umUtilizador.getPlaylistsPrivadas();
+        this.historico = umUtilizador.getHistorico();
     }
 
+    
     public String getNome() {
         return nome;
     }
@@ -45,14 +50,27 @@ public class Utilizador implements Serializable{
         return morada;
     }
 
-    public PlanoSubscricao getPlano(){
+    public PlanoSubscricao getPlano() {
         return plano;
     }
 
     public List<Playlist> getPlaylistsPrivadas() {
-        return new ArrayList<>(this.playlistsPrivadas);
+        List<Playlist> res = new ArrayList<>();
+        for (Playlist p : this.playlistsPrivadas) {
+            res.add(p.clone());
+        }
+        return res;
     }
 
+    public List<Historico> getHistorico() {
+        List<Historico> res = new ArrayList<>();
+        for (Historico h : this.historico) {
+            res.add(h.clone());
+        }
+        return res;
+    }
+
+    
     public void setNome(String nome) {
         this.nome = nome;
     }
@@ -65,15 +83,26 @@ public class Utilizador implements Serializable{
         this.morada = morada;
     }
 
-    public void setPlano(PlanoSubscricao plano){
+    public void setPlano(PlanoSubscricao plano) {
         this.plano = plano;
     }
 
     public void setPlaylistsPrivadas(List<Playlist> playlistsPrivadas) {
-        this.playlistsPrivadas = new ArrayList<>(playlistsPrivadas);
+        this.playlistsPrivadas = new ArrayList<>();
+        for (Playlist p : playlistsPrivadas) {
+            this.playlistsPrivadas.add(p.clone());
+        }
     }
 
-    public Utilizador clone(){
+    public void setHistorico(List<Historico> historico) {
+        this.historico = new ArrayList<>();
+        for (Historico h : historico) {
+            this.historico.add(h.clone());
+        }
+    }
+
+    
+    public Utilizador clone() {
         return new Utilizador(this);
     }
 
@@ -85,7 +114,8 @@ public class Utilizador implements Serializable{
                this.email.equals(u.getEmail()) &&
                this.morada.equals(u.getMorada()) &&
                this.plano.equals(u.getPlano()) &&
-               this.getPlaylistsPrivadas().equals(u.getPlaylistsPrivadas());
+               this.getPlaylistsPrivadas().equals(u.getPlaylistsPrivadas()) &&
+               this.getHistorico().equals(u.getHistorico());
     }
 
     public String toString() {
@@ -97,11 +127,10 @@ public class Utilizador implements Serializable{
         return sb.toString();
     }
 
-  
     public boolean isFree() {
         return this.plano.getClass().getSimpleName().equals("Free");
     }
-    
+
     public boolean podeCriarPlaylist() {
         return !isFree();
     }
@@ -114,5 +143,4 @@ public class Utilizador implements Serializable{
         }
         this.playlistsPrivadas.add(p.clone());
     }
-    
 }
