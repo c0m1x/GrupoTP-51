@@ -19,4 +19,8 @@ public class PremiumBase extends Free {
     public String toString() {
         return "Plano PremiumBase (" + pontos + " pontos)";
     }
+
+    public String getModoReproducao() {
+        return "normal"; 
+    }
 }

@@ -316,6 +316,41 @@ public class Text implements Observer{
     public static void mostrarErroCriarPlaylist() {
         System.out.println("❌ A sua conta não permite criar playlists.");
     }
+
+public static void mostrarErroReproduzir(String mensagem) {
+    System.out.println("❌ Erro ao reproduzir conteúdo: " + mensagem);
+}
+
+public static void mostrarReproducaoNormalIniciada(String tipo, String nome) {
+    System.out.println("\n▶️ Reprodução normal iniciada:");
+    System.out.println("Tipo: " + tipo);
+    System.out.println("Nome: " + nome);
+    
+    switch (tipo.toLowerCase()) {
+        case "album" -> System.out.println("Reproduzindo músicas do álbum em ordem original...");
+        case "playlist" -> System.out.println("Reproduzindo músicas da playlist em ordem original...");
+        case "musica" -> System.out.println("Reproduzindo música: " + nome);
+    }
+}
+
+public static void mostrarReproducaoAleatoriaIniciada(String tipo, String nome) {
+    System.out.println("\n🔀 Reprodução aleatória iniciada:");
+    System.out.println("Tipo: " + tipo);
+    System.out.println("Nome: " + nome);
+    
+    switch (tipo.toLowerCase()) {
+        case "album" -> System.out.println("Reproduzindo músicas do álbum em ordem aleatória...");
+        case "playlist" -> System.out.println("Reproduzindo músicas da playlist em ordem aleatória...");
+        case "musica" -> System.out.println("Reproduzindo música: " + nome);
+    }
+}
+
+public static void mostrarLetraDaMusica(String letra) {
+    System.out.println("\n📝 Letra da música:");
+    System.out.println("----------");
+    System.out.println(letra);
+    System.out.println("----------");
+}
     
 
     

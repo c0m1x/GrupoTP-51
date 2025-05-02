@@ -87,8 +87,7 @@ public class Controller extends Observable implements Observer{
                     List<String> dados = Text.mostrarReproduzirConteudo();
                     String tipo = dados.get(0);
                     String id = dados.get(1);
-                    String email = gestor.getEmailUtilizadorAtual();
-                    // reproduzirConteudo(email, tipo, id);
+                    reproduzirConteudo(tipo, id);
                 }
                 case "3" -> {
                     String email = Text.mostrarGerarPlaylistAutomatica();
@@ -218,6 +217,60 @@ public class Controller extends Observable implements Observer{
         gestor.criarPlaylistPublicaAdmin(nome, musicas);
     }
     
-    
-    
+        // Adicionar ao Controller.java
+    private void reproduzirConteudo(String tipo, String id) {
+        try {
+            Playable conteudo = null;
+            if (tipo.equalsIgnoreCase("album")) {
+                conteudo = gestor.procurarAlbum(id);
+                if (conteudo == null) {
+                    Text.mostrarErroReproduzir("Álbum não encontrado: " + id);
+                    return;
+                }
+            } else if (tipo.equalsIgnoreCase("playlist")) {
+  
+                    conteudo = gestor.procurarPlaylist(id);
+                    if (conteudo == null) {
+                        Text.mostrarErroReproduzir("Playlist não encontrada: " + id);
+                        return;
+                    }
+                 else {
+                    Text.mostrarErroReproduzir("Nenhum utilizador com sessão ativa.");
+                    return;
+                }
+            } else if (tipo.equalsIgnoreCase("musica")) {
+
+                Musica musica = gestor.procurarMusicaEmTodosAlbuns(id);
+                if (musica != null) {
+
+                    List<Musica> musicaUnica = new ArrayList<>();
+                    musicaUnica.add(musica);
+                    conteudo = new Playlist("Música única: " + id, musicaUnica);
+                } else {
+                    Text.mostrarErroReproduzir("Música não encontrada: " + id);
+                    return;
+                }
+            } else {
+                Text.mostrarErroReproduzir("Tipo de conteúdo inválido: " + tipo);
+                return;
+            }
+
+            PlanoSubscricao plano = gestor.getPlanoUtilizadorAtual();
+            String modoReproducao = plano.getModoReproducao();
+
+
+            if (modoReproducao.equalsIgnoreCase("aleatorio")) {
+                conteudo.reproduzirAleatorio(gestor.getUtilizadorAtual());
+                Text.mostrarReproducaoAleatoriaIniciada(tipo, id);
+            } else {
+                conteudo.reproduzirNormal(gestor.getUtilizadorAtual());
+                Text.mostrarReproducaoNormalIniciada(tipo, id);
+            }
+
+        } catch (Exception e) {
+            Text.mostrarErroReproduzir(e.getMessage());
+        }
+    }
+
+
 }
