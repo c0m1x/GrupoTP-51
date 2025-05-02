@@ -1,7 +1,11 @@
+package controller;
+import view.*;
+import observer.*;
+import model.*;
 import java.util.*;
 
 
-public class Controller extends Observable implements Observer{
+public class Controller extends ObservableM implements ObserverM{
     private SpotifUMFacade gestor;
 
     public Controller(SpotifUMFacade modelo) {
@@ -10,7 +14,7 @@ public class Controller extends Observable implements Observer{
     }
     
     @Override
-    public void update(Observable source, Object dados) {
+    public void update(ObservableM source, Object dados) {
         this.notificarObservers(dados);
     }
 

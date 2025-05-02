@@ -1,3 +1,4 @@
+package model;
 public class PremiumTop extends PremiumBase {
 
     public PremiumTop() {

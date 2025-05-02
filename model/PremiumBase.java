@@ -1,3 +1,4 @@
+package model;
 public class PremiumBase extends Free {
 
     public PremiumBase() {

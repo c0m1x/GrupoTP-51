@@ -1,14 +1,15 @@
+package observer;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Observable {
-    private final List<Observer> observers = new ArrayList<>();
+public class ObservableM {
+    private final List<ObserverM> observers = new ArrayList<>();
 
-    public void adicionarObserver(Observer obs) {
+    public void adicionarObserver(ObserverM obs) {
         observers.add(obs);
     }
 
-    public void removerObserver(Observer obs) {
+    public void removerObserver(ObserverM obs) {
         observers.remove(obs);
     }
 

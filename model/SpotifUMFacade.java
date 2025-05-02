@@ -1,7 +1,10 @@
+package model;
+import observer.*;
+import Data.DadosData;
 import java.io.Serializable;
 import java.util.*;
 
-public class SpotifUMFacade extends Observable implements Serializable {
+public class SpotifUMFacade extends ObservableM implements Serializable {
     private Utilizador UtilizadorAtual;
     private Map<String, Utilizador> utilizadores;
     private Map<String, Album> albuns;

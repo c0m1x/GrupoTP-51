@@ -1,3 +1,4 @@
+package model;
 public class Free extends PlanoSubscricao {
     
     public Free() {

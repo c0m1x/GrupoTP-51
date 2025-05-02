@@ -1,8 +1,11 @@
+package view;
+import observer.*;
+import controller.Controller;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-public class Text implements Observer{
+public class Text implements ObserverM{
     private static final Scanner scanner = new Scanner(System.in);
 
     private Controller controlador;
@@ -17,7 +20,7 @@ public class Text implements Observer{
     }
 
     @Override
-    public void update(Observable source, Object dados) {
+    public void update(ObservableM source, Object dados) {
         if (dados instanceof String mensagem) {
             System.out.println(mensagem);
         }
