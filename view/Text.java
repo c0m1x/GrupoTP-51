@@ -251,6 +251,19 @@ public class Text implements ObserverM{
         System.out.print("⚠️ A música é explícita? (s/n): ");
         return scanner.nextLine().trim();
     }
+
+    public static String perguntarSeMusicaMultimedia() {
+        System.out.print("A música tem vídeo associado? (s/n): ");
+        Scanner sc = new Scanner(System.in);
+        return sc.nextLine();
+    }
+    
+    public static String perguntarUrlMusica() {
+        System.out.print("Insira o URL do vídeo: ");
+        Scanner sc = new Scanner(System.in);
+        return sc.nextLine();
+    }
+    
     
 
     //PLAYLISTS
