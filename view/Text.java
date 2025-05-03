@@ -1,9 +1,9 @@
 package view;
-import observer.*;
 import controller.Controller;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import observer.*;
 
 public class Text implements ObserverM{
     private static final Scanner scanner = new Scanner(System.in);
@@ -244,6 +244,11 @@ public class Text implements ObserverM{
 
     public static String perguntarSeAdicionaMaisMusica() {
         System.out.print("➕ Deseja adicionar outra música? (s/n): ");
+        return scanner.nextLine().trim();
+    }
+    
+    public static String perguntarSeMusicaExplicita() {
+        System.out.print("⚠️ A música é explícita? (s/n): ");
         return scanner.nextLine().trim();
     }
     
