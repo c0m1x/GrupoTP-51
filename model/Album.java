@@ -114,12 +114,29 @@ public class Album implements Playable, Serializable {
         this.indiceAtual = 0;
     }
 
-    public void avancar() {
-        if (indiceAtual < musicas.size() - 1) indiceAtual++;
+    public void avancar(Utilizador utilizador) {
+        if (!(utilizador.getPlano() instanceof Free) && utilizadorPossuiPlaylist(utilizador)) {
+            if (indiceAtual < musicas.size() - 1) indiceAtual++;
+        } else {
+            System.out.println("⚠️ Não tem permissão para avançar nesta playlist.");
+        }
     }
-
-    public void retroceder() {
-        if (indiceAtual > 0) indiceAtual--;
+    
+    public void retroceder(Utilizador utilizador) {
+        if (!(utilizador.getPlano() instanceof Free) && utilizadorPossuiPlaylist(utilizador)) {
+            if (indiceAtual > 0) indiceAtual--;
+        } else {
+            System.out.println("⚠️ Não tem permissão para retroceder nesta playlist.");
+        }
+    }
+    
+    private boolean utilizadorPossuiPlaylist(Utilizador utilizador) {
+        for (Playlist p : utilizador.getPlaylistsPrivadas()) {
+            if (p.getNome().equals(this.nome)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public Musica getMusicaAtual() {

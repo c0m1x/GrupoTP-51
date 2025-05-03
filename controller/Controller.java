@@ -301,8 +301,8 @@ public class Controller extends ObservableM implements ObserverM{
                 System.out.println("\n🎶 Música atual: " + atual.getNome());
                 String acao = Text.perguntarAcaoReproducao();
                 switch (acao.toLowerCase()) {
-                    case "a" -> conteudo.avancar();
-                    case "r" -> conteudo.retroceder();
+                    case "a" -> conteudo.avancar(utilizador);
+                    case "r" -> conteudo.retroceder(utilizador);
                     case "s" -> sair = true;
                     default -> System.out.println("❌ Opção inválida.");
                 }
