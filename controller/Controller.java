@@ -142,17 +142,17 @@ public class Controller extends ObservableM implements ObserverM{
         }
     }
 
-    //CRIA ALBUM
     private void criarAlbum(List<String> dadosInput) {
         String nomeAlbum = dadosInput.get(0);
         String artista = dadosInput.get(1);
         List<Musica> musicas = new ArrayList<>();
-
+    
         boolean adicionarMais = true;
         while (adicionarMais) {
             List<String> dadosMusica = Text.mostrarAdicionarMusica();
-            String explicitaStr = Text.perguntarSeMusicaExplicita(); // novo passo
-        
+            String explicitaStr = Text.perguntarSeMusicaExplicita(); 
+            String multimediaStr = Text.perguntarSeMusicaMultimedia(); 
+    
             try {
                 Musica m;
                 if (explicitaStr.equalsIgnoreCase("s")) {
@@ -176,23 +176,29 @@ public class Controller extends ObservableM implements ObserverM{
                         Double.parseDouble(dadosMusica.get(6))
                     );
                 }
+    
+                // Se a música for multimédia, adicionamos o URL
+                if (multimediaStr.equalsIgnoreCase("s")) {
+                    String videoUrl = Text.perguntarUrlMusica();
+                    m = new MusicaMultimedia(m, videoUrl);
+                }
+    
                 musicas.add(m);
             } catch (Exception e) {
                 System.out.println("❌ Erro ao adicionar música: " + e.getMessage());
             }
-        
+    
             String resposta = Text.perguntarSeAdicionaMaisMusica();
             adicionarMais = resposta.equalsIgnoreCase("s");
         }
-        
-        
+    
         try {
             gestor.criarAlbum(nomeAlbum, artista, musicas);
         } catch (Exception e) {
             Text.mostrarErroAdicionarAlbum(e.getMessage());
         }
     }
-
+    
     //CRIA PLAYLIST
     private void criarPlaylistUtilizador(List<String> dadosPlaylist) {
         String nome = dadosPlaylist.get(0);
