@@ -373,6 +373,36 @@ public static void mostrarLetraDaMusica(String letra) {
     System.out.println("----------");
 }
     
+public static String perguntarModoReproducao() {
+    System.out.println("Escolha o modo de reprodução:");
+    System.out.println("1. Normal");
+    System.out.println("2. Aleatório");
+    while (true) {
+        String opcao = scanner.nextLine().trim();
+        switch (opcao) {
+            case "1" -> { return "normal"; }
+            case "2" -> { return "aleatorio"; }
+            default -> System.out.println("❌ Opção inválida. Escolha 1 ou 2.");
+        }
+    }
+}
+
+public static String perguntarAcaoReproducao() {
+    System.out.println("\n🎵 Ações disponíveis:");
+    System.out.println("A - Avançar");
+    System.out.println("R - Retroceder");
+    System.out.println("S - Sair");
+    System.out.print("Escolha: ");
+    return scanner.nextLine().trim();
+}
+
+public static void mostrarModoReproducao(String tipo, String nome, String modo) {
+    if (modo.equalsIgnoreCase("aleatorio")) {
+        mostrarReproducaoAleatoriaIniciada(tipo, nome);
+    } else {
+        mostrarReproducaoNormalIniciada(tipo, nome);
+    }
+}
 
     
 

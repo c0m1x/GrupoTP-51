@@ -142,6 +142,7 @@ public class Controller extends ObservableM implements ObserverM{
         }
     }
 
+    //CRIA ALBUM/MUSICA
     private void criarAlbum(List<String> dadosInput) {
         String nomeAlbum = dadosInput.get(0);
         String artista = dadosInput.get(1);
@@ -154,34 +155,24 @@ public class Controller extends ObservableM implements ObserverM{
             String multimediaStr = Text.perguntarSeMusicaMultimedia(); 
     
             try {
-                Musica m;
-                if (explicitaStr.equalsIgnoreCase("s")) {
-                    m = new MusicaExplicita(
-                        dadosMusica.get(0), // título
-                        dadosMusica.get(1), // artista
-                        dadosMusica.get(2), // editora
-                        dadosMusica.get(3), // letra
-                        dadosMusica.get(4), // notas
-                        dadosMusica.get(5), // género
-                        Double.parseDouble(dadosMusica.get(6))
-                    );
-                } else {
-                    m = new Musica(
-                        dadosMusica.get(0),
-                        dadosMusica.get(1),
-                        dadosMusica.get(2),
-                        dadosMusica.get(3),
-                        dadosMusica.get(4),
-                        dadosMusica.get(5),
-                        Double.parseDouble(dadosMusica.get(6))
-                    );
+                String videoUrl = "";
+                if (multimediaStr.equalsIgnoreCase("s")) {
+                    videoUrl = Text.perguntarUrlMusica();
                 }
     
-                // Se a música for multimédia, adicionamos o URL
-                if (multimediaStr.equalsIgnoreCase("s")) {
-                    String videoUrl = Text.perguntarUrlMusica();
-                    m = new MusicaMultimedia(m, videoUrl);
-                }
+                boolean explicita = explicitaStr.equalsIgnoreCase("s");
+    
+                Musica m = new Musica(
+                    dadosMusica.get(0), // nome
+                    dadosMusica.get(1), // artista
+                    dadosMusica.get(2), // editora
+                    dadosMusica.get(3), // letra
+                    dadosMusica.get(4), // notas
+                    dadosMusica.get(5), // género
+                    Double.parseDouble(dadosMusica.get(6)), // duração
+                    explicita,
+                    videoUrl
+                );
     
                 musicas.add(m);
             } catch (Exception e) {
@@ -198,6 +189,7 @@ public class Controller extends ObservableM implements ObserverM{
             Text.mostrarErroAdicionarAlbum(e.getMessage());
         }
     }
+    
     
     //CRIA PLAYLIST
     private void criarPlaylistUtilizador(List<String> dadosPlaylist) {
@@ -241,60 +233,84 @@ public class Controller extends ObservableM implements ObserverM{
         gestor.criarPlaylistPublicaAdmin(nome, musicas);
     }
     
-        // Adicionar ao Controller.java
     private void reproduzirConteudo(String tipo, String id) {
         try {
-            Playable conteudo = null;
-            if (tipo.equalsIgnoreCase("album")) {
-                conteudo = gestor.procurarAlbum(id);
-                if (conteudo == null) {
-                    Text.mostrarErroReproduzir("Álbum não encontrado: " + id);
-                    return;
+            Utilizador utilizador = gestor.getUtilizadorAtual();
+            if (utilizador == null) {
+                Text.mostrarErroReproduzir("Nenhum utilizador com sessão ativa.");
+                return;
+            }
+    
+            Playable conteudo;
+            String nome;
+    
+            switch (tipo.toLowerCase()) {
+                case "album" -> {
+                    conteudo = gestor.procurarAlbum(id);
+                    if (conteudo == null) {
+                        Text.mostrarErroReproduzir("Álbum não encontrado: " + id);
+                        return;
+                    }
+                    nome = id;
                 }
-            } else if (tipo.equalsIgnoreCase("playlist")) {
-  
+                case "playlist" -> {
                     conteudo = gestor.procurarPlaylist(id);
                     if (conteudo == null) {
                         Text.mostrarErroReproduzir("Playlist não encontrada: " + id);
                         return;
                     }
-                 else {
-                    Text.mostrarErroReproduzir("Nenhum utilizador com sessão ativa.");
+                    nome = id;
+                }
+                case "musica" -> {
+                    Musica musica = gestor.procurarMusicaEmTodosAlbuns(id);
+                    if (musica == null) {
+                        Text.mostrarErroReproduzir("Música não encontrada: " + id);
+                        return;
+                    }
+                    List<Musica> unica = new ArrayList<>();
+                    unica.add(musica);
+                    conteudo = new Playlist("Música única: " + id, unica);
+                    nome = id;
+                }
+                default -> {
+                    Text.mostrarErroReproduzir("Tipo de conteúdo inválido: " + tipo);
                     return;
                 }
-            } else if (tipo.equalsIgnoreCase("musica")) {
-
-                Musica musica = gestor.procurarMusicaEmTodosAlbuns(id);
-                if (musica != null) {
-
-                    List<Musica> musicaUnica = new ArrayList<>();
-                    musicaUnica.add(musica);
-                    conteudo = new Playlist("Música única: " + id, musicaUnica);
-                } else {
-                    Text.mostrarErroReproduzir("Música não encontrada: " + id);
-                    return;
+            }
+    
+            String modo = utilizador.getPlano() instanceof Free
+                ? utilizador.getPlano().getModoReproducao()
+                : Text.perguntarModoReproducao();
+    
+            // Reproduzir de acordo com o modo
+            if (modo.equalsIgnoreCase("aleatorio")) {
+                conteudo.reproduzirAleatorio(utilizador);
+            } else {
+                conteudo.reproduzirNormal(utilizador);
+            }
+    
+            Text.mostrarModoReproducao(tipo, nome, modo);
+    
+            boolean sair = false;
+            while (!sair) {
+                Musica atual = conteudo.getMusicaAtual();
+                if (atual == null) {
+                    System.out.println("⚠️ Não há música atual.");
+                    break;
                 }
-            } else {
-                Text.mostrarErroReproduzir("Tipo de conteúdo inválido: " + tipo);
-                return;
+                System.out.println("\n🎶 Música atual: " + atual.getNome());
+                String acao = Text.perguntarAcaoReproducao();
+                switch (acao.toLowerCase()) {
+                    case "a" -> conteudo.avancar();
+                    case "r" -> conteudo.retroceder();
+                    case "s" -> sair = true;
+                    default -> System.out.println("❌ Opção inválida.");
+                }
             }
-
-            PlanoSubscricao plano = gestor.getPlanoUtilizadorAtual();
-            String modoReproducao = plano.getModoReproducao();
-
-
-            if (modoReproducao.equalsIgnoreCase("aleatorio")) {
-                conteudo.reproduzirAleatorio(gestor.getUtilizadorAtual());
-                Text.mostrarReproducaoAleatoriaIniciada(tipo, id);
-            } else {
-                conteudo.reproduzirNormal(gestor.getUtilizadorAtual());
-                Text.mostrarReproducaoNormalIniciada(tipo, id);
-            }
-
+    
         } catch (Exception e) {
-            Text.mostrarErroReproduzir(e.getMessage());
+            Text.mostrarErroReproduzir("Erro ao reproduzir conteúdo: " + e.getMessage());
         }
     }
-
 
 }

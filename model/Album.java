@@ -9,24 +9,28 @@ public class Album implements Playable, Serializable {
     private String nome;
     private String artista;
     private List<Musica> musicas;
+    private int indiceAtual;
 
 
     public Album() {
         this.nome = "";
         this.artista = "";
         this.musicas = new ArrayList<>();
+        this.indiceAtual = 0;
     }
 
     public Album(String nome, String artista, List<Musica> musicas) {
         this.nome = nome;
         this.artista = artista;
         this.musicas = musicas;
+        this.indiceAtual = 0;
     }
 
     public Album (Album umAlbum){
         this.nome = umAlbum.getNome();
         this.artista=umAlbum.getArtista();
         this.musicas = umAlbum.getMusicas();
+        this.indiceAtual = umAlbum.indiceAtual;
     }
 
     public String getNome() {
@@ -56,10 +60,10 @@ public class Album implements Playable, Serializable {
 
     public void setMusicas(List<Musica> musicas) {
         this.musicas = new ArrayList<>();
-        for(Musica m : musicas) {
-            this.musicas.add(m.clone());
-        }
-    }    
+        for(Musica m : musicas) this.musicas.add(m.clone());
+        this.indiceAtual = 0;
+    }
+ 
 
     public Album clone(){
         return new Album(this);
@@ -90,24 +94,39 @@ public class Album implements Playable, Serializable {
     
     
 
+    // Métodos do Playable
+
     public void reproduzirNormal(Utilizador utilizador) {
         for (Musica musica : this.musicas) {
-            // Fazer alguma cena com a musica aqui depois (tipo o historico)  
             musica.registarReproducao();  
             utilizador.getPlano().registarReproducao();
         }
+        this.indiceAtual = 0;
     }
-    
+
     public void reproduzirAleatorio(Utilizador utilizador) {
         List<Musica> musicasAleatorias = new ArrayList<>(this.musicas);
         Collections.shuffle(musicasAleatorias);
-    
         for (Musica musica : musicasAleatorias) {
-            // Fazer alguma cena com a musica aqui depois (tipo o historico)
             musica.registarReproducao();
             utilizador.getPlano().registarReproducao();
         }
+        this.indiceAtual = 0;
     }
+
+    public void avancar() {
+        if (indiceAtual < musicas.size() - 1) indiceAtual++;
+    }
+
+    public void retroceder() {
+        if (indiceAtual > 0) indiceAtual--;
+    }
+
+    public Musica getMusicaAtual() {
+        if (musicas.isEmpty()) return null;
+        return musicas.get(indiceAtual);
+    }
+
     
 
 
