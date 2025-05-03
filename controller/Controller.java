@@ -1,8 +1,8 @@
 package controller;
-import view.*;
-import observer.*;
-import model.*;
 import java.util.*;
+import model.*;
+import observer.*;
+import view.*;
 
 
 public class Controller extends ObservableM implements ObserverM{
@@ -151,26 +151,40 @@ public class Controller extends ObservableM implements ObserverM{
         boolean adicionarMais = true;
         while (adicionarMais) {
             List<String> dadosMusica = Text.mostrarAdicionarMusica();
+            String explicitaStr = Text.perguntarSeMusicaExplicita(); // novo passo
+        
             try {
-                Musica m = new Musica(
-                    dadosMusica.get(0), // título
-                    dadosMusica.get(1), // artista
-                    dadosMusica.get(2), // editora
-                    dadosMusica.get(3), // letra
-                    dadosMusica.get(4), // notas
-                    dadosMusica.get(5), // género
-                    Double.parseDouble(dadosMusica.get(6))
-                ); 
+                Musica m;
+                if (explicitaStr.equalsIgnoreCase("s")) {
+                    m = new MusicaExplicita(
+                        dadosMusica.get(0), // título
+                        dadosMusica.get(1), // artista
+                        dadosMusica.get(2), // editora
+                        dadosMusica.get(3), // letra
+                        dadosMusica.get(4), // notas
+                        dadosMusica.get(5), // género
+                        Double.parseDouble(dadosMusica.get(6))
+                    );
+                } else {
+                    m = new Musica(
+                        dadosMusica.get(0),
+                        dadosMusica.get(1),
+                        dadosMusica.get(2),
+                        dadosMusica.get(3),
+                        dadosMusica.get(4),
+                        dadosMusica.get(5),
+                        Double.parseDouble(dadosMusica.get(6))
+                    );
+                }
                 musicas.add(m);
             } catch (Exception e) {
                 System.out.println("❌ Erro ao adicionar música: " + e.getMessage());
             }
         
-            String continuar = Text.perguntarSeAdicionaMaisMusica();
-            if (!continuar.equalsIgnoreCase("s")) {
-                adicionarMais = false;
-            }
+            String resposta = Text.perguntarSeAdicionaMaisMusica();
+            adicionarMais = resposta.equalsIgnoreCase("s");
         }
+        
         
         try {
             gestor.criarAlbum(nomeAlbum, artista, musicas);

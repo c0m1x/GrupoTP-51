@@ -1,4 +1,5 @@
 package model;
+
 import java.io.Serializable;
 
 public class Musica implements Serializable {
@@ -11,9 +12,6 @@ public class Musica implements Serializable {
     private String notasMusicais;
     private String genero;
     private Double duracao;
-    private int contador;
-
-
 
     public Musica() {
         this.nome = "";
@@ -33,116 +31,62 @@ public class Musica implements Serializable {
         this.notasMusicais = notasMusicais;
         this.genero = genero;
         this.duracao = duracao;
-        this.contador = 0;
-
     }
 
-    public Musica (Musica umaMusica){
-        this.nome = umaMusica.getNome();
-        this.artista = umaMusica.getArtista();
-        this.nomeEditora = umaMusica.getNomeEditora();
-        this.letra = umaMusica.getLetra();
-        this.notasMusicais = umaMusica.getNotasMusicais();
-        this.genero = umaMusica.getGenero();
-        this.duracao = umaMusica.getDuracao();
-        this.contador = umaMusica.getContador();
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public void setArtista(String artista) {
-        this.artista = artista;
-    }
-
-    public void setNomeEditora(String nomeEditora) {
-        this.nomeEditora = nomeEditora;
-    }
-
-    public void setLetra(String letra) {
-        this.letra = letra;
-    }
-
-    public void setNotasMusicais(String notasMusicais) {
-        this.notasMusicais = notasMusicais;
-    }
-
-    public void setGenero(String genero) {
-        this.genero = genero;
-    }
-
-    public void setDuracao(Double duracao) {
-        this.duracao = duracao;
-    }
-
-    public void setContador(int contador){
-        this.contador = contador;
-    }
-
-    public Double getDuracao() {
-        return duracao;
-    }
-
-    public String getGenero() {
-        return genero;
-    }
-
-    public String getNotasMusicais() {
-        return notasMusicais;
-    }
-
-    public String getLetra() {
-        return letra;
-    }
-
-    public String getNomeEditora() {
-        return nomeEditora;
-    }
-
-    public String getArtista() {
-        return artista;
+    public Musica(Musica m) {
+        this.nome = m.nome;
+        this.artista = m.artista;
+        this.nomeEditora = m.nomeEditora;
+        this.letra = m.letra;
+        this.notasMusicais = m.notasMusicais;
+        this.genero = m.genero;
+        this.duracao = m.duracao;
     }
 
     public String getNome() {
         return nome;
     }
 
-    public Integer getContador(){
-        return contador;
+    public String getArtista() {
+        return artista;
     }
+
+    public String getNomeEditora() {
+        return nomeEditora;
+    }
+
+    public String getLetra() {
+        return letra;
+    }
+
+    public String getNotasMusicais() {
+        return notasMusicais;
+    }
+
+    public String getGenero() {
+        return genero;
+    }
+
+    public Double getDuracao() {
+        return duracao;
+    }
+
+    public boolean isExplicita() {
+        return false; // padrão para músicas comuns
+    }
+
+    @Override
     public Musica clone() {
         return new Musica(this);
     }
 
-    public boolean equals(Object o) {
-        if (o == this) return true;
-        if (o == null || o.getClass() != this.getClass()) return false;
-        Musica m = (Musica) o;
-        return this.nome.equals(m.getNome()) &&
-               this.artista.equals(m.getArtista()) &&
-               this.nomeEditora.equals(m.getNomeEditora()) &&
-               this.letra.equals(m.getLetra()) &&
-               this.notasMusicais.equals(m.getNotasMusicais()) &&
-               this.genero.equals(m.getGenero()) &&
-               Double.compare(this.duracao, m.getDuracao()) == 0;
+    @Override
+    public String toString() {
+        return "🎵 Nome: " + nome + "\n" +
+               "🎤 Artista: " + artista + "\n" +
+               "🏷️ Editora: " + nomeEditora + "\n" +
+               "🎶 Gênero: " + genero + "\n" +
+               String.format("⏱️ Duração: %.2f min\n", duracao);
     }
     
-    public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("Nome: ").append(this.nome).append("\n");
-        sb.append("Intérprete: ").append(this.artista).append("\n");
-        sb.append("Nome Editora: ").append(this.nomeEditora).append("\n");
-        sb.append("Letra: ").append(this.letra).append("\n");
-        sb.append("Notas Musicais: ").append(this.notasMusicais).append("\n");
-        sb.append("Género: ").append(this.genero).append("\n");
-        sb.append("Duração: ").append(this.duracao).append("\n");
-        return sb.toString();
-    }
-
-    public void registarReproducao(){
-        this.contador++;
-    }
-
 }
-

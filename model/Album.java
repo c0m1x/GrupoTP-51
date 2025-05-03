@@ -75,13 +75,20 @@ public class Album implements Playable, Serializable {
     }
 
 
+    @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
-        sb.append("Nome do Álbum: ").append(this.nome).append("\n");
-        sb.append("Nome do Artista: ").append(this.artista).append("\n");
-        sb.append(this.musicas.toString());
+        sb.append("- ").append(this.nome).append(" | ").append(this.artista).append(" | [\n");
+    
+        for (Musica m : this.musicas) {
+            sb.append(m.toString()).append("\n");
+        }
+    
+        sb.append("]");
         return sb.toString();
     }
+    
+    
 
     public void reproduzirNormal(Utilizador utilizador) {
         for (Musica musica : this.musicas) {
