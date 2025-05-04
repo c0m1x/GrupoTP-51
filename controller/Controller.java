@@ -45,6 +45,7 @@ public class Controller extends ObservableM implements ObserverM {
         return false;
     }
     
+    
 
     public void processarCriacaoUtilizador(List<String> dadosInput) {
         String nome = dadosInput.get(0);

@@ -15,8 +15,8 @@ public class ControllerAdmin extends ObservableM {
 
     public boolean escolherOpcao(String escolha) {
         switch (escolha) {
-            case "1" -> notificarObservers("CRIAR_ALBUM");
-            case "2" -> notificarObservers("CRIAR_PLAYLIST");
+            case "1" -> notificarObservers("PEDIR_DADOS_ALBUM");
+            case "2" -> notificarObservers("PEDIR_DADOS_PLAYLIST");
             case "3" -> notificarObservers("LISTAR_UTILIZADORES");
             case "4" -> notificarObservers("LISTAR_ALBUNS");
             case "5" -> notificarObservers("LISTAR_PLAYLISTS");

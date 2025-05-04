@@ -2,7 +2,6 @@ package controller;
 
 import java.util.ArrayList;
 import java.util.List;
-import view.*;
 import model.Musica;
 import model.SpotifUMFacade;
 import observer.*;
@@ -17,26 +16,22 @@ public class ControllerUser extends ObservableM {
     public boolean escolherOpcao(String escolha) {
         switch (escolha) {
             case "1" -> {
-                if (gestor.podeUtilizadorCriarPlaylist()) {
-                    notificarObservers("CRIAR_PLAYLIST_USER");
-                } else {
-                    notificarObservers("ERRO_CRIAR_PLAYLIST_USER");
-                }
+                if (gestor.podeUtilizadorCriarPlaylist())
+                    notificarObservers("PEDIR_DADOS_CRIAR_PLAYLIST");
+                else
+                    notificarObservers("MSG:❌ A sua conta não permite criar playlists.");
             }
-            case "2" -> notificarObservers("REPRODUZIR_CONTEUDO");
-            case "3" -> notificarObservers("GERAR_PLAYLIST_AUTOMATICA");
+            case "2" -> notificarObservers("PEDIR_DADOS_REPRODUZIR");
+            case "3" -> notificarObservers("PEDIR_DADOS_GERAR_PLAYLIST_AUTOMATICA");
             case "4" -> notificarObservers("VER_ESTATISTICAS");
-            case "5" -> notificarObservers("LISTAR_PLAYLISTS_PRIVADAS");
-            case "6" -> notificarObservers("ADICIONAR_PLAYLIST_BIBLIOTECA");
-            case "7" -> {
-                int pontos = gestor.getPontosUtilizadorAtual();
-                notificarObservers("PONTOS_USER:" + pontos);
-            }
+            case "5" -> listarPlaylistsPrivadas();
+            case "6" -> notificarObservers("PEDIR_DADOS_ADICIONAR_PLAYLIST");
+            case "7" -> notificarObservers("MSG:Pontos acumulados: " + gestor.getPontosUtilizadorAtual());
             case "0" -> {
                 notificarObservers("SAIR_USER");
                 return true;
             }
-            default -> notificarObservers("OPCAO_INVALIDA_USER");
+            default -> notificarObservers("MSG:❌ Opção inválida. Tente novamente.");
         }
         return false;
     }
@@ -48,37 +43,33 @@ public class ControllerUser extends ObservableM {
                 Musica m = gestor.procurarMusica(dadosMusicas.get(i), dadosMusicas.get(i + 1));
                 musicas.add(m);
             } catch (IllegalArgumentException e) {
-                notificarObservers("⚠️ Erro ao adicionar música: " + e.getMessage());
+                notificarObservers("MSG:⚠️ Erro ao adicionar música: " + e.getMessage());
             }
         }
 
         try {
             gestor.criarPlaylist(nome, musicas, publica);
-            notificarObservers("✅ Playlist criada com sucesso.");
+            notificarObservers("MSG:✅ Playlist criada com sucesso.");
         } catch (Exception e) {
-            notificarObservers("❌ Erro ao criar playlist: " + e.getMessage());
+            notificarObservers("MSG:❌ Erro ao criar playlist: " + e.getMessage());
         }
-    }
-
-    public Musica procurarMusica(String album, String nome) {
-        return gestor.procurarMusica(album, nome);
     }
 
     public void processarAdicionarPlaylist(String nomePlaylist) {
         try {
             gestor.adicionarPlaylistDoSistemaAoUtilizador(nomePlaylist);
-            notificarObservers("✅ Playlist adicionada à biblioteca.");
+            notificarObservers("MSG:✅ Playlist adicionada à biblioteca.");
         } catch (IllegalArgumentException e) {
-            notificarObservers("❌ Erro: " + e.getMessage());
+            notificarObservers("MSG:❌ Erro: " + e.getMessage());
         }
     }
 
     public void processarReproducao(String tipo, String id, String modo) {
         try {
             gestor.iniciarReproducao(tipo, id, modo);
-            notificarObservers("REPRODUCAO_INICIADA");
+            notificarObservers("REPRODUCAO_INICIADA:" + tipo + ":" + id + ":" + modo);
         } catch (Exception e) {
-            notificarObservers("❌ Erro ao reproduzir: " + e.getMessage());
+            notificarObservers("MSG:❌ Erro ao reproduzir: " + e.getMessage());
         }
     }
 
@@ -102,12 +93,8 @@ public class ControllerUser extends ObservableM {
         return gestor.getUtilizadorAtual().getPlano().getModoReproducao();
     }
 
-    public void listarPlaylistsPrivadas(){
-        listarPlaylistsPrivadas();
-    }
+    public void listarPlaylistsPrivadas() {
+        gestor.listarPlaylistsPrivadas();
 
-    public void adicionarPlaylistDoSistemaAoUtilizador(String nome) {
-        gestor.adicionarPlaylistDoSistemaAoUtilizador(nome); 
-        notificarObservers("✅ Playlist automática criada.");
     }
 }

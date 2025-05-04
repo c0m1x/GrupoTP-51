@@ -12,7 +12,7 @@ import java.util.ArrayList;
 
 public class UserView implements ObserverM {
     private static final Scanner scanner = new Scanner(System.in);
-    private ControllerUser controlador;
+    private final ControllerUser controlador;
 
     public UserView(ControllerUser controlador) {
         this.controlador = controlador;
@@ -29,57 +29,21 @@ public class UserView implements ObserverM {
 
     @Override
     public void update(ObservableM source, Object dados) {
-        if (dados instanceof String msg) {
-            switch (msg) {
-                case "CRIAR_PLAYLIST_USER" -> {
-                    List<String> dadosPlaylist = mostrarCriarPlaylistUtilizador();
-                    String nome = dadosPlaylist.get(0);
-                    boolean publica = dadosPlaylist.get(1).equalsIgnoreCase("s");
-                    List<String> dadosMusicas = dadosPlaylist.subList(2, dadosPlaylist.size());
-                    controlador.processarCriarPlaylist(nome, publica, dadosMusicas);
-                }
+        if (!(dados instanceof String msg)) return;
 
-                case "REPRODUZIR_CONTEUDO" -> {
-                    List<String> dadosReproducao = mostrarReproduzirConteudo();
-                    String tipo = dadosReproducao.get(0);
-                    String id = dadosReproducao.get(1);
-                    String modo = controlador.utilizadorEhFree()
-                        ? controlador.modoReproducaoDefault()
-                        : perguntarModoReproducao();
-
-                    controlador.processarReproducao(tipo, id, modo);
-
-                    while (true) {
-                        Musica atual = controlador.getMusicaAtual();
-                        if (atual == null) {
-                            System.out.println("⚠️ Sem música atual.");
-                            break;
-                        }
-
-                        System.out.println("\n🎶 A tocar: " + atual.getNome());
-                        switch (perguntarAcaoReproducao().toLowerCase()) {
-                            case "a" -> controlador.avancarMusica();
-                            case "r" -> controlador.retrocederMusica();
-                            case "s" -> { return; }
-                            default -> System.out.println("❌ Opção inválida.");
-                        }
-                    }
-                }
-
-                case "ADICIONAR_PLAYLIST_BIBLIOTECA" -> {
-                    String nome = mostrarAdicionarPlaylistSistema();
-                    controlador.adicionarPlaylistDoSistemaAoUtilizador(nome);
-                }
-
-                case "LISTAR_PLAYLISTS_PRIVADAS" -> controlador.listarPlaylistsPrivadas();
-                case "SAIR_USER" -> System.out.println("🔙 A voltar ao menu principal...");
-                case "OPCAO_INVALIDA_USER" -> mostrarOpcaoInvalida();
-                default -> System.out.println(msg); // mensagens de sucesso/erro
-            }
+        switch (msg) {
+            case "PEDIR_DADOS_CRIAR_PLAYLIST" -> menuCriarPlaylist();
+            case "PEDIR_DADOS_REPRODUZIR" -> menuReproducao();
+            case "PEDIR_DADOS_ADICIONAR_PLAYLIST" -> menuAdicionarPlaylistSistema();
+            case "LISTAR_PLAYLISTS_PRIVADAS" -> controlador.listarPlaylistsPrivadas();
+            case "SAIR_USER" -> System.out.println("🔙 A voltar ao menu principal...");
+            case "OPCAO_INVALIDA_USER" -> mostrarOpcaoInvalida();
+            default -> System.out.println(msg); // mensagens genéricas
         }
     }
 
-    public static String mostrarMenuUtilizador() {
+    // ---------- MENUS PRINCIPAIS ----------
+    private static String mostrarMenuUtilizador() {
         System.out.println("\n📋 Menu Utilizador:");
         System.out.println("1. Criar playlist");
         System.out.println("2. Reproduzir conteúdo");
@@ -93,7 +57,66 @@ public class UserView implements ObserverM {
         return scanner.nextLine();
     }
 
-    public static List<String> mostrarReproduzirConteudo() {
+    // ---------- MENUS SECUNDÁRIOS ----------
+    private void menuCriarPlaylist() {
+        System.out.println("\n🎵 Criar nova playlist personalizada");
+        System.out.print("Nome da playlist: ");
+        String nome = scanner.nextLine();
+
+        System.out.print("A playlist será pública? (s/n): ");
+        boolean publica = scanner.nextLine().trim().equalsIgnoreCase("s");
+
+        List<String> dadosMusicas = new ArrayList<>();
+        boolean adicionarMais = true;
+        while (adicionarMais) {
+            System.out.print("Nome do álbum da música: ");
+            dadosMusicas.add(scanner.nextLine());
+            System.out.print("Nome da música: ");
+            dadosMusicas.add(scanner.nextLine());
+
+            System.out.print("Adicionar outra música? (s/n): ");
+            adicionarMais = scanner.nextLine().trim().equalsIgnoreCase("s");
+        }
+
+        controlador.processarCriarPlaylist(nome, publica, dadosMusicas);
+    }
+
+    private void menuReproducao() {
+        List<String> dados = mostrarReproduzirConteudo();
+        String tipo = dados.get(0);
+        String id = dados.get(1);
+
+        String modo = controlador.utilizadorEhFree()
+            ? controlador.modoReproducaoDefault()
+            : perguntarModoReproducao();
+
+        controlador.processarReproducao(tipo, id, modo);
+
+        while (true) {
+            Musica atual = controlador.getMusicaAtual();
+            if (atual == null) {
+                System.out.println("⚠️ Sem música atual.");
+                break;
+            }
+
+            System.out.println("\n🎶 A tocar: " + atual.getNome());
+            switch (perguntarAcaoReproducao().toLowerCase()) {
+                case "a" -> controlador.avancarMusica();
+                case "r" -> controlador.retrocederMusica();
+                case "s" -> { return; }
+                default -> System.out.println("❌ Opção inválida.");
+            }
+        }
+    }
+
+    private void menuAdicionarPlaylistSistema() {
+        System.out.print("Nome da playlist a adicionar: ");
+        String nome = scanner.nextLine();
+        controlador.processarAdicionarPlaylist(nome);
+    }
+
+    // ---------- MÉTODOS AUXILIARES ----------
+    private static List<String> mostrarReproduzirConteudo() {
         List<String> dados = new ArrayList<>();
         System.out.println("\n▶️ Reproduzir conteúdo");
         System.out.println("1. Playlist");
@@ -116,67 +139,11 @@ public class UserView implements ObserverM {
         return dados;
     }
 
-    public static String mostrarGerarPlaylistAutomatica() {
-        System.out.print("Email do utilizador: ");
-        return scanner.nextLine();
-    }
-
-    public static String mostrarAdicionarPlaylistSistema() {
-        System.out.print("Nome da playlist a adicionar: ");
-        return scanner.nextLine();
-    }
-
-    public static List<String> mostrarCriarPlaylistUtilizador() {
-        List<String> dados = new ArrayList<>();
-        System.out.println("\n🎵 Criar nova playlist personalizada");
-        System.out.print("Nome da playlist: ");
-        dados.add(scanner.nextLine());
-
-        System.out.print("A playlist será pública? (s/n): ");
-        dados.add(scanner.nextLine());
-
-        boolean adicionarMais = true;
-        while (adicionarMais) {
-            System.out.print("Nome do álbum da música: ");
-            dados.add(scanner.nextLine());
-            System.out.print("Nome da música: ");
-            dados.add(scanner.nextLine());
-
-            System.out.print("Adicionar outra música? (s/n): ");
-            if (!scanner.nextLine().equalsIgnoreCase("s")) {
-                adicionarMais = false;
-            }
-        }
-
-        return dados;
-    }
-
-    public static void mostrarErroCriarPlaylist() {
-        System.out.println("❌ A sua conta não permite criar playlists.");
-    }
-
-    public static void mostrarReproducaoNormalIniciada(String tipo, String nome) {
-        System.out.println("\n▶️ Reprodução normal iniciada:");
-        System.out.println("Tipo: " + tipo + " | Nome: " + nome);
-    }
-
-    public static void mostrarReproducaoAleatoriaIniciada(String tipo, String nome) {
-        System.out.println("\n🔀 Reprodução aleatória iniciada:");
-        System.out.println("Tipo: " + tipo + " | Nome: " + nome);
-    }
-
-    public static void mostrarErroReproduzir(String mensagem) {
-        System.out.println("❌ Erro ao reproduzir: " + mensagem);
-    }
-
-    public static void mostrarOpcaoInvalida() {
-        System.out.println("Opção inválida. Tente novamente.");
-    }
-
-    public static String perguntarModoReproducao() {
+    private static String perguntarModoReproducao() {
         System.out.println("Escolha o modo de reprodução:");
         System.out.println("1. Normal");
         System.out.println("2. Aleatório");
+
         while (true) {
             String opcao = scanner.nextLine().trim();
             switch (opcao) {
@@ -186,8 +153,8 @@ public class UserView implements ObserverM {
             }
         }
     }
-    
-    public static String perguntarAcaoReproducao() {
+
+    private static String perguntarAcaoReproducao() {
         System.out.println("\n🎵 Ações disponíveis:");
         System.out.println("A - Avançar");
         System.out.println("R - Retroceder");
@@ -196,5 +163,24 @@ public class UserView implements ObserverM {
         return scanner.nextLine().trim();
     }
 
-}
+    private static void mostrarOpcaoInvalida() {
+        System.out.println("❌ Opção inválida. Tente novamente.");
+    }
 
+    // ---------- MÉTODOS EXTRA (caso uses) ----------
+    public static void mostrarErroCriarPlaylist() {
+        System.out.println("❌ A sua conta não permite criar playlists.");
+    }
+
+    public static void mostrarReproducaoNormalIniciada(String tipo, String nome) {
+        System.out.println("\n▶️ Reprodução normal iniciada: Tipo: " + tipo + " | Nome: " + nome);
+    }
+
+    public static void mostrarReproducaoAleatoriaIniciada(String tipo, String nome) {
+        System.out.println("\n🔀 Reprodução aleatória iniciada: Tipo: " + tipo + " | Nome: " + nome);
+    }
+
+    public static void mostrarErroReproduzir(String mensagem) {
+        System.out.println("❌ Erro ao reproduzir: " + mensagem);
+    }
+}

@@ -20,9 +20,9 @@ public class MainView implements ObserverM {
     public void correrMenu() {
         boolean sair = false;
         while (!sair) {
-            mostrarMenuInicial();
+            mostrarMenuInicial(); // View apenas mostra
             String opcao = scanner.nextLine();
-            sair = controlador.escolherOpcao(opcao); // agora devolve booleano: se é para sair
+            sair = controlador.escolherOpcao(opcao); // Controlador decide o que fazer
         }
     }
 
@@ -59,12 +59,8 @@ public class MainView implements ObserverM {
     }
 
     private String mostrarEmailLogin() {
-        String email;
-        do {
-            System.out.print("Email: ");
-            email = scanner.nextLine();
-        } while (!validarEmail(email));
-        return email;
+        System.out.print("Email: ");
+        return scanner.nextLine();
     }
 
     private void mostrarErroLogin(String erro) {
@@ -83,38 +79,23 @@ public class MainView implements ObserverM {
         List<String> dados = new ArrayList<>();
         System.out.println("\n👤 Criar novo utilizador");
 
-        String nome;
-        do {
-            System.out.print("Nome: ");
-            nome = scanner.nextLine();
-        } while (!validarNome(nome));
-        dados.add(nome);
+        System.out.print("Nome: ");
+        dados.add(scanner.nextLine());
 
-        String email;
-        do {
-            System.out.print("Email: ");
-            email = scanner.nextLine();
-        } while (!validarEmail(email));
-        dados.add(email);
+        System.out.print("Email: ");
+        dados.add(scanner.nextLine());
 
-        String morada;
-        do {
-            System.out.print("Morada: ");
-            morada = scanner.nextLine();
-        } while (!validarMorada(morada));
-        dados.add(morada);
+        System.out.print("Morada: ");
+        dados.add(scanner.nextLine());
 
-        String plano;
-        do {
-            System.out.print("Plano (Free, PremiumBase, PremiumTop): ");
-            plano = scanner.nextLine();
-            if (!validarPlano(plano)) {
-                dados.add("Free");
-                controlador.notificarObservers("PLANO_INVALIDO");
-                break;
-            }
-        } while (!validarPlano(plano));
-        dados.add(plano);
+        System.out.print("Plano (Free, PremiumBase, PremiumTop): ");
+        String plano = scanner.nextLine();
+        if (!validarPlano(plano)) {
+            dados.add("Free");
+            controlador.notificarObservers("PLANO_INVALIDO");
+        } else {
+            dados.add(plano);
+        }
 
         return dados;
     }
@@ -128,21 +109,10 @@ public class MainView implements ObserverM {
     }
 
     // Validadores
-    private boolean validarEmail(String email) {
-        return email != null && email.matches(".+@.+\\..+");
-    }
-
-    private boolean validarNome(String nome) {
-        return nome != null && nome.length() >= 2;
-    }
-
-    private boolean validarMorada(String morada) {
-        return morada != null && !morada.trim().isEmpty();
-    }
-
     private boolean validarPlano(String plano) {
         return plano != null && (plano.equalsIgnoreCase("Free")
                 || plano.equalsIgnoreCase("PremiumBase")
                 || plano.equalsIgnoreCase("PremiumTop"));
     }
 }
+
