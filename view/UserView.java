@@ -167,20 +167,4 @@ public class UserView implements ObserverM {
         System.out.println("❌ Opção inválida. Tente novamente.");
     }
 
-    // ---------- MÉTODOS EXTRA (caso uses) ----------
-    public static void mostrarErroCriarPlaylist() {
-        System.out.println("❌ A sua conta não permite criar playlists.");
-    }
-
-    public static void mostrarReproducaoNormalIniciada(String tipo, String nome) {
-        System.out.println("\n▶️ Reprodução normal iniciada: Tipo: " + tipo + " | Nome: " + nome);
-    }
-
-    public static void mostrarReproducaoAleatoriaIniciada(String tipo, String nome) {
-        System.out.println("\n🔀 Reprodução aleatória iniciada: Tipo: " + tipo + " | Nome: " + nome);
-    }
-
-    public static void mostrarErroReproduzir(String mensagem) {
-        System.out.println("❌ Erro ao reproduzir: " + mensagem);
-    }
 }

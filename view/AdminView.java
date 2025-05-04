@@ -49,6 +49,88 @@ public class AdminView implements ObserverM {
         }
     }
 
+    // ---------- MENUS PRINCIPAIS ----------
+    public static String mostrarMenuAdministrador() {
+        System.out.println("\n🔧 Modo Administrador:");
+        System.out.println("1. Adicionar álbum");
+        System.out.println("2. Criar playlist");
+        System.out.println("3. Listar utilizadores");
+        System.out.println("4. Listar albuns");
+        System.out.println("5. Listar Playlists");
+        System.out.println("0. Voltar");
+        System.out.print("Escolha uma opção: ");
+        return scanner.nextLine();
+    }
+
+    public static List<String> mostrarAdicionarAlbum() {
+        List<String> dados = new ArrayList<>();
+        System.out.println("\n💿 Adicionar novo álbum");
+        System.out.print("Nome do álbum: ");
+        dados.add(scanner.nextLine());
+        System.out.print("Artista: ");
+        dados.add(scanner.nextLine());
+        return dados;
+    }
+
+    public static List<String> mostrarCriarPlaylistAdmin() {
+        List<String> dados = new ArrayList<>();
+        System.out.println("\n📻 Criar nova playlist");
+        System.out.print("Nome da playlist: ");
+        dados.add(scanner.nextLine());
+
+        boolean adicionarMais = true;
+        while (adicionarMais) {
+            System.out.print("Nome do álbum da música: ");
+            dados.add(scanner.nextLine());
+            System.out.print("Nome da música a adicionar: ");
+            dados.add(scanner.nextLine());
+
+            System.out.print("➕ Adicionar outra música? (s/n): ");
+            if (!scanner.nextLine().equalsIgnoreCase("s")) {
+                adicionarMais = false;
+            }
+        }
+        return dados;
+    }
+
+    public static List<String> mostrarAdicionarMusica() {
+        List<String> dados = new ArrayList<>();
+
+        System.out.print("🎵 Título da música: ");
+        dados.add(scanner.nextLine());
+
+        System.out.print("🎤 Artista: ");
+        dados.add(scanner.nextLine());
+
+        System.out.print("🏷️ Nome da editora: ");
+        dados.add(scanner.nextLine());
+
+        System.out.print("📝 Letra: ");
+        dados.add(scanner.nextLine());
+
+        System.out.print("🎼 Notas musicais: ");
+        dados.add(scanner.nextLine());
+
+        System.out.print("🎧 Género: ");
+        dados.add(scanner.nextLine());
+
+        String duracao;
+        while (true) {
+            System.out.print("⏱️ Duração (em minutos, ex: 3.5): ");
+            duracao = scanner.nextLine();
+            try {
+                Double.parseDouble(duracao);
+                break;
+            } catch (NumberFormatException e) {
+                System.out.println("⚠️ Duração inválida. Insira um número (ex: 2.75).");
+            }
+        }
+        dados.add(duracao);
+
+        return dados;
+    }
+
+    // ---------- MENUS SECUNDÁRIOS ----------
     private void processarCriacaoAlbum() {
         List<String> dadosAlbum = mostrarAdicionarAlbum();
         String nome = dadosAlbum.get(0);
@@ -98,89 +180,12 @@ public class AdminView implements ObserverM {
         controlador.processarCriarPlaylist(nome, musicas);
     }
 
-    public static String mostrarMenuAdministrador() {
-        System.out.println("\n🔧 Modo Administrador:");
-        System.out.println("1. Adicionar álbum");
-        System.out.println("2. Criar playlist");
-        System.out.println("3. Listar utilizadores");
-        System.out.println("4. Listar albuns");
-        System.out.println("5. Listar Playlists");
-        System.out.println("0. Voltar");
-        System.out.print("Escolha uma opção: ");
-        return scanner.nextLine();
-    }
-
-    public static List<String> mostrarAdicionarAlbum() {
-        List<String> dados = new ArrayList<>();
-        System.out.println("\n💿 Adicionar novo álbum");
-        System.out.print("Nome do álbum: ");
-        dados.add(scanner.nextLine());
-        System.out.print("Artista: ");
-        dados.add(scanner.nextLine());
-        return dados;
-    }
-
-    public static List<String> mostrarCriarPlaylistAdmin() {
-        List<String> dados = new ArrayList<>();
-        System.out.println("\n📻 Criar nova playlist");
-        System.out.print("Nome da playlist: ");
-        dados.add(scanner.nextLine());
-
-        boolean adicionarMais = true;
-        while (adicionarMais) {
-            System.out.print("Nome do álbum da música: ");
-            dados.add(scanner.nextLine());
-            System.out.print("Nome da música a adicionar: ");
-            dados.add(scanner.nextLine());
-
-            System.out.print("➕ Adicionar outra música? (s/n): ");
-            if (!scanner.nextLine().equalsIgnoreCase("s")) {
-                adicionarMais = false;
-            }
-        }
-        return dados;
-    }
-
+    // ---------- MÉTODOS AUXILIARES ----------
+    
     public static void mostrarOpcaoInvalida() {
         System.out.println("❌ Opção inválida. Tente novamente.");
     }
 
-    public static List<String> mostrarAdicionarMusica() {
-        List<String> dados = new ArrayList<>();
-
-        System.out.print("🎵 Título da música: ");
-        dados.add(scanner.nextLine());
-
-        System.out.print("🎤 Artista: ");
-        dados.add(scanner.nextLine());
-
-        System.out.print("🏷️ Nome da editora: ");
-        dados.add(scanner.nextLine());
-
-        System.out.print("📝 Letra: ");
-        dados.add(scanner.nextLine());
-
-        System.out.print("🎼 Notas musicais: ");
-        dados.add(scanner.nextLine());
-
-        System.out.print("🎧 Género: ");
-        dados.add(scanner.nextLine());
-
-        String duracao;
-        while (true) {
-            System.out.print("⏱️ Duração (em minutos, ex: 3.5): ");
-            duracao = scanner.nextLine();
-            try {
-                Double.parseDouble(duracao);
-                break;
-            } catch (NumberFormatException e) {
-                System.out.println("⚠️ Duração inválida. Insira um número (ex: 2.75).");
-            }
-        }
-        dados.add(duracao);
-
-        return dados;
-    }
 
     public static String perguntarSeAdicionaMaisMusica() {
         System.out.print("➕ Deseja adicionar outra música? (s/n): ");
