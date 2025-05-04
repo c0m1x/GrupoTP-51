@@ -62,50 +62,22 @@ public class MainView implements ObserverM {
 
     private List<String> mostrarCriarUtilizador() {
         List<String> dados = new ArrayList<>();
-        System.out.println("\n👤 Criar novo utilizador");
     
-        // Nome
         System.out.print("Nome: ");
-        String nome = scanner.nextLine();
-        if (!validarNome(nome)) {
-            dados.add("Desconhecido");
-            controlador.notificarObservers("NOME_INVALIDO");
-        } else {
-            dados.add(nome);
-        }
+        dados.add(scanner.nextLine());
     
-        // Email
         System.out.print("Email: ");
-        String email = scanner.nextLine();
-        if (!validarEmail(email)) {
-            dados.add("invalido@email.com");
-            controlador.notificarObservers("EMAIL_INVALIDO");
-        } else {
-            dados.add(email);
-        }
+        dados.add(scanner.nextLine());
     
-        // Morada
         System.out.print("Morada: ");
-        String morada = scanner.nextLine();
-        if (!validarMorada(morada)) {
-            dados.add("Morada desconhecida");
-            controlador.notificarObservers("MORADA_INVALIDA");
-        } else {
-            dados.add(morada);
-        }
+        dados.add(scanner.nextLine());
     
-        // Plano
         System.out.print("Plano (Free, PremiumBase, PremiumTop): ");
-        String plano = scanner.nextLine();
-        if (!validarPlano(plano)) {
-            dados.add("Free");
-            controlador.notificarObservers("PLANO_INVALIDO");
-        } else {
-            dados.add(plano);
-        }
+        dados.add(scanner.nextLine());
     
         return dados;
     }
+    
     
 
     // ---------- MÉTODOS AUXILIARES ----------
@@ -132,40 +104,5 @@ public class MainView implements ObserverM {
         System.out.println("❌ Erro: " + erro);
     }
 
-    // ---------- MÉTODOS Validação ----------
-
-    public static boolean validarEmail(String email) {
-        if (email == null || email.isBlank()) return false;
-        String[] partes = email.split("@");
-        if (partes.length != 2) return false;
-        String antesDoArroba = partes[0];
-        String depoisDoArroba = partes[1];
-        if (antesDoArroba.isBlank() || depoisDoArroba.isBlank()) return false;
-        if (!depoisDoArroba.contains(".")) return false;
-        for (String parte : depoisDoArroba.split("\\.")) {
-            if (parte.isBlank()) return false;
-        }
-        return true;
-    }
-
-    public static boolean validarNome(String nome) {
-        return nome != null && !nome.isBlank() && nome.length() >= 2;
-    }
-
-    public static boolean validarMorada(String morada) {
-        return morada != null && !morada.isBlank();
-    }
-
-    public static boolean validarPlano(String plano) {
-        if (plano == null || plano.isBlank()) return false;
-        String p = plano.trim().toLowerCase();
-        return p.equals("free") || p.equals("premiumbase") || p.equals("premiumtop");
-    }
-
-    public static boolean validarTipoConteudo(String tipo) {
-        if (tipo == null || tipo.isBlank()) return false;
-        String t = tipo.trim().toLowerCase();
-        return t.equals("musica") || t.equals("playlist");
-    }
 }
 

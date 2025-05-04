@@ -1,7 +1,7 @@
 package controller;
 
 import java.util.List;
-
+import Data.*;
 import model.*;
 import observer.*;
 
@@ -45,28 +45,53 @@ public class Controller extends ObservableM implements ObserverM {
         return false;
     }
     
-    
 
     public void processarCriacaoUtilizador(List<String> dadosInput) {
         String nome = dadosInput.get(0);
         String email = dadosInput.get(1);
         String morada = dadosInput.get(2);
         String planoStr = dadosInput.get(3).toUpperCase();
-
+    
+        boolean dadosValidos = true;
+    
+        if (!ValidadorInput.validarNome(nome)) {
+            notificarObservers("NOME_INVALIDO");
+            dadosValidos = false;
+        }
+    
+        if (!ValidadorInput.validarEmail(email)) {
+            notificarObservers("EMAIL_INVALIDO");
+            dadosValidos = false;
+        }
+    
+        if (!ValidadorInput.validarMorada(morada)) {
+            notificarObservers("MORADA_INVALIDA");
+            dadosValidos = false;
+        }
+    
+        if (!ValidadorInput.validarPlano(planoStr)) {
+            notificarObservers("PLANO_INVALIDO");
+            dadosValidos = false;
+        }
+    
+        if (!dadosValidos) {
+            notificarObservers("ERRO_CRIACAO");
+            return;
+        }
+    
         PlanoSubscricao plano = switch (planoStr) {
             case "FREE" -> new Free();
             case "PREMIUMBASE" -> new PremiumBase();
             case "PREMIUMTOP" -> new PremiumTop();
-            default -> new Free();
+            default -> new Free(); // Nunca deve acontecer se a validação for correta
         };
-
         try {
             gestor.criarUtilizador(nome, email, morada, plano);
         } catch (IllegalArgumentException e) {
             notificarObservers("ERRO_CRIACAO");
         }
     }
-
+    
     public void processarLoginUtilizador(String email) {
         try {
             gestor.login(email);
