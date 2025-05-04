@@ -7,7 +7,7 @@ public class Main {
         try {
             SpotifUMFacade modelo = new SpotifUMFacade();
             Controller controlador = new Controller(modelo);
-            Text vista = new Text(controlador);
+            MainView vista = new MainView(controlador);
 
             // Iniciar a aplicação a partir da view
             vista.correrMenu();
