@@ -133,10 +133,12 @@ public class Text implements ObserverM{
         System.out.println("4. Ver estatísticas");
         System.out.println("5. Listar Playlists do Utilizador");
         System.out.println("6. Adicionar Playlist à biblioteca");
+        System.out.println("7. Ver pontos acumulados"); // <--- nova opção
         System.out.println("0. Voltar");
         System.out.print("Escolha uma opção: ");
         return scanner.nextLine();
     }
+    
 
     public static List<String> mostrarReproduzirConteudo() {
         System.out.println("\n▶️ Reproduzir conteúdo");

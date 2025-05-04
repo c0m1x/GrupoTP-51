@@ -106,7 +106,11 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         return this.UtilizadorAtual.clone(); 
     }
     
-
+    public int getPontosUtilizadorAtual() {
+        if (UtilizadorAtual == null) throw new IllegalStateException("Nenhum utilizador com sessão iniciada.");
+        return UtilizadorAtual.getPlano().getPontos();
+    }
+    
     
 
     // Álbuns

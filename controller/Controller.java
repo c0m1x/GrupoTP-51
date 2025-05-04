@@ -112,6 +112,10 @@ public class Controller extends ObservableM implements ObserverM{
                         System.out.println("❌ Erro: " + e.getMessage());
                     }
                 }
+                case "7" -> {
+                    int pontos = gestor.getPontosUtilizadorAtual();
+                    System.out.println("⭐ Pontos acumulados: " + pontos);
+                }
                 case "0" -> voltar = true;
                 default -> Text.mostrarOpcaoInvalida();
             }
@@ -235,33 +239,28 @@ public class Controller extends ObservableM implements ObserverM{
     
     private void reproduzirConteudo(String tipo, String id) {
         try {
-            String modo;
-            if (gestor.getUtilizadorAtual().isFree()) {
-                modo = gestor.getUtilizadorAtual().getPlano().getModoReproducao();
-            } else {
-                modo = Text.perguntarModoReproducao();
-            }
-    
+            String modo = gestor.getUtilizadorAtual().isFree()
+                          ? gestor.getUtilizadorAtual().getPlano().getModoReproducao()
+                          : Text.perguntarModoReproducao();
+
             gestor.iniciarReproducao(tipo, id, modo);
-    
-            boolean sair = false;
-            while (!sair) {
+
+            while (true) {
                 Musica atual = gestor.getMusicaAtual();
                 if (atual == null) {
                     System.out.println("⚠️ Sem música atual.");
                     break;
                 }
-    
+
                 System.out.println("\n🎶 A tocar: " + atual.getNome());
-                String acao = Text.perguntarAcaoReproducao();
-                switch (acao.toLowerCase()) {
+                switch (Text.perguntarAcaoReproducao().toLowerCase()) {
                     case "a" -> gestor.avancarMusica();
                     case "r" -> gestor.retrocederMusica();
-                    case "s" -> sair = true;
+                    case "s" -> { return; }
                     default -> System.out.println("❌ Opção inválida.");
                 }
             }
-    
+
         } catch (Exception e) {
             Text.mostrarErroReproduzir("Erro ao reproduzir conteúdo: " + e.getMessage());
         }
