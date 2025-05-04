@@ -5,6 +5,7 @@ import java.io.Serializable;
 import java.util.*;
 
 public class SpotifUMFacade extends ObservableM implements Serializable {
+    private Playable conteudoEmReproducao;
     private Utilizador UtilizadorAtual;
     private Map<String, Utilizador> utilizadores;
     private Map<String, Album> albuns;
@@ -263,6 +264,55 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         }
         return null;
     }
+
+    public Musica getMusicaAtual() {
+        return conteudoEmReproducao != null ? conteudoEmReproducao.getMusicaAtual() : null;
+    }
+
+    public void avancarMusica() {
+        if (conteudoEmReproducao != null)
+            conteudoEmReproducao.avancar(UtilizadorAtual);
+    }
+
+    public void retrocederMusica() {
+        if (conteudoEmReproducao != null)
+            conteudoEmReproducao.retroceder(UtilizadorAtual);
+    }
+
+    public void iniciarReproducao(String tipo, String id, String modo) {
+        if (UtilizadorAtual == null)
+            throw new IllegalStateException("Nenhum utilizador com sessão ativa.");
+    
+        Playable conteudo;
+        switch (tipo.toLowerCase()) {
+            case "album" -> {
+                conteudo = procurarAlbum(id);
+                if (conteudo == null) throw new IllegalArgumentException("Álbum não encontrado: " + id);
+            }
+            case "playlist" -> {
+                conteudo = procurarPlaylist(id);
+                if (conteudo == null) throw new IllegalArgumentException("Playlist não encontrada: " + id);
+            }
+            case "musica" -> {
+                Musica m = procurarMusicaEmTodosAlbuns(id);
+                if (m == null) throw new IllegalArgumentException("Música não encontrada: " + id);
+                conteudo = new Playlist("Música única: " + id, List.of(m));
+            }
+            default -> throw new IllegalArgumentException("Tipo de conteúdo inválido: " + tipo);
+        }
+    
+        if ("aleatorio".equalsIgnoreCase(modo)) {
+            conteudo.reproduzirAleatorio(UtilizadorAtual);
+        } else {
+            conteudo.reproduzirNormal(UtilizadorAtual);
+        }
+    
+        // Guarda o conteúdo em reprodução no estado do utilizador ou da fachada
+        this.conteudoEmReproducao = conteudo;
+    }
+    
+    
+    
 
     
 }

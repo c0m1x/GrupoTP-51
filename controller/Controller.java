@@ -235,74 +235,28 @@ public class Controller extends ObservableM implements ObserverM{
     
     private void reproduzirConteudo(String tipo, String id) {
         try {
-            Utilizador utilizador = gestor.getUtilizadorAtual();
-            if (utilizador == null) {
-                Text.mostrarErroReproduzir("Nenhum utilizador com sessão ativa.");
-                return;
-            }
-    
-            Playable conteudo;
-            String nome;
-    
-            switch (tipo.toLowerCase()) {
-                case "album" -> {
-                    conteudo = gestor.procurarAlbum(id);
-                    if (conteudo == null) {
-                        Text.mostrarErroReproduzir("Álbum não encontrado: " + id);
-                        return;
-                    }
-                    nome = id;
-                }
-                case "playlist" -> {
-                    conteudo = gestor.procurarPlaylist(id);
-                    if (conteudo == null) {
-                        Text.mostrarErroReproduzir("Playlist não encontrada: " + id);
-                        return;
-                    }
-                    nome = id;
-                }
-                case "musica" -> {
-                    Musica musica = gestor.procurarMusicaEmTodosAlbuns(id);
-                    if (musica == null) {
-                        Text.mostrarErroReproduzir("Música não encontrada: " + id);
-                        return;
-                    }
-                    List<Musica> unica = new ArrayList<>();
-                    unica.add(musica);
-                    conteudo = new Playlist("Música única: " + id, unica);
-                    nome = id;
-                }
-                default -> {
-                    Text.mostrarErroReproduzir("Tipo de conteúdo inválido: " + tipo);
-                    return;
-                }
-            }
-    
-            String modo = utilizador.getPlano() instanceof Free
-                ? utilizador.getPlano().getModoReproducao()
-                : Text.perguntarModoReproducao();
-    
-            // Reproduzir de acordo com o modo
-            if (modo.equalsIgnoreCase("aleatorio")) {
-                conteudo.reproduzirAleatorio(utilizador);
+            String modo;
+            if (gestor.getUtilizadorAtual().isFree()) {
+                modo = gestor.getUtilizadorAtual().getPlano().getModoReproducao();
             } else {
-                conteudo.reproduzirNormal(utilizador);
+                modo = Text.perguntarModoReproducao();
             }
     
-            Text.mostrarModoReproducao(tipo, nome, modo);
+            gestor.iniciarReproducao(tipo, id, modo);
     
             boolean sair = false;
             while (!sair) {
-                Musica atual = conteudo.getMusicaAtual();
+                Musica atual = gestor.getMusicaAtual();
                 if (atual == null) {
-                    System.out.println("⚠️ Não há música atual.");
+                    System.out.println("⚠️ Sem música atual.");
                     break;
                 }
-                System.out.println("\n🎶 Música atual: " + atual.getNome());
+    
+                System.out.println("\n🎶 A tocar: " + atual.getNome());
                 String acao = Text.perguntarAcaoReproducao();
                 switch (acao.toLowerCase()) {
-                    case "a" -> conteudo.avancar(utilizador);
-                    case "r" -> conteudo.retroceder(utilizador);
+                    case "a" -> gestor.avancarMusica();
+                    case "r" -> gestor.retrocederMusica();
                     case "s" -> sair = true;
                     default -> System.out.println("❌ Opção inválida.");
                 }
@@ -312,5 +266,8 @@ public class Controller extends ObservableM implements ObserverM{
             Text.mostrarErroReproduzir("Erro ao reproduzir conteúdo: " + e.getMessage());
         }
     }
+    
+    
+    
 
 }

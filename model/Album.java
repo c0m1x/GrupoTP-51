@@ -115,7 +115,7 @@ public class Album implements Playable, Serializable {
     }
 
     public void avancar(Utilizador utilizador) {
-        if (!(utilizador.getPlano() instanceof Free) && utilizadorPossuiPlaylist(utilizador)) {
+        if (!(utilizador.getPlano() instanceof Free)) {
             if (indiceAtual < musicas.size() - 1) indiceAtual++;
         } else {
             System.out.println("⚠️ Não tem permissão para avançar nesta playlist.");
@@ -123,28 +123,17 @@ public class Album implements Playable, Serializable {
     }
     
     public void retroceder(Utilizador utilizador) {
-        if (!(utilizador.getPlano() instanceof Free) && utilizadorPossuiPlaylist(utilizador)) {
+        if (!(utilizador.getPlano() instanceof Free)) {
             if (indiceAtual > 0) indiceAtual--;
         } else {
             System.out.println("⚠️ Não tem permissão para retroceder nesta playlist.");
         }
     }
     
-    private boolean utilizadorPossuiPlaylist(Utilizador utilizador) {
-        for (Playlist p : utilizador.getPlaylistsPrivadas()) {
-            if (p.getNome().equals(this.nome)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     public Musica getMusicaAtual() {
         if (musicas.isEmpty()) return null;
         return musicas.get(indiceAtual);
     }
-
-    
 
 
 }
