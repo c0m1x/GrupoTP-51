@@ -4,6 +4,7 @@ import java.util.*;
 import Data.*;
 import model.*;
 import observer.*;
+import exceptions.*;
 
 
 public class Controller extends ObservableM implements ObserverM {
@@ -86,8 +87,8 @@ public class Controller extends ObservableM implements ObserverM {
         };
         try {
             gestor.criarUtilizador(nome, email, morada, plano);
-        } catch (IllegalArgumentException e) {
-            notificarObservers("ERRO_CRIACAO");
+        } catch (UtilizadorExisteException e) {
+            notificarObservers("UTILIZADOR_EXISTE");
         }
     }
     
@@ -95,8 +96,8 @@ public class Controller extends ObservableM implements ObserverM {
         try {
             gestor.login(email);
             notificarObservers("MENU_USER"); 
-        } catch (IllegalArgumentException e) {
-            notificarObservers("ERRO_LOGIN");
+        } catch (UtilizadorNaoExisteException e) {
+            notificarObservers("UTILIZADOR_NAO_EXISTE");
         }
     }
     

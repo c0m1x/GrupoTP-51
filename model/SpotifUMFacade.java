@@ -3,6 +3,7 @@ import observer.*;
 import Data.DadosData;
 import java.io.Serializable;
 import java.util.*;
+import exceptions.*;
 
 public class SpotifUMFacade extends ObservableM implements Serializable {
     private Playable conteudoEmReproducao;
@@ -31,15 +32,16 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     }
 
     // Sessão
-    public void login(String email) {
+    public void login(String email) throws UtilizadorNaoExisteException {
         Utilizador u = utilizadores.get(email);
         if (u != null) {
             this.UtilizadorAtual = u;
+            this.notificarObservers("Login efetuado com sucesso");
         } else {
-            throw new IllegalArgumentException("Utilizador não encontrado.");
+            throw new UtilizadorNaoExisteException("Utilizador não encontrado.");
         }
-        this.notificarObservers("Login efetuado com sucesso");
     }
+
 
     public void logout() {
         this.UtilizadorAtual = null;
@@ -76,15 +78,16 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         return utilizadores.containsKey(email);
     }
 
-    public void criarUtilizador(String nome, String email, String morada, PlanoSubscricao plano) {
+    public void criarUtilizador(String nome, String email, String morada, PlanoSubscricao plano) throws UtilizadorExisteException {
         if (existeUtilizador(email)) {
-            throw new IllegalArgumentException("Já existe um utilizador com esse email.");
+            throw new UtilizadorExisteException("Já existe um utilizador com esse email.");
         }
         Utilizador u = new Utilizador(nome, email, morada, plano);
         utilizadores.put(email, u.clone());
         guardarUtilizadores();
         this.notificarObservers("Utilizador criado com sucesso");
     }
+    
 
     public void listarUtilizadores() {
         if (utilizadores.isEmpty()) {

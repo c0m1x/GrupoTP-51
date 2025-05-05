@@ -35,10 +35,12 @@ public class MainView implements ObserverM {
                     controlador.processarLoginUtilizador(email);
                 }
                 case "MENU_ADMIN", "MENU_USER" -> controlador.encaminharParaSubControlador(msg);
-                case "ERRO_LOGIN" -> mostrarErroLogin();
-                case "SAIR" -> mostrarSair();
                 case "OPCAO_INVALIDA" -> mostrarOpcaoInvalida();
-                case "ERRO_CRIACAO" -> mostrarErroUtilizador("Erro ao criar utilizador.");
+                case "UTILIZADOR_NAO_EXISTE" -> mostrarErroUtilizador("Utilizador não encontrado.");
+                case "UTILIZADOR_EXISTE" -> mostrarErroUtilizador("Já existe um utilizador com esse email.");
+                case "Utilizador criado com sucesso" -> mostrarMensagemSucesso("Utilizador criado com sucesso!");
+                case "SAIR" -> mostrarSair();
+
             }
         }
     }
@@ -85,10 +87,6 @@ public class MainView implements ObserverM {
         return scanner.nextLine();
     }
 
-    private void mostrarErroLogin() {
-        System.out.println("Email inválido ou utilizador inexistente.");
-    }
-
     private void mostrarSair() {
         System.out.println("A sair... Até à próxima! 👋");
     }
@@ -98,8 +96,13 @@ public class MainView implements ObserverM {
     }
 
     private void mostrarErroUtilizador(String erro) {
-        System.out.println("❌ Erro: " + erro);
+        System.out.println("Erro: " + erro);
     }
+
+    private void mostrarMensagemSucesso(String msg) {
+        System.out.println(msg);
+    }
+    
 
 }
 
