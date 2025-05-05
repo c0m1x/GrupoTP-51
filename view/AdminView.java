@@ -1,14 +1,11 @@
 package view;
 
-import java.util.Scanner;
-
+import java.util.*;
 import controller.ControllerAdmin;
-import model.Musica;
-import observer.ObservableM;
-import observer.ObserverM;
+import model.*;
+import observer.*;
 
-import java.util.List;
-import java.util.ArrayList;
+
 
 public class AdminView implements ObserverM {
     private static final Scanner scanner = new Scanner(System.in);
@@ -44,7 +41,7 @@ public class AdminView implements ObserverM {
                 case "LISTAR_PLAYLISTS" -> controlador.listarPlaylists();
                 case "SAIR_ADMIN" -> System.out.println("🔙 A voltar ao menu principal...");
                 case "OPCAO_INVALIDA_ADMIN" -> mostrarOpcaoInvalida();
-                default -> System.out.println("❔ Mensagem desconhecida: " + msg);
+                default -> System.out.println("Mensagem desconhecida: " + msg);
             }
         }
     }

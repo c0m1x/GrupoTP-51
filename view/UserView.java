@@ -1,13 +1,9 @@
 package view;
 
-import java.util.Scanner;
-
+import java.util.*;
 import controller.ControllerUser;
-import model.Musica;
+import model.*;
 import observer.*;
-
-import java.util.List;
-import java.util.ArrayList;
 
 
 public class UserView implements ObserverM {

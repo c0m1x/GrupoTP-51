@@ -7,22 +7,18 @@ import java.util.*;
 public class MainView implements ObserverM {
     private static final Scanner scanner = new Scanner(System.in);
     private Controller controlador;
-    private AdminView adminView;
-    private UserView userView;
 
     public MainView(Controller controlador) {
         this.controlador = controlador;
         this.controlador.adicionarObserver(this);
-        this.adminView = new AdminView(controlador.getAdminController());
-        this.userView = new UserView(controlador.getUserController());
     }
 
     public void correrMenu() {
         boolean sair = false;
         while (!sair) {
-            mostrarMenuInicial(); // View apenas mostra
+            mostrarMenuInicial();
             String opcao = scanner.nextLine();
-            sair = controlador.escolherOpcao(opcao); // Controlador decide o que fazer
+            sair = controlador.escolherOpcao(opcao);
         }
     }
 
@@ -38,8 +34,7 @@ public class MainView implements ObserverM {
                     String email = mostrarEmailLogin();
                     controlador.processarLoginUtilizador(email);
                 }
-                case "MENU_ADMIN" -> adminView.correrMenu();
-                case "MENU_USER" -> userView.correrMenu();
+                case "MENU_ADMIN", "MENU_USER" -> controlador.encaminharParaSubControlador(msg);
                 case "ERRO_LOGIN" -> mostrarErroLogin();
                 case "SAIR" -> mostrarSair();
                 case "OPCAO_INVALIDA" -> mostrarOpcaoInvalida();
@@ -47,6 +42,8 @@ public class MainView implements ObserverM {
             }
         }
     }
+
+
 
     // ---------- MENUS PRINCIPAIS ----------
     private void mostrarMenuInicial() {

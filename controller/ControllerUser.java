@@ -1,16 +1,21 @@
 package controller;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 import model.Musica;
 import model.SpotifUMFacade;
 import observer.*;
+import view.UserView;
 
 public class ControllerUser extends ObservableM {
     private SpotifUMFacade gestor;
 
     public ControllerUser(SpotifUMFacade gestor) {
         this.gestor = gestor;
+    }
+
+    public void iniciarView() {
+        UserView view = new UserView(this);
+        view.correrMenu();
     }
 
     public boolean escolherOpcao(String escolha) {

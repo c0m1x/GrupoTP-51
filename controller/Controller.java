@@ -1,6 +1,6 @@
 package controller;
 
-import java.util.List;
+import java.util.*;
 import Data.*;
 import model.*;
 import observer.*;
@@ -13,17 +13,16 @@ public class Controller extends ObservableM implements ObserverM {
 
     public Controller(SpotifUMFacade modelo) {
         this.gestor = modelo;
-        this.gestor.adicionarObserver(this); // Observa o modelo
+        this.gestor.adicionarObserver(this); //Observa o modelo
         this.adminController = new ControllerAdmin(gestor);
         this.userController = new ControllerUser(gestor);
     }
 
-    public ControllerAdmin getAdminController() {
-        return this.adminController;
-    }
-
-    public ControllerUser getUserController() {
-        return this.userController;
+    public void encaminharParaSubControlador(String msg) {
+        switch (msg) {
+            case "MENU_ADMIN" -> adminController.iniciarView();
+            case "MENU_USER" -> userController.iniciarView();
+        }
     }
 
     @Override

@@ -5,11 +5,10 @@ import view.*;
 public class Main {
     public static void main(String[] args) {
         try {
-            SpotifUMFacade modelo = new SpotifUMFacade();
-            Controller controlador = new Controller(modelo);
+            SpotifUMFacade model = new SpotifUMFacade();
+            Controller controlador = new Controller(model);
             MainView vista = new MainView(controlador);
 
-            // Iniciar a aplicação a partir da view
             vista.correrMenu();
         } catch (Exception e) {
             System.out.println("Erro fatal: " + e.getMessage() + " [" + e + "]");
