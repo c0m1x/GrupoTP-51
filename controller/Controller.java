@@ -33,7 +33,9 @@ public class Controller extends ObservableM implements ObserverM {
 
     @Override
     public void update(ObservableM source, Object dados) {
-        this.notificarObservers(dados); // Encaminha notificações do modelo para a view
+        if (dados instanceof String msg && msg.startsWith("MAIN:")) {
+            this.notificarObservers(msg.substring(5));
+        }
     }
 
     public boolean escolherOpcao(String escolha) {

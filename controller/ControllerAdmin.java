@@ -17,9 +17,8 @@ public class ControllerAdmin extends ObservableM implements ObserverM{
 
     @Override
     public void update(ObservableM source, Object dados) {
-        // Verifica se a notificação é do modelo e repassa à sua própria view
-        if (source == gestor && dados instanceof String msg) {
-            this.notificarObservers(msg); // Notifica a view associada ao ControllerAdmin
+        if (dados instanceof String msg && msg.startsWith("ADMIN:")) {
+            this.notificarObservers(msg.substring(6)); // remove "ADMIN:"
         }
     }
 

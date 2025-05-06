@@ -8,13 +8,19 @@ import model.Musica;
 import model.SpotifUMFacade;
 import observer.*;
 
-public class ControllerUser extends ObservableM {
+public class ControllerUser extends ObservableM implements ObserverM{
     private SpotifUMFacade gestor;
 
     public ControllerUser(SpotifUMFacade gestor) {
         this.gestor = gestor;
     }
 
+    @Override
+    public void update(ObservableM source, Object dados) {
+        if (dados instanceof String msg && msg.startsWith("USER:")) {
+            this.notificarObservers(msg.substring(5)); // remove "USER:"
+        }
+    }
 
     public boolean escolherOpcao(String escolha) {
         switch (escolha) {

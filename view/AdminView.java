@@ -45,15 +45,19 @@ public class AdminView implements ObserverM {
                 case "Album criado com sucesso" -> System.out.println("Álbum criado com sucesso!");
                 
                 default -> {
-                    // Trata mensagens de conteúdo (listas) genéricas
-                    if (msg.startsWith("\n📋 Lista de utilizadores") ||
-                        msg.startsWith("\n📀 Lista de álbuns") ||
-                        msg.startsWith("\n🎶 Lista de playlists") ||
-                        msg.startsWith("Nenhum Utilizador") ||
-                        msg.startsWith("Nenhum Álbum") ||
-                        msg.startsWith("Nenhuma Playlist")) {
+                    String content = msg;
+                    if (msg.startsWith("MAIN:") || msg.startsWith("ADMIN:") || msg.startsWith("USER:")) {
+                        content = msg.substring(msg.indexOf(":") + 1); // tira o prefixo
+                    }
                 
-                        System.out.println(msg);
+                    if (content.startsWith("\n📋 Lista de utilizadores") ||
+                        content.startsWith("\n📀 Lista de álbuns") ||
+                        content.startsWith("\n🎶 Lista de playlists") ||
+                        content.startsWith("ℹ️ Nenhum Utilizador") ||
+                        content.startsWith("ℹ️ Nenhum Álbum") ||
+                        content.startsWith("ℹ️ Nenhuma Playlist")) {
+                
+                        System.out.println(content);
                     } else {
                         System.out.println("Mensagem desconhecida: " + msg);
                     }

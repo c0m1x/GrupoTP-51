@@ -37,7 +37,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         Utilizador u = utilizadores.get(email);
         if (u != null) {
             this.UtilizadorAtual = u;
-            this.notificarObservers("Login efetuado com sucesso");
+            this.notificarObservers("MAIN:Login efetuado com sucesso");
         } else {
             throw new UtilizadorNaoExisteException("Utilizador não encontrado.");
         }
@@ -86,7 +86,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         Utilizador u = new Utilizador(nome, email, morada, plano);
         utilizadores.put(email, u.clone());
         guardarUtilizadores();
-        this.notificarObservers("Utilizador criado com sucesso");
+        this.notificarObservers("MAIN:Utilizador criado com sucesso");
     }
     
 
@@ -96,7 +96,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
             return;
         }
         StringBuilder sb = new StringBuilder();
-        sb.append("\n📋 Lista de utilizadores registados:\n");
+        sb.append("ADMIN:\n📋 Lista de utilizadores registados:\n");
         for (Utilizador u : utilizadores.values()) {
             sb.append("- ").append(u.getNome())
           .append(" | ").append(u.getEmail())
@@ -135,7 +135,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         Album album = new Album(nome, artista, musicas);
         albuns.put(nome, album.clone());
         guardarAlbuns();
-        this.notificarObservers("Album criado com sucesso");
+        this.notificarObservers("ADMIN:Album criado com sucesso");
     }
     
 
@@ -146,7 +146,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     }
 
     StringBuilder sb = new StringBuilder();
-    sb.append("\n📋 Lista de álbuns registados:\n");
+    sb.append("ADMIN:\n📋 Lista de álbuns registados:\n");
 
     for (Album a : albuns.values()) {
         sb.append("- Álbum: ").append(a.getNome())
@@ -214,7 +214,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         UtilizadorAtual.adicionarPlaylist(playlist);
         guardarPlaylists();
         guardarUtilizadores();
-        this.notificarObservers("Playlist criada com sucesso");
+        this.notificarObservers("USER:Playlist criada com sucesso");
     }
     
 
@@ -226,7 +226,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         }
         playlists.put(nome, playlist);
         guardarPlaylists();
-        this.notificarObservers("Playlist criada com sucesso");
+        this.notificarObservers("ADMIN:Playlist criada com sucesso");
     }
     
     
@@ -238,7 +238,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         }
         
         StringBuilder sb = new StringBuilder();
-        sb.append("\nLista de playlists:\n");
+        sb.append("ADMIN:\nLista de playlists:\n");
         for (Playlist p : playlists.values()) {
             sb.append("- ").append(p.getNome()).append("\n");
         }
@@ -276,7 +276,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
             throw new IllegalArgumentException("Apenas utilizadores premium podem adicionar playlists do sistema.");
         UtilizadorAtual.adicionarPlaylist(p);
         guardarUtilizadores();
-        this.notificarObservers("Playlist adicionada com sucesso ao User");
+        this.notificarObservers("USER:Playlist adicionada com sucesso ao User");
     }
 
     public Playlist procurarPlaylist(String nome) {
