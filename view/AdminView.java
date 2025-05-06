@@ -2,7 +2,6 @@ package view;
 
 import java.util.*;
 import controller.ControllerAdmin;
-import model.*;
 import observer.*;
 
 
@@ -152,50 +151,45 @@ public class AdminView implements ObserverM {
         List<String> dadosAlbum = mostrarAdicionarAlbum();
         String nome = dadosAlbum.get(0);
         String artista = dadosAlbum.get(1);
-        List<Musica> musicas = new ArrayList<>();
-
+    
+        List<List<String>> dadosMusicas = new ArrayList<>();
+    
         boolean adicionarMais = true;
         while (adicionarMais) {
             List<String> dadosMusica = mostrarAdicionarMusica();
             String explicitaStr = perguntarSeMusicaExplicita();
             String multimediaStr = perguntarSeMusicaMultimedia();
             String url = multimediaStr.equalsIgnoreCase("s") ? perguntarUrlMusica() : "";
-
-            try {
-                Musica m = new Musica(
-                    dadosMusica.get(0), dadosMusica.get(1), dadosMusica.get(2),
-                    dadosMusica.get(3), dadosMusica.get(4), dadosMusica.get(5),
-                    Double.parseDouble(dadosMusica.get(6)),
-                    explicitaStr.equalsIgnoreCase("s"), url
-                );
-                musicas.add(m);
-            } catch (Exception e) {
-                System.out.println("❌ Erro ao criar música: " + e.getMessage());
-            }
-
+    
+            dadosMusica.add(explicitaStr); // posição 7
+            dadosMusica.add(url);          // posição 8
+    
+            dadosMusicas.add(dadosMusica);
             adicionarMais = perguntarSeAdicionaMaisMusica().equalsIgnoreCase("s");
         }
-
-        controlador.processarCriarAlbum(nome, artista, musicas);
+    
+        controlador.processarCriarAlbum(nome, artista, dadosMusicas);
     }
 
     private void processarCriacaoPlaylist() {
         List<String> dadosPlaylist = mostrarCriarPlaylistAdmin();
         String nome = dadosPlaylist.get(0);
-        List<Musica> musicas = new ArrayList<>();
-
+    
+        List<List<String>> musicasRef = new ArrayList<>();
+    
         for (int i = 1; i < dadosPlaylist.size(); i += 2) {
             if (i + 1 >= dadosPlaylist.size()) break;
-            try {
-                Musica m = controlador.procurarMusica(dadosPlaylist.get(i), dadosPlaylist.get(i + 1));
-                musicas.add(m);
-            } catch (IllegalArgumentException e) {
-                System.out.println("⚠️ Erro ao adicionar música: " + e.getMessage());
-            }
+    
+            List<String> ref = new ArrayList<>();
+            ref.add(dadosPlaylist.get(i));     // Nome do álbum
+            ref.add(dadosPlaylist.get(i + 1)); // Título da música
+            musicasRef.add(ref);
         }
-
-        controlador.processarCriarPlaylist(nome, musicas);
+    
+        controlador.processarCriarPlaylist(nome, musicasRef);
     }
+    
+    
 
     // ---------- MÉTODOS AUXILIARES ----------
     

@@ -128,15 +128,30 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         DadosData.guardarEmFicheiroBinario(FICHEIRO_ALBUNS, this.albuns);
     }
 
-    public void criarAlbum(String nome, String artista, List<Musica> musicas) throws AlbumExisteException {
+    public void criarAlbum(String nome, String artista, List<List<String>> dadosMusicas) throws AlbumExisteException {
         if (albuns.containsKey(nome)) {
             throw new AlbumExisteException("Já existe um álbum com esse nome.");
         }
+    
+        List<Musica> musicas = new ArrayList<>();
+    
+        for (List<String> dados : dadosMusicas) {
+            Musica m = new Musica(
+                dados.get(0), dados.get(1), dados.get(2),
+                dados.get(3), dados.get(4), dados.get(5),
+                Double.parseDouble(dados.get(6)),
+                dados.get(7).equalsIgnoreCase("s"),
+                dados.get(8)
+            );
+            musicas.add(m);
+        }
+    
         Album album = new Album(nome, artista, musicas);
         albuns.put(nome, album.clone());
         guardarAlbuns();
-        this.notificarObservers("ADMIN:Album criado com sucesso");
+        this.notificarObservers("ADMIN: Álbum criado com sucesso");
     }
+    
     
 
     public void listarAlbuns() {
@@ -218,18 +233,30 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     }
     
 
-    public void criarPlaylistPublicaAdmin(String nome, List<Musica> musicas) throws PlaylistErroException {
+        public void criarPlaylistPublicaAdmin(String nome, List<List<String>> musicasRef)
+        throws PlaylistErroException, AlbumNaoExisteException, MusicaNaoExisteException {
+
+        List<Musica> musicas = new ArrayList<>();
+
+        for (List<String> ref : musicasRef) {
+            if (ref.size() < 2) continue; // Proteção extra
+
+            String nomeAlbum = ref.get(0);
+            String tituloMusica = ref.get(1);
+            Musica m = procurarMusica(nomeAlbum, tituloMusica);
+            musicas.add(m);
+        }
+
         Playlist playlist = new Playlist(nome, musicas);
 
-        if(playlist == null || playlist.getNome() == null) {
-            throw new  PlaylistErroException("Erro ao criar playlist");
+        if (playlist.getNome() == null || playlist.getNome().isEmpty()) {
+            throw new PlaylistErroException("Erro ao criar playlist");
         }
+
         playlists.put(nome, playlist);
         guardarPlaylists();
-        this.notificarObservers("ADMIN:Playlist criada com sucesso");
+        this.notificarObservers("✅ ADMIN: Playlist criada com sucesso");
     }
-    
-    
 
     public void listarPlaylists() {
         if (playlists.isEmpty()) {
