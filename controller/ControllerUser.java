@@ -4,7 +4,6 @@ import java.util.*;
 import model.Musica;
 import model.SpotifUMFacade;
 import observer.*;
-import view.UserView;
 
 public class ControllerUser extends ObservableM {
     private SpotifUMFacade gestor;
@@ -13,10 +12,6 @@ public class ControllerUser extends ObservableM {
         this.gestor = gestor;
     }
 
-    public void iniciarView() {
-        UserView view = new UserView(this);
-        view.correrMenu();
-    }
 
     public boolean escolherOpcao(String escolha) {
         switch (escolha) {

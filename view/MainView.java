@@ -34,7 +34,8 @@ public class MainView implements ObserverM {
                     String email = mostrarEmailLogin();
                     controlador.processarLoginUtilizador(email);
                 }
-                case "MENU_ADMIN", "MENU_USER" -> controlador.encaminharParaSubControlador(msg);
+                case "MENU_ADMIN" -> controlador.iniciarViewAdmin();
+                case "MENU_USER" -> controlador.iniciarViewUser();
                 case "OPCAO_INVALIDA" -> mostrarOpcaoInvalida();
                 case "UTILIZADOR_NAO_EXISTE" -> mostrarErroUtilizador("Utilizador não encontrado.");
                 case "UTILIZADOR_EXISTE" -> mostrarErroUtilizador("Já existe um utilizador com esse email.");

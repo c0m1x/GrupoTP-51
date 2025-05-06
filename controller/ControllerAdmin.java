@@ -4,18 +4,12 @@ import java.util.*;
 import model.Musica;
 import model.SpotifUMFacade;
 import observer.*;
-import view.AdminView;
 
 public class ControllerAdmin extends ObservableM {
     private SpotifUMFacade gestor;
 
     public ControllerAdmin(SpotifUMFacade gestor) {
         this.gestor = gestor;
-    }
-
-    public void iniciarView() {
-        AdminView view = new AdminView(this);
-        view.correrMenu();
     }
 
     public boolean escolherOpcao(String escolha) {

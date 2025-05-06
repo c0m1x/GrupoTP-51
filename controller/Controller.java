@@ -4,6 +4,8 @@ import java.util.*;
 import Data.*;
 import model.*;
 import observer.*;
+import view.AdminView;
+import view.UserView;
 import exceptions.*;
 
 
@@ -19,11 +21,14 @@ public class Controller extends ObservableM implements ObserverM {
         this.userController = new ControllerUser(gestor);
     }
 
-    public void encaminharParaSubControlador(String msg) {
-        switch (msg) {
-            case "MENU_ADMIN" -> adminController.iniciarView();
-            case "MENU_USER" -> userController.iniciarView();
-        }
+    public void iniciarViewAdmin() {
+        AdminView view = new AdminView(adminController);
+        view.correrMenu();
+    }
+
+    public void iniciarViewUser() {
+        UserView view = new UserView(userController);
+        view.correrMenu();
     }
 
     @Override
