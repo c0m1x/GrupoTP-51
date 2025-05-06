@@ -1,9 +1,11 @@
 package controller;
 
 import java.util.*;
+
 import model.Musica;
 import model.SpotifUMFacade;
 import observer.*;
+import exceptions.*;
 
 public class ControllerAdmin extends ObservableM {
     private SpotifUMFacade gestor;
@@ -31,24 +33,31 @@ public class ControllerAdmin extends ObservableM {
     public void processarCriarAlbum(String nomeAlbum, String artista, List<Musica> musicas) {
         try {
             gestor.criarAlbum(nomeAlbum, artista, musicas);
-            notificarObservers("✅ Álbum criado com sucesso.");
-        } catch (Exception e) {
-            notificarObservers("❌ Erro ao adicionar álbum: " + e.getMessage());
+        } catch (AlbumExisteException e) {
+            notificarObservers("Album existe");
         }
     }
 
     public void processarCriarPlaylist(String nome, List<Musica> musicas) {
         try {
             gestor.criarPlaylistPublicaAdmin(nome, musicas);
-            notificarObservers("✅ Playlist criada com sucesso.");
-        } catch (Exception e) {
+
+        } catch (PlaylistErroException e) {
             notificarObservers("❌ Erro ao criar playlist: " + e.getMessage());
         }
     }
 
     public Musica procurarMusica(String album, String titulo) {
-        return gestor.procurarMusica(album, titulo);
+        try {
+            return gestor.procurarMusica(album, titulo);
+        } catch (AlbumNaoExisteException e) {
+            notificarObservers("ALBUM_NAO_ENCONTRADO");
+        } catch (MusicaNaoExisteException e) {
+            System.out.println("Erro: Música não encontrada - " + e.getMessage());
+        }
+        return null;
     }
+
 
     public void listarUtilizadores() {
          gestor.listarUtilizadores();
@@ -59,6 +68,6 @@ public class ControllerAdmin extends ObservableM {
     }
 
     public void listarPlaylists() {
-         gestor.listarPlaylists();
+        gestor.listarPlaylists();
     }
 }

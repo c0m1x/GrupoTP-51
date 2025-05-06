@@ -91,13 +91,19 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
 
     public void listarUtilizadores() {
         if (utilizadores.isEmpty()) {
-            System.out.println("ℹ️ Nenhum utilizador registado.");
+            notificarObservers("Nenhum Utilizador Registado");
             return;
         }
-        System.out.println("\n📋 Lista de utilizadores registados:");
+        StringBuilder sb = new StringBuilder();
+        sb.append("\n📋 Lista de utilizadores registados:\n");
         for (Utilizador u : utilizadores.values()) {
-            System.out.println("- " + u.getNome() + " | " + u.getEmail() + " | " + u.getPlano());
-        }
+            sb.append("- ").append(u.getNome())
+          .append(" | ").append(u.getEmail())
+          .append(" | ").append(u.getPlano())
+          .append("\n");
+        }   
+
+        notificarObservers(sb.toString());
     }
 
     public boolean podeUtilizadorCriarPlaylist() {
@@ -121,26 +127,34 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         DadosData.guardarEmFicheiroBinario(FICHEIRO_ALBUNS, this.albuns);
     }
 
-    public void criarAlbum(String nome, String artista, List<Musica> musicas) {
+    public void criarAlbum(String nome, String artista, List<Musica> musicas) throws AlbumExisteException {
         if (albuns.containsKey(nome)) {
-            throw new IllegalArgumentException("Já existe um álbum com esse nome.");
+            throw new AlbumExisteException("Já existe um álbum com esse nome.");
         }
         Album album = new Album(nome, artista, musicas);
         albuns.put(nome, album.clone());
         guardarAlbuns();
         this.notificarObservers("Album criado com sucesso");
     }
+    
 
     public void listarAlbuns() {
         if (albuns.isEmpty()) {
-            System.out.println("ℹ️ Nenhum álbum registado.");
+            notificarObservers("ℹ️ Nenhum álbum criado.");
             return;
         }
-        System.out.println("\n📋 Lista de álbuns registados:");
+    
+        StringBuilder sb = new StringBuilder();
+        sb.append("\n📋 Lista de álbuns registados:\n");
         for (Album a : albuns.values()) {
-            System.out.println("- " + a.getNome() + " | " + a.getArtista() + " | " + a.getMusicas());
+            sb.append("- ").append(a.getNome())
+              .append(" | ").append(a.getArtista())
+              .append(" | ").append(a.getMusicas().size()).append(" música(s)\n");
         }
+    
+        notificarObservers(sb.toString());
     }
+    
 
     public Album procurarAlbum(String nome) {
         return albuns.get(nome);
@@ -150,10 +164,10 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         albuns.remove(nome);
     }
 
-    public Musica procurarMusica(String nomeAlbum, String nomeMusica) {
+    public Musica procurarMusica(String nomeAlbum, String nomeMusica) throws AlbumNaoExisteException, MusicaNaoExisteException {
         Album album = albuns.get(nomeAlbum);
         if (album == null) {
-            throw new IllegalArgumentException("Álbum não encontrado: " + nomeAlbum);
+            throw new AlbumNaoExisteException("Álbum não encontrado: ");
         }
 
         for (Musica m : album.getMusicas()) {
@@ -162,7 +176,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
             }
         }
 
-        throw new IllegalArgumentException("Música não encontrada: " + nomeMusica + " no álbum " + nomeAlbum);
+        throw new MusicaNaoExisteException("Música não encontrada: " + nomeMusica + " no álbum " + nomeAlbum);
     }
 
     // Playlists
@@ -194,24 +208,35 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     }
     
 
-    public void criarPlaylistPublicaAdmin(String nome, List<Musica> musicas) {
+    public void criarPlaylistPublicaAdmin(String nome, List<Musica> musicas) throws PlaylistErroException {
+ 
         Playlist playlist = new Playlist(nome, musicas);
+        if(playlist == null || playlist.getNome() == null) {
+            throw new  PlaylistErroException("❌ Erro ao criar playlist:");
+        }
         playlists.put(nome, playlist);
         guardarPlaylists();
         this.notificarObservers("Playlist criada com sucesso");
     }
     
+    
 
     public void listarPlaylists() {
         if (playlists.isEmpty()) {
-            System.out.println("ℹ️ Nenhuma playlist criada.");
+            notificarObservers("NENHUMA_PLAYLIST");
             return;
         }
-        System.out.println("\n📋 Lista de playlists:");
+        
+        StringBuilder sb = new StringBuilder();
+        sb.append("\nLista de playlists:\n");
         for (Playlist p : playlists.values()) {
-            System.out.println("- " + p.getNome() + " (" + p.getMusicas().size() + " músicas)");
+            sb.append("- ").append(p.getNome()).append("\n");
         }
+        
+        String mensagem = sb.toString();
+        notificarObservers(mensagem);
     }
+    
 
     public void listarPlaylistsPrivadas() {
         if (UtilizadorAtual == null) {
