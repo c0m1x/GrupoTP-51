@@ -29,6 +29,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         this.albuns = dadosAlbuns.orElse(new HashMap<>());
         this.playlists = dadosPlaylists.orElse(new HashMap<>());
         this.UtilizadorAtual = null;
+
     }
 
     // Sessão
@@ -139,21 +140,30 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     
 
     public void listarAlbuns() {
-        if (albuns.isEmpty()) {
-            notificarObservers("ℹ️ Nenhum álbum criado.");
-            return;
-        }
-    
-        StringBuilder sb = new StringBuilder();
-        sb.append("\n📋 Lista de álbuns registados:\n");
-        for (Album a : albuns.values()) {
-            sb.append("- ").append(a.getNome())
-              .append(" | ").append(a.getArtista())
-              .append(" | ").append(a.getMusicas().size()).append(" música(s)\n");
-        }
-    
-        notificarObservers(sb.toString());
+    if (albuns.isEmpty()) {
+        notificarObservers("ℹ️ Nenhum álbum criado.");
+        return;
     }
+
+    StringBuilder sb = new StringBuilder();
+    sb.append("\n📋 Lista de álbuns registados:\n");
+
+    for (Album a : albuns.values()) {
+        sb.append("- Álbum: ").append(a.getNome())
+          .append(" | Artista: ").append(a.getArtista())
+          .append(" | ").append(a.getMusicas().size()).append(" música(s)\n");
+
+        // Listar músicas do álbum
+        for (Musica m : a.getMusicas()) {
+            sb.append("    • ").append(m.getNome())
+              .append(" | Duração: ").append(m.getDuracao()).append("s")
+              .append(" | Género: ").append(m.getGenero()).append("\n");
+        }
+    }
+
+    notificarObservers(sb.toString());
+}
+
     
 
     public Album procurarAlbum(String nome) {
@@ -176,7 +186,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
             }
         }
 
-        throw new MusicaNaoExisteException("Música não encontrada: " + nomeMusica + " no álbum " + nomeAlbum);
+        throw new MusicaNaoExisteException("Música não encontrada");
     }
 
     // Playlists
@@ -209,10 +219,10 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     
 
     public void criarPlaylistPublicaAdmin(String nome, List<Musica> musicas) throws PlaylistErroException {
- 
         Playlist playlist = new Playlist(nome, musicas);
+
         if(playlist == null || playlist.getNome() == null) {
-            throw new  PlaylistErroException("❌ Erro ao criar playlist:");
+            throw new  PlaylistErroException("Erro ao criar playlist");
         }
         playlists.put(nome, playlist);
         guardarPlaylists();

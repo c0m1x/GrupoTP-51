@@ -1,6 +1,9 @@
 package controller;
 
 import java.util.*;
+
+import exceptions.AlbumNaoExisteException;
+import exceptions.MusicaNaoExisteException;
 import model.Musica;
 import model.SpotifUMFacade;
 import observer.*;
@@ -42,11 +45,12 @@ public class ControllerUser extends ObservableM {
             try {
                 Musica m = gestor.procurarMusica(dadosMusicas.get(i), dadosMusicas.get(i + 1));
                 musicas.add(m);
-            } catch (IllegalArgumentException e) {
-                notificarObservers("MSG:⚠️ Erro ao adicionar música: " + e.getMessage());
+            } catch (AlbumNaoExisteException e) {
+                notificarObservers("Erro ao adicionar música: ");
+            }catch (MusicaNaoExisteException e){
+                notificarObservers(" Erro ao adicionar música: ");
             }
         }
-
         try {
             gestor.criarPlaylist(nome, musicas, publica);
             notificarObservers("MSG:✅ Playlist criada com sucesso.");

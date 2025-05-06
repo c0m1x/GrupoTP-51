@@ -27,27 +27,7 @@ public class AdminView implements ObserverM {
 
     @Override
     public void update(ObservableM source, Object dados) {
-        System.out.println("DEBUG: View recebeu update com dados: " + dados);
-        
         if (dados instanceof String msg) {
-            System.out.println("DEBUG: Dados são uma String: " + msg);
-            
-            if (msg.startsWith("MSG:")) {
-                System.out.println("DEBUG: Mensagem começa com MSG:");
-                System.out.println(msg.substring(4));
-                return;
-            }
-    
-            if (msg.startsWith("Lista de playlists")) {
-                System.out.println(msg);
-            }
-
-            if (msg.equals("NENHUMA_PLAYLIST")) {
-                System.out.println("DEBUG: Mensagem é NENHUMA_PLAYLIST");
-                System.out.println("ℹ️ Nenhuma playlist criada.");
-                return;
-            }
-    
             switch (msg) {
                 case "PEDIR_DADOS_ALBUM" -> processarCriacaoAlbum();
                 case "PEDIR_DADOS_PLAYLIST" -> processarCriacaoPlaylist();
@@ -56,21 +36,29 @@ public class AdminView implements ObserverM {
                 case "LISTAR_PLAYLISTS" -> controlador.listarPlaylists();
                 case "SAIR_ADMIN" -> System.out.println("🔙 A voltar ao menu principal...");
                 case "OPCAO_INVALIDA_ADMIN" -> mostrarOpcaoInvalida();
-
-
-                case "Album criado com sucesso" -> System.out.println("✅ Álbum criado com sucesso!");
-                case "Playlist criada com sucesso" -> System.out.println("✅ Playlist criada com sucesso!");
-                case "Album existe" -> System.out.println("❌ Já existe um álbum com esse nome.");
-                case "Nenhum Utilizador Registado" -> System.out.println("⚠️ Não há utilizadores registados.");
-                case "ALBUM_NAO_ENCONTRADO" -> System.out.println("⚠️ Álbum não encontrado.");
+    
+                case "PLAYLIST_ERRO" -> System.out.println("Erro ao criar playlist");
+                case "Playlist criada com sucesso" -> System.out.println("Playlist criada com sucesso!");
+                case "ALBUM_EXISTE" -> System.out.println("Já existe um álbum com esse nome.");
+                case "ALBUM_NAO_ENCONTRADO" -> System.out.println("Álbum não encontrado.");
+                case "MUSICA_NAO_ENCONTRADA" -> System.out.println("Música não encontrada.");
+                case "Album criado com sucesso" -> System.out.println("Álbum criado com sucesso!");
                 
                 default -> {
-                    System.out.println("DEBUG: Nenhum caso correspondeu, caiu no default");
-                    System.out.println("Mensagem desconhecida: " + msg);
+                    // Trata mensagens de conteúdo (listas) genéricas
+                    if (msg.startsWith("\n📋 Lista de utilizadores") ||
+                        msg.startsWith("\n📀 Lista de álbuns") ||
+                        msg.startsWith("\n🎶 Lista de playlists") ||
+                        msg.startsWith("Nenhum Utilizador") ||
+                        msg.startsWith("Nenhum Álbum") ||
+                        msg.startsWith("Nenhuma Playlist")) {
+                
+                        System.out.println(msg);
+                    } else {
+                        System.out.println("Mensagem desconhecida: " + msg);
+                    }
                 }
             }
-        } else {
-            System.out.println("DEBUG: Dados não são uma String");
         }
     }
 

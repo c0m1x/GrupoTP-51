@@ -7,11 +7,20 @@ import model.SpotifUMFacade;
 import observer.*;
 import exceptions.*;
 
-public class ControllerAdmin extends ObservableM {
+public class ControllerAdmin extends ObservableM implements ObserverM{
     private SpotifUMFacade gestor;
 
     public ControllerAdmin(SpotifUMFacade gestor) {
         this.gestor = gestor;
+        this.gestor.adicionarObserver(this);
+    }
+
+    @Override
+    public void update(ObservableM source, Object dados) {
+        // Verifica se a notificação é do modelo e repassa à sua própria view
+        if (source == gestor && dados instanceof String msg) {
+            this.notificarObservers(msg); // Notifica a view associada ao ControllerAdmin
+        }
     }
 
     public boolean escolherOpcao(String escolha) {
@@ -41,9 +50,8 @@ public class ControllerAdmin extends ObservableM {
     public void processarCriarPlaylist(String nome, List<Musica> musicas) {
         try {
             gestor.criarPlaylistPublicaAdmin(nome, musicas);
-
         } catch (PlaylistErroException e) {
-            notificarObservers("❌ Erro ao criar playlist: " + e.getMessage());
+            notificarObservers(" Erro ao criar playlist");
         }
     }
 
@@ -53,7 +61,7 @@ public class ControllerAdmin extends ObservableM {
         } catch (AlbumNaoExisteException e) {
             notificarObservers("ALBUM_NAO_ENCONTRADO");
         } catch (MusicaNaoExisteException e) {
-            System.out.println("Erro: Música não encontrada - " + e.getMessage());
+            notificarObservers("MUSICA_NAO_ENCONTRADA");
         }
         return null;
     }
