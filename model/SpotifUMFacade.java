@@ -107,8 +107,12 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         notificarObservers(sb.toString());
     }
 
-    public boolean podeUtilizadorCriarPlaylist() {
-        return UtilizadorAtual != null && UtilizadorAtual.podeCriarPlaylist();
+    public boolean podeUtilizadorCriarPlaylist() throws UtilizadorNaoPodeCriarPlaylistException{
+        if(UtilizadorAtual != null && UtilizadorAtual.podeCriarPlaylist()){
+            return true;
+        }else{
+            throw new UtilizadorNaoPodeCriarPlaylistException("O plano deste Utilizador não permite criar playlists");
+        }
     }
 
     public Utilizador getUtilizadorAtual() {
@@ -208,34 +212,45 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
 
     // Playlists
     public void guardarPlaylists() {
-        DadosData.guardarEmFicheiroBinario(FICHEIRO_PLAYLISTS, playlists);
-    }
+            DadosData.guardarEmFicheiroBinario(FICHEIRO_PLAYLISTS, playlists);
+        }
 
-    public void criarPlaylist(String nome, List<Musica> musicas, boolean publica) {
-        if (UtilizadorAtual == null)
-            throw new IllegalStateException("Nenhum utilizador com sessão ativa.");
-        
+    public void criarPlaylist(String nome, List<String> dadosMusicas, boolean publica)
+            throws PlanoSoPermiteCriarPlaylistsPrivadasException,
+                   AlbumNaoExisteException, MusicaNaoExisteException {
+
+        List<Musica> musicas = new ArrayList<>();
+
+        for (int i = 0; i < dadosMusicas.size(); i += 2) {
+            String nomeMusica = dadosMusicas.get(i);
+            String nomeAlbum = dadosMusicas.get(i + 1);
+            Musica m = procurarMusica(nomeMusica, nomeAlbum); 
+            musicas.add(m);
+        }
+
         Playlist playlist = new Playlist(nome, musicas);
-    
+
         boolean podeSerPublica = UtilizadorAtual.getPlano() instanceof PremiumBase ||
                                  UtilizadorAtual.getPlano() instanceof PremiumTop;
-    
+
         if (publica) {
             if (podeSerPublica) {
                 playlists.put(nome, playlist);
             } else {
-                System.out.println("⚠️ A playlist será criada como privada, pois o plano não permite públicas.");
+                throw new PlanoSoPermiteCriarPlaylistsPrivadasException(
+                    "A playlist será criada como privada, pois o plano não permite públicas.");
             }
         }
-    
+
         UtilizadorAtual.adicionarPlaylist(playlist);
         guardarPlaylists();
         guardarUtilizadores();
         this.notificarObservers("USER:Playlist criada com sucesso");
     }
+
     
 
-        public void criarPlaylistPublicaAdmin(String nome, List<List<String>> musicasRef)
+    public void criarPlaylistPublicaAdmin(String nome, List<List<String>> musicasRef)
         throws PlaylistErroException, AlbumNaoExisteException, MusicaNaoExisteException {
 
         List<Musica> musicas = new ArrayList<>();
@@ -293,16 +308,17 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         }
     }
 
-    public void adicionarPlaylistDoSistemaAoUtilizador(String nomePlaylist) {
-        if (UtilizadorAtual == null)
-            throw new IllegalStateException("Nenhum utilizador com sessão ativa.");
+    public void adicionarPlaylistDoSistemaAoUtilizador(String nomePlaylist) throws PlaylistNaoExisteException,
+    PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUser{
         
-            Playlist p = playlists.get(nomePlaylist);
+        Playlist p = playlists.get(nomePlaylist);
         
-        if (p == null) throw new IllegalArgumentException("Playlist não encontrada.");
+        if (p == null) throw new PlaylistNaoExisteException ("Playlist não encontrada.");
         
         if (!(UtilizadorAtual.getPlano() instanceof PremiumBase || UtilizadorAtual.getPlano() instanceof PremiumTop))
-            throw new IllegalArgumentException("Apenas utilizadores premium podem adicionar playlists do sistema.");
+            throw new PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUser
+            ("Apenas utilizadores premium podem adicionar playlists do sistema.");
+        
         UtilizadorAtual.adicionarPlaylist(p);
         guardarUtilizadores();
         this.notificarObservers("USER:Playlist adicionada com sucesso ao User");

@@ -2,8 +2,7 @@ package controller;
 
 import java.util.*;
 
-import exceptions.AlbumNaoExisteException;
-import exceptions.MusicaNaoExisteException;
+import exceptions.*;
 import model.Musica;
 import model.SpotifUMFacade;
 import observer.*;
@@ -22,55 +21,49 @@ public class ControllerUser extends ObservableM implements ObserverM{
         }
     }
 
-    public boolean escolherOpcao(String escolha) {
+    public boolean escolherOpcao (String escolha) {
         switch (escolha) {
             case "1" -> {
+            try {
                 if (gestor.podeUtilizadorCriarPlaylist())
                     notificarObservers("PEDIR_DADOS_CRIAR_PLAYLIST");
-                else
-                    notificarObservers("MSG:❌ A sua conta não permite criar playlists.");
+            } catch (UtilizadorNaoPodeCriarPlaylistException e) {
+                notificarObservers("O plano do Utilizador não lhe permite criar playlists");
             }
+        }
             case "2" -> notificarObservers("PEDIR_DADOS_REPRODUZIR");
             case "3" -> notificarObservers("PEDIR_DADOS_GERAR_PLAYLIST_AUTOMATICA");
             case "4" -> notificarObservers("VER_ESTATISTICAS");
             case "5" -> listarPlaylistsPrivadas();
             case "6" -> notificarObservers("PEDIR_DADOS_ADICIONAR_PLAYLIST");
-            case "7" -> notificarObservers("MSG:Pontos acumulados: " + gestor.getPontosUtilizadorAtual());
+            case "7" -> notificarObservers("Pontos acumulados: " + gestor.getPontosUtilizadorAtual());
             case "0" -> {
                 notificarObservers("SAIR_USER");
                 return true;
             }
-            default -> notificarObservers("MSG:❌ Opção inválida. Tente novamente.");
+            default -> notificarObservers("Opção inválida. Tente novamente.");
         }
         return false;
     }
 
     public void processarCriarPlaylist(String nome, boolean publica, List<String> dadosMusicas) {
-        List<Musica> musicas = new ArrayList<>();
-        for (int i = 0; i < dadosMusicas.size(); i += 2) {
-            try {
-                Musica m = gestor.procurarMusica(dadosMusicas.get(i), dadosMusicas.get(i + 1));
-                musicas.add(m);
-            } catch (AlbumNaoExisteException e) {
-                notificarObservers("Erro ao adicionar música: ");
-            }catch (MusicaNaoExisteException e){
-                notificarObservers(" Erro ao adicionar música: ");
-            }
-        }
         try {
-            gestor.criarPlaylist(nome, musicas, publica);
-            notificarObservers("MSG:✅ Playlist criada com sucesso.");
-        } catch (Exception e) {
-            notificarObservers("MSG:❌ Erro ao criar playlist: " + e.getMessage());
+            gestor.criarPlaylist(nome, dadosMusicas, publica);
+        } catch (PlanoSoPermiteCriarPlaylistsPrivadasException e) {
+            notificarObservers("A playlist será criada como privada, pois o plano não permite públicas.");
+        } catch (AlbumNaoExisteException | MusicaNaoExisteException e) {
+            notificarObservers("Erro ao adicionar música");
         }
     }
+    
 
     public void processarAdicionarPlaylist(String nomePlaylist) {
         try {
             gestor.adicionarPlaylistDoSistemaAoUtilizador(nomePlaylist);
-            notificarObservers("MSG:✅ Playlist adicionada à biblioteca.");
-        } catch (IllegalArgumentException e) {
-            notificarObservers("MSG:❌ Erro: " + e.getMessage());
+        } catch (PlaylistNaoExisteException e) {
+            notificarObservers("Playlist não existe no sistema");
+        }catch (PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUser e){
+            notificarObservers("Apenas utilizadores premium podem adicionar playlists do sistema.");
         }
     }
 
