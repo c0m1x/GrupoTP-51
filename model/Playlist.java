@@ -1,28 +1,36 @@
 package model;
+
 import java.io.Serializable;
 import java.util.*;
 
-public class Playlist implements Playable, Serializable{
+public class Playlist implements Playable, Serializable {
+
+    private static final long serialVersionUID = 5944004978648334269L;
+
     private String nome;
-    private List <Musica> musicas;
+    private List<Musica> musicas;
     private int indiceAtual;
+    private boolean modoAleatorio;
 
     public Playlist() {
         this.nome = "";
         this.musicas = new ArrayList<>();
         this.indiceAtual = 0;
+        this.modoAleatorio = false;
     }
 
     public Playlist(String nome, List<Musica> musicas) {
         this.nome = nome;
         this.musicas = musicas;
         this.indiceAtual = 0;
+        this.modoAleatorio = false;
     }
 
-    public Playlist ( Playlist umPlaylist){
+    public Playlist(Playlist umPlaylist) {
         this.nome = umPlaylist.getNome();
         this.musicas = umPlaylist.getMusicas();
         this.indiceAtual = umPlaylist.indiceAtual;
+        this.modoAleatorio = umPlaylist.modoAleatorio;
     }
 
     public String getNome() {
@@ -42,8 +50,7 @@ public class Playlist implements Playable, Serializable{
     }
 
     public void setMusicas(List<Musica> musicas) {
-        this.musicas = new ArrayList<>();
-        for(Musica m : musicas) this.musicas.add(m.clone());
+        this.musicas = new ArrayList<>(musicas);
         this.indiceAtual = 0;
     }
 
@@ -51,16 +58,15 @@ public class Playlist implements Playable, Serializable{
         this.musicas.add(musica);
     }
 
-    public Playlist clone(){
+    public Playlist clone() {
         return new Playlist(this);
     }
 
     public boolean equals(Object o) {
-        if (o == this) return true;
-        if (o == null || o.getClass() != this.getClass()) return false;
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
         Playlist p = (Playlist) o;
-        return this.nome.equals(p.getNome()) &&
-               this.musicas.equals(p.getMusicas());
+        return this.nome.equals(p.getNome()) && this.musicas.equals(p.musicas);
     }
 
     public String toString() {
@@ -73,49 +79,47 @@ public class Playlist implements Playable, Serializable{
     // Métodos do Playable
 
     public void reproduzirNormal(Utilizador utilizador) {
-        for (Musica musica : this.musicas) {
+        this.indiceAtual = 0;
+        this.modoAleatorio = false;
+
+        for (Musica musica : musicas) {
             musica.registarReproducao();
             utilizador.getPlano().registarReproducao();
         }
-        this.indiceAtual = 0;
     }
 
     public void reproduzirAleatorio(Utilizador utilizador) {
-        List<Musica> musicasAleatorias = new ArrayList<>(this.musicas);
-        Collections.shuffle(musicasAleatorias);
-        for (Musica musica : musicasAleatorias) {
-            musica.registarReproducao();
-            utilizador.getPlano().registarReproducao();
-        }
-        this.indiceAtual = 0;
+        this.modoAleatorio = true;
+        this.indiceAtual = new Random().nextInt(musicas.size());
+    
+        Musica musica = musicas.get(indiceAtual);
+        musica.registarReproducao();
+        utilizador.getPlano().registarReproducao();
     }
 
     public void avancar(Utilizador utilizador) {
         if (!utilizador.isFree() && utilizadorPossuiPlaylist(utilizador)) {
-            if (indiceAtual < musicas.size() - 1) {
+            if (!modoAleatorio && indiceAtual < musicas.size() - 1) {
                 indiceAtual++;
             }
         } else {
             System.out.println("⚠️ Não tem permissão para avançar nesta playlist.");
         }
     }
-    
+
     public void retroceder(Utilizador utilizador) {
         if (!utilizador.isFree() && utilizadorPossuiPlaylist(utilizador)) {
-            if (indiceAtual > 0) {
+            if (!modoAleatorio && indiceAtual > 0) {
                 indiceAtual--;
             }
         } else {
             System.out.println("⚠️ Não tem permissão para retroceder nesta playlist.");
         }
     }
-    
-    
+
     private boolean utilizadorPossuiPlaylist(Utilizador utilizador) {
         for (Playlist p : utilizador.getPlaylistsPrivadas()) {
-            if (p.getNome().equals(this.nome)) {
-                return true;
-            }
+            if (p.getNome().equals(this.nome)) return true;
         }
         return false;
     }
@@ -124,6 +128,4 @@ public class Playlist implements Playable, Serializable{
         if (musicas.isEmpty()) return null;
         return musicas.get(indiceAtual);
     }
-
 }
-
