@@ -21,7 +21,7 @@ public class ControllerStats extends ObservableM implements ObserverM{
 
     public boolean escolherOpcao(String escolha) {
         switch (escolha) {
-            case "1" -> notificarObservers("PEDIR_DADOS_ALBUM");
+            case "1" -> notificarObservers("MUSICAS_MAIS_OUVIDAS");
             case "2" -> notificarObservers("PEDIR_DADOS_PLAYLIST");
             case "3" -> notificarObservers("LISTAR_UTILIZADORES");
             case "4" -> notificarObservers("LISTAR_ALBUNS");
@@ -34,4 +34,15 @@ public class ControllerStats extends ObservableM implements ObserverM{
         }
         return false;
     }
+
+    public void mostrarMusicaMaisOuvida() {
+        String nome = gestor.musicaMaisReproduzida();
+    
+        if (nome != null) {
+            notificarObservers(nome);
+        } else {
+            notificarObservers("Ainda não existem músicas reproduzidas.");
+        }
+    }
+    
 }

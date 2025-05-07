@@ -155,29 +155,31 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     
 
     public void listarAlbuns() {
-    if (albuns.isEmpty()) {
-        notificarObservers("ℹ️ Nenhum álbum criado.");
-        return;
-    }
-
-    StringBuilder sb = new StringBuilder();
-    sb.append("ADMIN:\n📋 Lista de álbuns registados:\n");
-
-    for (Album a : albuns.values()) {
-        sb.append("- Álbum: ").append(a.getNome())
-          .append(" | Artista: ").append(a.getArtista())
-          .append(" | ").append(a.getMusicas().size()).append(" música(s)\n");
-
-        // Listar músicas do álbum
-        for (Musica m : a.getMusicas()) {
-            sb.append("    • ").append(m.getNome())
-              .append(" | Duração: ").append(m.getDuracao()).append("s")
-              .append(" | Género: ").append(m.getGenero()).append("\n");
+        if (albuns.isEmpty()) {
+            notificarObservers("ℹ️ Nenhum álbum criado.");
+            return;
         }
+    
+        StringBuilder sb = new StringBuilder();
+        sb.append("ADMIN:\n📋 Lista de álbuns registados:\n");
+    
+        for (Album a : albuns.values()) {
+            sb.append("- Álbum: ").append(a.getNome())
+              .append(" | Artista: ").append(a.getArtista())
+              .append(" | ").append(a.getMusicas().size()).append(" música(s)\n");
+    
+            // Listar músicas do álbum com número de reproduções
+            for (Musica m : a.getMusicas()) {
+                sb.append("    • ").append(m.getNome())
+                  .append(" | Duração: ").append(m.getDuracao()).append("s")
+                  .append(" | Género: ").append(m.getGenero())
+                  .append(" | Reproduções: ").append(m.getContador()).append("\n");
+            }
+        }
+    
+        notificarObservers(sb.toString());
     }
-
-    notificarObservers(sb.toString());
-}
+    
 
     
 
@@ -382,6 +384,23 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     
     //------------------------ESTATISTICAS-------------------------------------------//
 
+    public String musicaMaisReproduzida() {
+        Musica maisOuvida = null;
+        int max = -1;
+    
+        for (Album album : albuns.values()) {
+            for (Musica m : album.getMusicas()) {
+                if (m.getContador() > max) {
+                    max = m.getContador();
+                    maisOuvida = m;
+                }
+            }
+        }
+    
+        return (maisOuvida != null) ? maisOuvida.getNome() : null;
+    }
+    
+    
     
     
 

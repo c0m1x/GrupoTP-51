@@ -26,6 +26,7 @@ public class StatsView implements ObserverM{
         if (dados instanceof String msg) {
             switch (msg) {
                 case "VOLTAR_MENU_ADMIN" -> System.out.println("A voltar ao menu de administrador...");
+                case "MUSICAS_MAIS_OUVIDAS" -> controlador.mostrarMusicaMaisOuvida();
                 case "OPCAO_INVALIDA_STATS" -> System.out.println("Opção inválida. Tente novamente.");
                 default -> {
                         System.out.println("Mensagem desconhecida (stats): " + msg);
