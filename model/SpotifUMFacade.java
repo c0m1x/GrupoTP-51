@@ -175,6 +175,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
             // Listar músicas do álbum com número de reproduções
             for (Musica m : a.getMusicas()) {
                 sb.append("    • ").append(m.getNome())
+                  .append(" |Artista: ").append(m.getArtista())
                   .append(" | Duração: ").append(m.getDuracao()).append("s")
                   .append(" | Género: ").append(m.getGenero())
                   .append(" | Reproduções: ").append(m.getContador()).append("\n");
@@ -401,6 +402,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     //------------------------ESTATISTICAS-------------------------------------------//
 
     public String musicaMaisReproduzida() {
+        
         Musica maisOuvida = null;
         int max = -1;
     
@@ -416,9 +418,35 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         return (maisOuvida != null) ? maisOuvida.getNome() : null;
     }
     
+    public String interpreteMaisOuvido(){
+        
+        Musica maisOuvida = null;
+        int max = -1;
+
+        for(Album album : albuns.values()){
+            for(Musica m : album.getMusicas()){
+                if(m.getContador() > max){
+                    max = m.getContador();
+                    maisOuvida = m;
+                }
+            }
+        }
+        return (maisOuvida != null) ? maisOuvida.getArtista() : null;
+    }
     
-    
-    
+    public String utilizadorMaisPontos(){
+
+        Utilizador maisPontos = null;
+        int max = -1;
+
+        for(Utilizador utilizadores : utilizadores.values()){
+            if(utilizadores.getPlano().getPontos() > max){
+                max = utilizadores.getPlano().getPontos();
+                maisPontos = utilizadores;
+            }
+        }
+        return (maisPontos != null) ? maisPontos.getNome() + " (" + maisPontos.getEmail() + ")" : null;
+    }
 
     
 }

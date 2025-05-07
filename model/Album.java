@@ -53,14 +53,14 @@ public class Album implements Playable, Serializable {
     public List<Musica> getMusicas() {
         List<Musica> res = new ArrayList<>();
         for(Musica m : this.musicas) {
-            res.add(m.clone());
+            res.add(m);
         }
         return res;
     }
 
     public void setMusicas(List<Musica> musicas) {
         this.musicas = new ArrayList<>();
-        for(Musica m : musicas) this.musicas.add(m.clone());
+        for(Musica m : musicas) this.musicas.add(m);
         this.indiceAtual = 0;
     }
  

@@ -21,10 +21,10 @@ public class ControllerStats extends ObservableM implements ObserverM{
 
     public boolean escolherOpcao(String escolha) {
         switch (escolha) {
-            case "1" -> notificarObservers("MUSICAS_MAIS_OUVIDAS");
-            case "2" -> notificarObservers("PEDIR_DADOS_PLAYLIST");
-            case "3" -> notificarObservers("LISTAR_UTILIZADORES");
-            case "4" -> notificarObservers("LISTAR_ALBUNS");
+            case "1" -> notificarObservers("MUSICA_MAIS_OUVIDA");
+            case "2" -> notificarObservers("ARTISTA_MAIS_OUVIDO");
+            case "3" -> notificarObservers("UTILIZADOR_MAIS_PONTOS");
+            case "4" -> notificarObservers("UTILIZADOR_MAIS_PONTOS");
             case "5" -> notificarObservers("LISTAR_PLAYLISTS");
             case "0" -> {
                 notificarObservers("SAIR_ADMIN");
@@ -44,5 +44,24 @@ public class ControllerStats extends ObservableM implements ObserverM{
             notificarObservers("Ainda não existem músicas reproduzidas.");
         }
     }
+
+    public void mostrarArtistaMaisOuvido() {
+        String nome = gestor.interpreteMaisOuvido();
     
+        if (nome != null) {
+            notificarObservers(nome);
+        } else {
+            notificarObservers("Não existem artistas");
+        }
+    }
+    
+    public void mostrarUtilizadorMaisPontos(){
+        String nome = gestor.utilizadorMaisPontos();
+    
+        if (nome != null) {
+            notificarObservers(nome);
+        } else {
+            notificarObservers("Não existem utilizadores");
+        }
+    }
 }

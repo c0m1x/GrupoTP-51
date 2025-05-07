@@ -26,7 +26,9 @@ public class StatsView implements ObserverM{
         if (dados instanceof String msg) {
             switch (msg) {
                 case "VOLTAR_MENU_ADMIN" -> System.out.println("A voltar ao menu de administrador...");
-                case "MUSICAS_MAIS_OUVIDAS" -> controlador.mostrarMusicaMaisOuvida();
+                case "MUSICA_MAIS_OUVIDA" -> controlador.mostrarMusicaMaisOuvida();
+                case "ARTISTA_MAIS_OUVIDO" -> controlador.mostrarArtistaMaisOuvido();
+                case "UTILIZADOR_MAIS_PONTOS" -> controlador.mostrarUtilizadorMaisPontos();
                 case "OPCAO_INVALIDA_STATS" -> System.out.println("Opção inválida. Tente novamente.");
                 default -> {
                         System.out.println("Mensagem desconhecida (stats): " + msg);
@@ -38,8 +40,8 @@ public class StatsView implements ObserverM{
     public static String mostrarMenuEstatisticas() {
         System.out.println("\n📈 Estatísticas:");
         System.out.println("1. Músicas mais reproduzidas");
-        System.out.println("2. Interprete mais escutado");
-        System.out.println("3. Utilizador que mais música ouviu");
+        System.out.println("2. Interprete mais ouvido");
+        System.out.println("3. Utilizador que mais música ouviu(Sempre/Periodo de Tempo)");
         System.out.println("4. Utilizador com mais pontos");
         System.out.println("5. Tipo de música mais reproduzida");
         System.out.println("6. Número de playlists públicas");
