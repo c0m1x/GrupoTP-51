@@ -33,6 +33,7 @@ public class AdminView implements ObserverM {
                 case "LISTAR_UTILIZADORES" -> controlador.listarUtilizadores();
                 case "LISTAR_ALBUNS" -> controlador.listarAlbuns();
                 case "LISTAR_PLAYLISTS" -> controlador.listarPlaylists();
+                case "MENU_ESTATISTICAS" -> controlador.iniciarViewStats();
                 case "SAIR_ADMIN" -> System.out.println("🔙 A voltar ao menu principal...");
                 case "OPCAO_INVALIDA_ADMIN" -> mostrarOpcaoInvalida();
     
@@ -73,6 +74,7 @@ public class AdminView implements ObserverM {
         System.out.println("3. Listar utilizadores");
         System.out.println("4. Listar albuns");
         System.out.println("5. Listar Playlists");
+        System.out.println("6. Estatísticas");
         System.out.println("0. Voltar");
         System.out.print("Escolha uma opção: ");
         return scanner.nextLine();

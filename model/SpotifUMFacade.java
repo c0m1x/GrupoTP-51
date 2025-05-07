@@ -255,7 +255,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
 
         playlists.put(nome, playlist);
         guardarPlaylists();
-        this.notificarObservers("✅ ADMIN: Playlist criada com sucesso");
+        this.notificarObservers("ADMIN: Playlist criada com sucesso");
     }
 
     public void listarPlaylists() {
@@ -380,6 +380,8 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         this.conteudoEmReproducao = conteudo;
     }
     
+    //------------------------ESTATISTICAS-------------------------------------------//
+
     
     
 

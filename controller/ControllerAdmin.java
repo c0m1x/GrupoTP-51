@@ -1,7 +1,7 @@
 package controller;
 
 import java.util.*;
-
+import view.StatsView;
 import model.SpotifUMFacade;
 import observer.*;
 import exceptions.*;
@@ -21,6 +21,12 @@ public class ControllerAdmin extends ObservableM implements ObserverM{
         }
     }
 
+    public void iniciarViewStats() {
+        StatsView view = new StatsView(new ControllerStats(gestor));
+        view.correrMenu();
+    }
+    
+
     public boolean escolherOpcao(String escolha) {
         switch (escolha) {
             case "1" -> notificarObservers("PEDIR_DADOS_ALBUM");
@@ -28,6 +34,7 @@ public class ControllerAdmin extends ObservableM implements ObserverM{
             case "3" -> notificarObservers("LISTAR_UTILIZADORES");
             case "4" -> notificarObservers("LISTAR_ALBUNS");
             case "5" -> notificarObservers("LISTAR_PLAYLISTS");
+            case "6" -> notificarObservers("MENU_ESTATISTICAS");
             case "0" -> {
                 notificarObservers("SAIR_ADMIN");
                 return true;
