@@ -10,6 +10,7 @@ public class Album implements Playable, Serializable {
     private String artista;
     private List<Musica> musicas;
     private int indiceAtual;
+    private boolean modoAleatorio;
 
 
     public Album() {
@@ -17,6 +18,7 @@ public class Album implements Playable, Serializable {
         this.artista = "";
         this.musicas = new ArrayList<>();
         this.indiceAtual = 0;
+        this.modoAleatorio = false;
     }
 
     public Album(String nome, String artista, List<Musica> musicas) {
@@ -24,6 +26,7 @@ public class Album implements Playable, Serializable {
         this.artista = artista;
         this.musicas = musicas;
         this.indiceAtual = 0;
+        this.modoAleatorio = false;
     }
 
     public Album (Album umAlbum){
@@ -31,6 +34,7 @@ public class Album implements Playable, Serializable {
         this.artista=umAlbum.getArtista();
         this.musicas = umAlbum.getMusicas();
         this.indiceAtual = umAlbum.indiceAtual;
+        this.modoAleatorio = umAlbum.modoAleatorio;
     }
 
     public String getNome() {
@@ -97,45 +101,60 @@ public class Album implements Playable, Serializable {
     // Métodos do Playable
 
     public void reproduzirNormal(Utilizador utilizador) {
-        for (Musica musica : this.musicas) {
-            musica.registarReproducao();  
-            utilizador.getPlano().registarReproducao();
-        }
         this.indiceAtual = 0;
-    }
+        this.modoAleatorio = false;
 
-    public void reproduzirAleatorio(Utilizador utilizador) {
-        List<Musica> musicasAleatorias = new ArrayList<>(this.musicas);
-        Collections.shuffle(musicasAleatorias);
-        for (Musica musica : musicasAleatorias) {
+        for (Musica musica : musicas) {
             musica.registarReproducao();
             utilizador.getPlano().registarReproducao();
         }
-        this.indiceAtual = 0;
+    }
+
+    public void reproduzirAleatorio(Utilizador utilizador) {
+        this.modoAleatorio = true;
+        this.indiceAtual = new Random().nextInt(musicas.size());
+    
+        Musica musica = musicas.get(indiceAtual);
+        musica.registarReproducao();
+        utilizador.getPlano().registarReproducao();
     }
 
     public void avancar(Utilizador utilizador) {
-        if (!(utilizador.getPlano() instanceof Free)) {
-            if (indiceAtual < musicas.size() - 1) indiceAtual++;
-        } else {
-            System.out.println("⚠️ Não tem permissão para avançar nesta playlist.");
+        
+    
+        if (!utilizador.isFree()) {
+    
+            if (!modoAleatorio && indiceAtual < musicas.size() - 1) {
+                indiceAtual++;
+
+            } else if (modoAleatorio) {
+                Random rand = new Random();
+                int novoIndice;
+    
+                do {
+                    novoIndice = rand.nextInt(musicas.size());
+                } while (novoIndice == indiceAtual && musicas.size() > 1);
+            
+                indiceAtual = novoIndice;
+            }
         }
     }
     
-    public void retroceder(Utilizador utilizador) {
-        if (!(utilizador.getPlano() instanceof Free)) {
-            if (indiceAtual > 0) indiceAtual--;
-        } else {
-            System.out.println("⚠️ Não tem permissão para retroceder nesta playlist.");
+    
+        public void retroceder(Utilizador utilizador) {
+            if (!utilizador.isFree()) {
+                if (!modoAleatorio && indiceAtual > 0) {
+                    indiceAtual--;
+                }
+            } else {
+                System.out.println("⚠️ Não tem permissão para retroceder nesta playlist.");
+            }
         }
-    }
     
     public Musica getMusicaAtual() {
         if (musicas.isEmpty()) return null;
         return musicas.get(indiceAtual);
     }
-
-
 }
 
 

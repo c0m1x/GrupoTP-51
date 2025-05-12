@@ -98,14 +98,26 @@ public class Playlist implements Playable, Serializable {
     }
 
     public void avancar(Utilizador utilizador) {
-        if (!utilizador.isFree() && utilizadorPossuiPlaylist(utilizador)) {
+        
+    
+        if (!utilizador.isFree()) {
+    
             if (!modoAleatorio && indiceAtual < musicas.size() - 1) {
                 indiceAtual++;
+
+            } else if (modoAleatorio) {
+                Random rand = new Random();
+                int novoIndice;
+    
+                do {
+                    novoIndice = rand.nextInt(musicas.size());
+                } while (novoIndice == indiceAtual && musicas.size() > 1);
+            
+                indiceAtual = novoIndice;
             }
-        } else {
-            System.out.println("⚠️ Não tem permissão para avançar nesta playlist.");
         }
     }
+
 
     public void retroceder(Utilizador utilizador) {
         if (!utilizador.isFree() && utilizadorPossuiPlaylist(utilizador)) {

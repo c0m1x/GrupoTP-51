@@ -81,21 +81,23 @@ public class UserView implements ObserverM {
         List<String> dados = mostrarReproduzirConteudo();
         String tipo = dados.get(0);
         String id = dados.get(1);
-
+    
         String modo = controlador.utilizadorEhFree()
             ? controlador.modoReproducaoDefault()
             : perguntarModoReproducao();
-
+    
         controlador.processarReproducao(tipo, id, modo);
-
+    
         while (true) {
             Musica atual = controlador.getMusicaAtual();
             if (atual == null) {
                 System.out.println("⚠️ Sem música atual.");
                 break;
             }
-
+    
             System.out.println("\n🎶 A tocar: " + atual.getNome());
+            System.out.println("📜 Letra:\n" + atual.getLetra());
+
             switch (perguntarAcaoReproducao().toLowerCase()) {
                 case "a" -> controlador.avancarMusica();
                 case "r" -> controlador.retrocederMusica();
@@ -104,7 +106,7 @@ public class UserView implements ObserverM {
             }
         }
     }
-
+    
     private void menuAdicionarPlaylistSistema() {
         System.out.print("Nome da playlist a adicionar: ");
         String nome = scanner.nextLine();
