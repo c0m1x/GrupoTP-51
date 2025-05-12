@@ -24,7 +24,7 @@ public class ControllerStats extends ObservableM implements ObserverM{
             case "1" -> notificarObservers("MUSICA_MAIS_OUVIDA");
             case "2" -> notificarObservers("ARTISTA_MAIS_OUVIDO");
             case "3" -> notificarObservers("UTILIZADOR_MAIS_PONTOS");
-            case "4" -> notificarObservers("UTILIZADOR_MAIS_PONTOS");
+            case "6" -> notificarObservers("PLAYLISTS_PUBLICAS");
             case "5" -> notificarObservers("LISTAR_PLAYLISTS");
             case "0" -> {
                 notificarObservers("SAIR_ADMIN");
@@ -64,4 +64,10 @@ public class ControllerStats extends ObservableM implements ObserverM{
             notificarObservers("Não existem utilizadores");
         }
     }
+
+    public void mostrarPlaylistsPublicas() {
+        String numero = String.valueOf(gestor.numeroDePlaylists());
+        notificarObservers(numero); 
+    }
+    
 }

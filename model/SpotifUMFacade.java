@@ -401,6 +401,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     
     //------------------------ESTATISTICAS-------------------------------------------//
 
+    //1
     public String musicaMaisReproduzida() {
         
         Musica maisOuvida = null;
@@ -418,6 +419,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         return (maisOuvida != null) ? maisOuvida.getNome() : null;
     }
     
+    //2
     public String interpreteMaisOuvido(){
         
         Musica maisOuvida = null;
@@ -434,6 +436,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         return (maisOuvida != null) ? maisOuvida.getArtista() : null;
     }
     
+    //4
     public String utilizadorMaisPontos(){
 
         Utilizador maisPontos = null;
@@ -448,7 +451,10 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         return (maisPontos != null) ? maisPontos.getNome() + " (" + maisPontos.getEmail() + ")" : null;
     }
 
-    
+    //6
+    public int numeroDePlaylists() {
+        return playlists.size();
+    }
 }
 
 

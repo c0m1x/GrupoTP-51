@@ -29,6 +29,7 @@ public class StatsView implements ObserverM{
                 case "MUSICA_MAIS_OUVIDA" -> controlador.mostrarMusicaMaisOuvida();
                 case "ARTISTA_MAIS_OUVIDO" -> controlador.mostrarArtistaMaisOuvido();
                 case "UTILIZADOR_MAIS_PONTOS" -> controlador.mostrarUtilizadorMaisPontos();
+                case "PLAYLISTS_PUBLICAS" -> controlador.mostrarPlaylistsPublicas();
                 case "OPCAO_INVALIDA_STATS" -> System.out.println("Opção inválida. Tente novamente.");
                 default -> {
                         System.out.println("Mensagem desconhecida (stats): " + msg);
