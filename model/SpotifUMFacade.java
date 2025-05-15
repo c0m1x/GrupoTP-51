@@ -388,7 +388,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         return favoritos.getMusicas().contains(musica);
     }
 
-public void adicionarOuRemoverFavorito(Musica musica) {
+public void adicionarOuRemoverFavorito(Musica musica) throws ErroGuardarFicheiroException{
     if (UtilizadorAtual == null || musica == null) return;
 
     PlaylistFavoritos favoritos = UtilizadorAtual.getFavoritos();
