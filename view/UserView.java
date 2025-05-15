@@ -1,7 +1,7 @@
 package view;
 
-import java.util.*;
 import controller.ControllerUser;
+import java.util.*;
 import model.*;
 import observer.*;
 
@@ -100,12 +100,18 @@ public class UserView implements ObserverM {
                 break;
             }
     
+
             System.out.println("\nA tocar: " + atual.getNome());
             System.out.println("Letra:\n" + atual.getLetra());
-    
+
+            
+            boolean nosFavoritos = controlador.musicaEstaNosFavoritos(atual);
+            System.out.println(nosFavoritos ? "F - Remover dos Favoritos" : "F - Adicionar aos Favoritos");
+
             switch (perguntarAcaoReproducao().toLowerCase()) {
                 case "a" -> controlador.avancarMusica();
                 case "r" -> controlador.retrocederMusica();
+                case "f" -> controlador.alternarFavorito(atual);
                 case "s" -> { return; }
                 default -> System.out.println("Opção inválida.");
             }
@@ -163,10 +169,12 @@ public class UserView implements ObserverM {
         System.out.println("\n🎵 Ações disponíveis:");
         System.out.println("A - Avançar");
         System.out.println("R - Retroceder");
+        System.out.println("F - Adicionar/Remover Favorito");
         System.out.println("S - Sair");
         System.out.print("Escolha: ");
         return scanner.nextLine().trim();
     }
+    
 
     private static void mostrarOpcaoInvalida() {
         System.out.println("❌ Opção inválida. Tente novamente.");

@@ -9,6 +9,7 @@ public class Utilizador implements Serializable {
     private String morada;
     private PlanoSubscricao plano;
     private List<Playlist> playlistsPrivadas;
+    private PlaylistFavoritos favoritos;
     private List<Historico> historico;
 
     public Utilizador() {
@@ -18,6 +19,7 @@ public class Utilizador implements Serializable {
         this.plano = null;
         this.playlistsPrivadas = new ArrayList<>();
         this.historico = new ArrayList<>();
+        this.favoritos = new PlaylistFavoritos();
     }
 
     public Utilizador(String nome, String email, String morada, PlanoSubscricao plano) {
@@ -71,6 +73,11 @@ public class Utilizador implements Serializable {
         return res;
     }
 
+    public PlaylistFavoritos getFavoritos() {
+        return favoritos.clone();
+    }
+    
+    
     
     public void setNome(String nome) {
         this.nome = nome;
@@ -101,11 +108,22 @@ public class Utilizador implements Serializable {
             this.historico.add(h.clone());
         }
     }
-
+    public void setFavoritos(PlaylistFavoritos favoritos) {
+        if (favoritos != null) {
+            this.favoritos = favoritos.clone();
+        } else {
+            this.favoritos = new PlaylistFavoritos(); // evita null
+        }
+    }
+    
     
     public Utilizador clone() {
-        return new Utilizador(this);
+        Utilizador res = new Utilizador(this);
+        res.setFavoritos(this.favoritos);
+        return res;
     }
+    
+    
 
     public boolean equals(Object o) {
         if (o == this) return true;
