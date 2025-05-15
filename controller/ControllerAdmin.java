@@ -48,7 +48,7 @@ public class ControllerAdmin extends ObservableM implements ObserverM{
         return false;
     }
 
-    public void processarCriarAlbum(String nomeAlbum, String artista, List<List<String>> dadosMusicas) {
+    public void processarCriarAlbum(String nomeAlbum, String artista, List<List<String>> dadosMusicas) throws ErroGuardarFicheiroException {
         try {
             gestor.criarAlbum(nomeAlbum, artista, dadosMusicas);
         } catch (AlbumExisteException e) {
@@ -57,7 +57,7 @@ public class ControllerAdmin extends ObservableM implements ObserverM{
     }
     
 
-    public void processarCriarPlaylist(String nome, List<List<String>> musicasRef) {
+    public void processarCriarPlaylist(String nome, List<List<String>> musicasRef) throws ErroGuardarFicheiroException {
         try {
             gestor.criarPlaylistPublicaAdmin(nome, musicasRef);
         } catch (PlaylistErroException e) {

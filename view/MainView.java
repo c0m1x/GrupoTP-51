@@ -1,6 +1,7 @@
 package view;
 
 import controller.Controller;
+import exceptions.ErroGuardarFicheiroException;
 import observer.*;
 import java.util.*;
 
@@ -27,8 +28,14 @@ public class MainView implements ObserverM {
         if (dados instanceof String msg) {
             switch (msg) {
                 case "CRIAR_UTILIZADOR" -> {
+                    {
+                    try {
                     List<String> dadosUtilizador = mostrarCriarUtilizador();
                     controlador.processarCriacaoUtilizador(dadosUtilizador);
+                    } catch (ErroGuardarFicheiroException e) {
+                        System.out.println("Erro ao guardar o utilizador");
+                    }
+                }
                 }
                 case "LOGIN_UTILIZADOR" -> {
                     String email = mostrarEmailLogin();
@@ -39,10 +46,17 @@ public class MainView implements ObserverM {
                 case "OPCAO_INVALIDA" -> mostrarOpcaoInvalida();
                 case "UTILIZADOR_NAO_EXISTE" -> mostrarErroUtilizador("Utilizador não encontrado.");
                 case "UTILIZADOR_EXISTE" -> mostrarErroUtilizador("Já existe um utilizador com esse email.");
-                case "Utilizador criado com sucesso" -> mostrarMensagemSucesso("Utilizador criado com sucesso!");
-                case "Login efetuado com sucesso" -> mostrarMensagemSucesso("Login efetuado com sucesso");
+                case "Utilizador criado com sucesso" -> System.out.println("Utilizador criado com sucesso!");
+                case "Login efetuado com sucesso" -> System.out.println("Login efetuado com sucesso");
                 case "SAIR" -> mostrarSair();
-
+                default -> {
+                    if (msg.contains("carregados com sucesso")) {
+                        System.out.println(msg);
+                    } else {
+                        // Qualquer outra mensagem não tratada
+                        System.out.println(msg);
+                    }
+                }
             }
         }
     }
@@ -101,9 +115,6 @@ public class MainView implements ObserverM {
         System.out.println("Erro: " + erro);
     }
 
-    private void mostrarMensagemSucesso(String msg) {
-        System.out.println(msg);
-    }
     
 
 }

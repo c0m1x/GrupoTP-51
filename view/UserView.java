@@ -2,6 +2,7 @@ package view;
 
 import java.util.*;
 import controller.ControllerUser;
+import exceptions.ErroGuardarFicheiroException;
 import model.*;
 import observer.*;
 
@@ -28,13 +29,25 @@ public class UserView implements ObserverM {
         if (!(dados instanceof String msg)) return;
 
         switch (msg) {
-            case "PEDIR_DADOS_CRIAR_PLAYLIST" -> menuCriarPlaylist();
+            case "PEDIR_DADOS_CRIAR_PLAYLIST" -> {
+                try {
+                    menuCriarPlaylist();
+                } catch (ErroGuardarFicheiroException e) {
+                    System.out.println("Erro ao guardar a playlist");
+                }
+            }
             case "PEDIR_DADOS_REPRODUZIR" -> menuReproducao();
-            case "PEDIR_DADOS_ADICIONAR_PLAYLIST" -> menuAdicionarPlaylistSistema();
+            case "PEDIR_DADOS_ADICIONAR_PLAYLIST" -> {
+                try {
+                    menuAdicionarPlaylistSistema();
+                } catch (ErroGuardarFicheiroException e) {
+                    System.out.println("Erro ao guardar a playlist");
+                }
+            }
             case "LISTAR_PLAYLISTS_PRIVADAS" -> controlador.listarPlaylistsPrivadas();
             case "SAIR_USER" -> System.out.println("🔙 A voltar ao menu principal...");
             case "OPCAO_INVALIDA_USER" -> mostrarOpcaoInvalida();
-            default -> System.out.println(msg); // mensagens genéricas
+            default -> System.out.println(msg); 
         }
     }
 
@@ -54,7 +67,7 @@ public class UserView implements ObserverM {
     }
 
     // ---------- MENUS SECUNDÁRIOS ----------
-    private void menuCriarPlaylist() {
+    private void menuCriarPlaylist() throws ErroGuardarFicheiroException{
         System.out.println("\n🎵 Criar nova playlist personalizada");
         System.out.print("Nome da playlist: ");
         String nome = scanner.nextLine();
@@ -114,7 +127,7 @@ public class UserView implements ObserverM {
     
     
     
-    private void menuAdicionarPlaylistSistema() {
+    private void menuAdicionarPlaylistSistema() throws ErroGuardarFicheiroException{
         System.out.print("Nome da playlist a adicionar: ");
         String nome = scanner.nextLine();
         controlador.processarAdicionarPlaylist(nome);

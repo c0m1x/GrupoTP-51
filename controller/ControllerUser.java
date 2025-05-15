@@ -46,7 +46,7 @@ public class ControllerUser extends ObservableM implements ObserverM{
         return false;
     }
 
-    public void processarCriarPlaylist(String nome, boolean publica, List<String> dadosMusicas) {
+    public void processarCriarPlaylist(String nome, boolean publica, List<String> dadosMusicas) throws ErroGuardarFicheiroException{
         try {
             gestor.criarPlaylist(nome, dadosMusicas, publica);
         } catch (PlanoSoPermiteCriarPlaylistsPrivadasException e) {
@@ -57,7 +57,7 @@ public class ControllerUser extends ObservableM implements ObserverM{
     }
     
 
-    public void processarAdicionarPlaylist(String nomePlaylist) {
+    public void processarAdicionarPlaylist(String nomePlaylist) throws ErroGuardarFicheiroException{
         try {
             gestor.adicionarPlaylistDoSistemaAoUtilizador(nomePlaylist);
         } catch (PlaylistNaoExisteException e) {

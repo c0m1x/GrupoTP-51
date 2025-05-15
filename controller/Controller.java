@@ -61,7 +61,7 @@ public class Controller extends ObservableM implements ObserverM {
     }
     
 
-    public void processarCriacaoUtilizador(List<String> dadosInput) {
+    public void processarCriacaoUtilizador(List<String> dadosInput) throws ErroGuardarFicheiroException {
         String nome = dadosInput.get(0);
         String email = dadosInput.get(1);
         String morada = dadosInput.get(2);
