@@ -13,7 +13,6 @@ public class Controller extends ObservableM implements ObserverM {
     private SpotifUMFacade gestor;
     private ControllerAdmin adminController;
     private ControllerUser userController;
-    private static boolean viewIniciada = false;
 
     public Controller(SpotifUMFacade modelo) {
         this.gestor = modelo;
@@ -23,6 +22,7 @@ public class Controller extends ObservableM implements ObserverM {
     }
 
     public void iniciarViewAdmin() {
+        boolean viewIniciada = false;
         if(!viewIniciada){
             AdminView view = new AdminView(adminController);
             view.correrMenu();
@@ -31,6 +31,7 @@ public class Controller extends ObservableM implements ObserverM {
     }
 
     public void iniciarViewUser() {
+        boolean viewIniciada = false;
         if(!viewIniciada){
             UserView view = new UserView(userController);
             view.correrMenu();

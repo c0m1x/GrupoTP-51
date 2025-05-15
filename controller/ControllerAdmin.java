@@ -8,7 +8,6 @@ import exceptions.*;
 
 public class ControllerAdmin extends ObservableM implements ObserverM{
     private SpotifUMFacade gestor;
-    private static boolean viewIniciada = false;
 
     public ControllerAdmin(SpotifUMFacade gestor) {
         this.gestor = gestor;
@@ -23,6 +22,7 @@ public class ControllerAdmin extends ObservableM implements ObserverM{
     }
 
     public void iniciarViewStats() {
+        boolean viewIniciada = false;
         if(!viewIniciada){
             StatsView view = new StatsView(new ControllerStats(gestor));
             view.correrMenu();
