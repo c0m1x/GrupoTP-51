@@ -1,8 +1,7 @@
 package controller;
 
-import java.util.*;
-
 import exceptions.*;
+import java.util.*;
 import model.Musica;
 import model.SpotifUMFacade;
 import observer.*;
@@ -75,6 +74,15 @@ public class ControllerUser extends ObservableM implements ObserverM{
             notificarObservers("MSG:❌ Erro ao reproduzir: " + e.getMessage());
         }
     }
+
+    public boolean musicaEstaNosFavoritos(Musica musica) {
+        return gestor.musicaEstaNosFavoritos(musica);
+    }
+    
+    public void alternarFavorito(Musica musica) {
+        gestor.adicionarOuRemoverFavorito(musica);
+    }
+    
 
     public Musica getMusicaAtual() {
         return gestor.getMusicaAtual();

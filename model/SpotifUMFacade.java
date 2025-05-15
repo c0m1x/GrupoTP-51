@@ -1,9 +1,9 @@
 package model;
-import observer.*;
 import Data.DadosData;
+import exceptions.*;
 import java.io.Serializable;
 import java.util.*;
-import exceptions.*;
+import observer.*;
 
 public class SpotifUMFacade extends ObservableM implements Serializable {
     private Playable conteudoEmReproducao;
@@ -298,16 +298,26 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
             System.out.println("❌ Utilizador não encontrado.");
             return;
         }
+    
         List<Playlist> priv = UtilizadorAtual.getPlaylistsPrivadas();
-        if (priv.isEmpty()) {
-            System.out.println("ℹ️ O utilizador não tem playlists privadas.");
-            return;
-        }
+        boolean temPrivadas = !priv.isEmpty();
+    
         System.out.println("\n📋 Playlists privadas de " + UtilizadorAtual.getNome() + ":");
         for (Playlist p : priv) {
             System.out.println("- " + p.getNome() + " (" + p.getMusicas().size() + " músicas)");
         }
+    
+        // Adicionar favoritos manualmente à listagem
+        PlaylistFavoritos fav = UtilizadorAtual.getFavoritos();
+        if (fav != null) {
+            System.out.println("- Favoritos (" + fav.getMusicas().size() + " músicas)");
+        }
+    
+        if (!temPrivadas && fav.getMusicas().isEmpty()) {
+            System.out.println("ℹ️ O utilizador não tem playlists privadas.");
+        }
     }
+    
 
     public void adicionarPlaylistDoSistemaAoUtilizador(String nomePlaylist) throws PlaylistNaoExisteException,
     PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUser{
@@ -326,21 +336,25 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     }
 
     public Playlist procurarPlaylist(String nome) {
-
         if (playlists.containsKey(nome)) {
             return playlists.get(nome);
         }
     
         if (UtilizadorAtual != null) {
+            if ("Favoritos".equalsIgnoreCase(nome)) {
+                return UtilizadorAtual.getFavoritos(); // Adiciona essa verificação
+            }
+    
             for (Playlist p : UtilizadorAtual.getPlaylistsPrivadas()) {
                 if (p.getNome().equalsIgnoreCase(nome)) {
                     return p;
                 }
             }
         }
-        
+    
         return null;
     }
+    
     
     public Musica procurarMusicaEmTodosAlbuns(String nomeMusica) {
         for (Album album : albuns.values()) {
@@ -352,6 +366,35 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         }
         return null;
     }
+
+
+    
+    public boolean musicaEstaNosFavoritos(Musica musica) {
+        if (UtilizadorAtual == null || musica == null) return false;
+        PlaylistFavoritos favoritos = UtilizadorAtual.getFavoritos();
+        return favoritos.getMusicas().contains(musica);
+    }
+
+public void adicionarOuRemoverFavorito(Musica musica) {
+    if (UtilizadorAtual == null || musica == null) return;
+
+    PlaylistFavoritos favoritos = UtilizadorAtual.getFavoritos();
+
+    if (favoritos.getMusicas().contains(musica)) {
+        favoritos.removerMusica(musica);
+        notificarObservers("USER:Musica removida dos favoritos.");
+    } else {
+        favoritos.adicionarMusica(musica);
+        notificarObservers("USER:Musica adicionada aos favoritos.");
+    }
+
+    // ⚠️ Atualiza os favoritos do utilizador após alteração
+    UtilizadorAtual.setFavoritos(favoritos);
+
+    guardarUtilizadores();
+}
+
+        
 
     public Musica getMusicaAtual() {
         return conteudoEmReproducao != null ? conteudoEmReproducao.getMusicaAtual() : null;
