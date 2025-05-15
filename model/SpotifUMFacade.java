@@ -17,19 +17,31 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     private static final String FICHEIRO_PLAYLISTS = "playlists.bin";
 
     public SpotifUMFacade() {
-        Optional<Map<String, Utilizador>> dadosUtilizadores = DadosData.carregarDeFicheiroBinario(FICHEIRO_UTILIZADORES);
-        Optional<Map<String, Album>> dadosAlbuns = DadosData.carregarDeFicheiroBinario(FICHEIRO_ALBUNS);
-        Optional<Map<String, Playlist>> dadosPlaylists = DadosData.carregarDeFicheiroBinario(FICHEIRO_PLAYLISTS);
-
-        if (dadosUtilizadores.isPresent()) {
-            this.utilizadores = dadosUtilizadores.get();
-        } else {
+        try {
+            this.utilizadores = DadosData.carregarDeFicheiroBinario(FICHEIRO_UTILIZADORES);
+            this.notificarObservers("MAIN:Utilizadores carregados com sucesso");
+            System.out.println("User carregados");
+        } catch (ErroCarregarFicheiroException e) {
             this.utilizadores = new HashMap<>();
         }
-        this.albuns = dadosAlbuns.orElse(new HashMap<>());
-        this.playlists = dadosPlaylists.orElse(new HashMap<>());
+    
+        try {
+            this.albuns = DadosData.carregarDeFicheiroBinario(FICHEIRO_ALBUNS);
+            this.notificarObservers("MAIN:Albuns carregados com sucesso");
+            System.out.println("Albuns carregados");
+        } catch (ErroCarregarFicheiroException e) {
+            this.albuns = new HashMap<>();
+        }
+    
+        try {
+            this.playlists = DadosData.carregarDeFicheiroBinario(FICHEIRO_PLAYLISTS);
+            this.notificarObservers("MAIN:Playlists carregadas com sucesso");
+            System.out.println("Playlists carregados");
+        } catch (ErroCarregarFicheiroException e) {
+            this.playlists = new HashMap<>();
+        }
+    
         this.UtilizadorAtual = null;
-
     }
 
     // Sessão
@@ -63,9 +75,10 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     }
 
     // Utilizadores
-    public void guardarUtilizadores() {
+    public void guardarUtilizadores() throws ErroGuardarFicheiroException {
         DadosData.guardarEmFicheiroBinario(FICHEIRO_UTILIZADORES, this.utilizadores);
     }
+    
 
     public Map<String, Utilizador> getUtilizadorMap() {
         Map<String, Utilizador> res = new HashMap<>();
@@ -79,7 +92,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         return utilizadores.containsKey(email);
     }
 
-    public void criarUtilizador(String nome, String email, String morada, PlanoSubscricao plano) throws UtilizadorExisteException {
+    public void criarUtilizador(String nome, String email, String morada, PlanoSubscricao plano) throws UtilizadorExisteException, ErroGuardarFicheiroException{
         if (existeUtilizador(email)) {
             throw new UtilizadorExisteException("Já existe um utilizador com esse email.");
         }
@@ -128,11 +141,11 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     
 
     // Álbuns
-    public void guardarAlbuns() {
+    public void guardarAlbuns() throws ErroGuardarFicheiroException{
         DadosData.guardarEmFicheiroBinario(FICHEIRO_ALBUNS, this.albuns);
     }
 
-    public void criarAlbum(String nome, String artista, List<List<String>> dadosMusicas) throws AlbumExisteException {
+    public void criarAlbum(String nome, String artista, List<List<String>> dadosMusicas) throws AlbumExisteException ,ErroGuardarFicheiroException{
         if (albuns.containsKey(nome)) {
             throw new AlbumExisteException("Já existe um álbum com esse nome.");
         }
@@ -160,12 +173,12 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
 
     public void listarAlbuns() {
         if (albuns.isEmpty()) {
-            notificarObservers("ℹ️ Nenhum álbum criado.");
+            notificarObservers("Nenhum álbum criado.");
             return;
         }
     
         StringBuilder sb = new StringBuilder();
-        sb.append("ADMIN:\n📋 Lista de álbuns registados:\n");
+        sb.append("ADMIN:\nLista de álbuns registados:\n");
     
         for (Album a : albuns.values()) {
             sb.append("- Álbum: ").append(a.getNome())
@@ -212,13 +225,13 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     }
 
     // Playlists
-    public void guardarPlaylists() {
+    public void guardarPlaylists() throws ErroGuardarFicheiroException{
             DadosData.guardarEmFicheiroBinario(FICHEIRO_PLAYLISTS, playlists);
         }
 
     public void criarPlaylist(String nome, List<String> dadosMusicas, boolean publica)
             throws PlanoSoPermiteCriarPlaylistsPrivadasException,
-                   AlbumNaoExisteException, MusicaNaoExisteException {
+                   AlbumNaoExisteException, MusicaNaoExisteException , ErroGuardarFicheiroException{
 
         List<Musica> musicas = new ArrayList<>();
 
@@ -252,7 +265,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     
 
     public void criarPlaylistPublicaAdmin(String nome, List<List<String>> musicasRef)
-        throws PlaylistErroException, AlbumNaoExisteException, MusicaNaoExisteException {
+        throws PlaylistErroException, AlbumNaoExisteException, MusicaNaoExisteException,ErroGuardarFicheiroException {
 
         List<Musica> musicas = new ArrayList<>();
 
@@ -320,7 +333,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     
 
     public void adicionarPlaylistDoSistemaAoUtilizador(String nomePlaylist) throws PlaylistNaoExisteException,
-    PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUser{
+    PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUser,ErroGuardarFicheiroException{
         
         Playlist p = playlists.get(nomePlaylist);
         

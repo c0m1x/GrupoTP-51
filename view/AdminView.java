@@ -2,6 +2,7 @@ package view;
 
 import java.util.*;
 import controller.ControllerAdmin;
+import exceptions.ErroGuardarFicheiroException;
 import observer.*;
 
 
@@ -28,8 +29,21 @@ public class AdminView implements ObserverM {
     public void update(ObservableM source, Object dados) {
         if (dados instanceof String msg) {
             switch (msg) {
-                case "PEDIR_DADOS_ALBUM" -> processarCriacaoAlbum();
-                case "PEDIR_DADOS_PLAYLIST" -> processarCriacaoPlaylist();
+                case "PEDIR_DADOS_ALBUM" -> {
+                    try {
+                        processarCriacaoAlbum();
+                    } catch (ErroGuardarFicheiroException e) {
+                        System.out.println("Erro ao guardar o álbum");
+                    }
+                }
+                case "PEDIR_DADOS_PLAYLIST" -> {
+                    try {
+                        processarCriacaoPlaylist();
+                    } catch (ErroGuardarFicheiroException e) {
+                        System.out.println("Erro ao guardar a playlist");
+                    }
+                }
+                
                 case "LISTAR_UTILIZADORES" -> controlador.listarUtilizadores();
                 case "LISTAR_ALBUNS" -> controlador.listarAlbuns();
                 case "LISTAR_PLAYLISTS" -> controlador.listarPlaylists();
@@ -149,7 +163,7 @@ public class AdminView implements ObserverM {
     }
 
     // ---------- MENUS SECUNDÁRIOS ----------
-    private void processarCriacaoAlbum() {
+    private void processarCriacaoAlbum() throws ErroGuardarFicheiroException{
         List<String> dadosAlbum = mostrarAdicionarAlbum();
         String nome = dadosAlbum.get(0);
         String artista = dadosAlbum.get(1);
@@ -173,7 +187,7 @@ public class AdminView implements ObserverM {
         controlador.processarCriarAlbum(nome, artista, dadosMusicas);
     }
 
-    private void processarCriacaoPlaylist() {
+    private void processarCriacaoPlaylist() throws ErroGuardarFicheiroException{
         List<String> dadosPlaylist = mostrarCriarPlaylistAdmin();
         String nome = dadosPlaylist.get(0);
     
