@@ -16,7 +16,7 @@ public class ControllerUser extends ObservableM implements ObserverM{
     @Override
     public void update(ObservableM source, Object dados) {
         if (dados instanceof String msg && msg.startsWith("USER:")) {
-            this.notificarObservers(msg.substring(5)); // remove "USER:"
+            this.notificarObservers(msg.substring(5)); 
         }
     }
 
@@ -61,7 +61,7 @@ public class ControllerUser extends ObservableM implements ObserverM{
             gestor.adicionarPlaylistDoSistemaAoUtilizador(nomePlaylist);
         } catch (PlaylistNaoExisteException e) {
             notificarObservers("Playlist não existe no sistema");
-        }catch (PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUser e){
+        }catch (PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException e){
             notificarObservers("Apenas utilizadores premium podem adicionar playlists do sistema.");
         }
     }
@@ -71,7 +71,7 @@ public class ControllerUser extends ObservableM implements ObserverM{
             gestor.iniciarReproducao(tipo, id, modo);
             notificarObservers("REPRODUCAO_INICIADA:" + tipo + ":" + id + ":" + modo);
         } catch (Exception e) {
-            notificarObservers("MSG:❌ Erro ao reproduzir: " + e.getMessage());
+            notificarObservers("Erro ao reproduzir: " + e.getMessage());
         }
     }
 
@@ -79,7 +79,7 @@ public class ControllerUser extends ObservableM implements ObserverM{
         return gestor.musicaEstaNosFavoritos(musica);
     }
     
-    public void alternarFavorito(Musica musica) {
+    public void alternarFavorito(Musica musica) throws ErroGuardarFicheiroException{
         gestor.adicionarOuRemoverFavorito(musica);
     }
     

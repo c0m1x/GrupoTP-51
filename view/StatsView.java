@@ -22,21 +22,23 @@ public class StatsView implements ObserverM{
     }
 
     @Override
-    public void update(ObservableM source, Object dados) {
-        if (dados instanceof String msg) {
-            switch (msg) {
-                case "VOLTAR_MENU_ADMIN" -> System.out.println("A voltar ao menu de administrador...");
-                case "MUSICA_MAIS_OUVIDA" -> controlador.mostrarMusicaMaisOuvida();
-                case "ARTISTA_MAIS_OUVIDO" -> controlador.mostrarArtistaMaisOuvido();
-                case "UTILIZADOR_MAIS_PONTOS" -> controlador.mostrarUtilizadorMaisPontos();
-                case "PLAYLISTS_PUBLICAS" -> controlador.mostrarPlaylistsPublicas();
-                case "OPCAO_INVALIDA_STATS" -> System.out.println("Opção inválida. Tente novamente.");
-                default -> {
-                        System.out.println("Mensagem desconhecida (stats): " + msg);
-                    }
-                }
-            }
+public void update(ObservableM source, Object dados) {
+    if (dados instanceof String msg) {
+        switch (msg) {
+            case "VOLTAR_MENU_ADMIN" -> System.out.println("A voltar ao menu de administrador...");
+            case "MUSICA_MAIS_OUVIDA" -> controlador.mostrarMusicaMaisOuvida();
+            case "ARTISTA_MAIS_OUVIDO" -> controlador.mostrarArtistaMaisOuvido();
+            //case "UTILIZADOR_MAIS_MUSICAS_OUVIDAS" -> controlador.mostrarUtilizadorMaisMusicasOuvidas();
+            case "UTILIZADOR_MAIS_PONTOS" -> controlador.mostrarUtilizadorMaisPontos();
+            //case "GENERO_MAIS_REPRODUZIDO" -> controlador.mostrarGeneroMaisReproduzido();
+            case "PLAYLISTS_PUBLICAS" -> controlador.mostrarPlaylistsPublicas();
+            case "UTILIZADOR_PLAYLISTS" -> controlador.mostrarUtilizadorMaisPlaylists();
+            case "OPCAO_INVALIDA_STATS" -> System.out.println("Opção inválida. Tente novamente.");
+            default -> System.out.println(msg); 
         }
+    }
+}
+
 
     public static String mostrarMenuEstatisticas() {
         System.out.println("\n📈 Estatísticas:");

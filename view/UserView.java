@@ -36,7 +36,14 @@ public class UserView implements ObserverM {
                     System.out.println("Erro ao guardar a playlist");
                 }
             }
-            case "PEDIR_DADOS_REPRODUZIR" -> menuReproducao();
+            case "PEDIR_DADOS_REPRODUZIR" ->{
+                try{
+                    menuReproducao();
+                }
+                catch (ErroGuardarFicheiroException e){
+                    System.out.println(msg);
+                }
+            } 
             case "PEDIR_DADOS_ADICIONAR_PLAYLIST" -> {
                 try {
                     menuAdicionarPlaylistSistema();
@@ -90,7 +97,7 @@ public class UserView implements ObserverM {
         controlador.processarCriarPlaylist(nome, publica, dadosMusicas);
     }
 
-    private void menuReproducao() {
+    private void menuReproducao() throws ErroGuardarFicheiroException{
         List<String> dados = mostrarReproduzirConteudo();
         String tipo = dados.get(0);
         String id = dados.get(1);

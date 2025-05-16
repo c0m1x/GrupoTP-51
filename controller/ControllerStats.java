@@ -23,17 +23,20 @@ public class ControllerStats extends ObservableM implements ObserverM{
         switch (escolha) {
             case "1" -> notificarObservers("MUSICA_MAIS_OUVIDA");
             case "2" -> notificarObservers("ARTISTA_MAIS_OUVIDO");
-            case "3" -> notificarObservers("UTILIZADOR_MAIS_PONTOS");
+            case "3" -> notificarObservers("UTILIZADOR_MAIS_MUSICAS_OUVIDAS"); 
+            case "4" -> notificarObservers("UTILIZADOR_MAIS_PONTOS");
+            case "5" -> notificarObservers("GENERO_MAIS_REPRODUZIDO");
             case "6" -> notificarObservers("PLAYLISTS_PUBLICAS");
-            case "5" -> notificarObservers("LISTAR_PLAYLISTS");
+            case "7" -> notificarObservers("UTILIZADOR_PLAYLISTS");
             case "0" -> {
-                notificarObservers("SAIR_ADMIN");
+                notificarObservers("VOLTAR_MENU_ADMIN"); 
                 return true;
             }
-            default -> notificarObservers("OPCAO_INVALIDA_ADMIN");
+            default -> notificarObservers("OPCAO_INVALIDA_STATS"); 
         }
         return false;
     }
+    
 
     public void mostrarMusicaMaisOuvida() {
         String nome = gestor.musicaMaisReproduzida();
@@ -69,5 +72,26 @@ public class ControllerStats extends ObservableM implements ObserverM{
         String numero = String.valueOf(gestor.numeroDePlaylists());
         notificarObservers(numero); 
     }
+
+    public void mostrarUtilizadorMaisPlaylists(){
+        String nome = gestor.utilizadorMaisPlaylists();
+        
+        if (nome != null) {
+            notificarObservers(nome);
+        } else {
+            notificarObservers("Não existem utilizadores");
+        }
+    }
+
+    //public void mostrarGeneroMaisReproduzido(){
+    //    String nome = gestor.generoMusicaMaisOuvido();
+//
+    //    if (nome != null) {
+    //        notificarObservers(nome);
+    //    } else {
+    //        notificarObservers("Não existem musicas");
+    //    }
+//
+    //}
     
 }

@@ -333,14 +333,14 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     
 
     public void adicionarPlaylistDoSistemaAoUtilizador(String nomePlaylist) throws PlaylistNaoExisteException,
-    PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUser,ErroGuardarFicheiroException{
+    PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException,ErroGuardarFicheiroException{
         
         Playlist p = playlists.get(nomePlaylist);
         
         if (p == null) throw new PlaylistNaoExisteException ("Playlist não encontrada.");
         
         if (!(UtilizadorAtual.getPlano() instanceof PremiumBase || UtilizadorAtual.getPlano() instanceof PremiumTop))
-            throw new PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUser
+            throw new PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException
             ("Apenas utilizadores premium podem adicionar playlists do sistema.");
         
         UtilizadorAtual.adicionarPlaylist(p);
@@ -388,24 +388,24 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         return favoritos.getMusicas().contains(musica);
     }
 
-public void adicionarOuRemoverFavorito(Musica musica) throws ErroGuardarFicheiroException{
-    if (UtilizadorAtual == null || musica == null) return;
+    public void adicionarOuRemoverFavorito(Musica musica) throws ErroGuardarFicheiroException{
+        if (UtilizadorAtual == null || musica == null) return;
 
-    PlaylistFavoritos favoritos = UtilizadorAtual.getFavoritos();
+        PlaylistFavoritos favoritos = UtilizadorAtual.getFavoritos();
 
-    if (favoritos.getMusicas().contains(musica)) {
-        favoritos.removerMusica(musica);
-        notificarObservers("USER:Musica removida dos favoritos.");
-    } else {
-        favoritos.adicionarMusica(musica);
-        notificarObservers("USER:Musica adicionada aos favoritos.");
+        if (favoritos.getMusicas().contains(musica)) {
+            favoritos.removerMusica(musica);
+            notificarObservers("USER:Musica removida dos favoritos.");
+        } else {
+            favoritos.adicionarMusica(musica);
+            notificarObservers("USER:Musica adicionada aos favoritos.");
+        }
+
+        // Atualiza os favoritos do utilizador após alteração
+        UtilizadorAtual.setFavoritos(favoritos);
+
+        guardarUtilizadores();
     }
-
-    // ⚠️ Atualiza os favoritos do utilizador após alteração
-    UtilizadorAtual.setFavoritos(favoritos);
-
-    guardarUtilizadores();
-}
 
         
 
@@ -507,10 +507,29 @@ public void adicionarOuRemoverFavorito(Musica musica) throws ErroGuardarFicheiro
         return (maisPontos != null) ? maisPontos.getNome() + " (" + maisPontos.getEmail() + ")" : null;
     }
 
+
     //6
     public int numeroDePlaylists() {
         return playlists.size();
     }
+
+    //7
+    public String utilizadorMaisPlaylists() {
+        Utilizador maisPlaylists = null;
+        int max = -1;
+    
+        for (Utilizador u : utilizadores.values()) {
+            int totalPlaylists = u.getPlaylistsPrivadas().size();
+            if (totalPlaylists > max) {
+                max = totalPlaylists;
+                maisPlaylists = u;
+            }
+        }
+    
+        return (maisPlaylists != null) ? maisPlaylists.getNome() : "Nenhum utilizador encontrado.";
+    }
+    
+    
 }
 
 
