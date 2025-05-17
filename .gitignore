@@ -1,0 +1,24 @@
+# Arquivos compilados
+*.class
+
+# Diretório target do Maven
+target/
+*/target/
+
+# Arquivos de IDEs
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+*.iws
+
+# Logs
+*.log
+
+# Arquivos de pacote
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
