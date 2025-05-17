@@ -20,8 +20,21 @@
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <version>5.10.0</version>
-            <scope>test</scope>
+            <scope>test</scope>        
         </dependency>
+
+        <dependency>
+            <groupId>net.sourceforge.plantuml</groupId>
+            <artifactId>plantuml</artifactId>
+            <version>1.2023.10</version>
+        </dependency>
+
+        <dependency>
+         <groupId>com.github.javaparser</groupId>
+         <artifactId>javaparser-core</artifactId>
+         <version>3.25.5</version>
+        </dependency>
+        
     </dependencies>
 
     <build>
