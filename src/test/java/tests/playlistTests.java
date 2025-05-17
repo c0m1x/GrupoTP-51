@@ -4,8 +4,6 @@ import model.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.*;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 public class playlistTests {
@@ -18,40 +16,39 @@ public class playlistTests {
     @BeforeEach
     public void setUp() {
         playlist = new Playlist("Favoritas");
+
         musica1 = new Musica(
             "Música A", "Artista X", "Editora1",
             "Letra da música A", "C D E", "Pop",
-            200.0, false, "https://videoA.com"
+            200.0
         );
-    
+
         musica2 = new Musica(
             "Música B", "Artista Y", "Editora2",
             "Letra da música B", "E F G", "Rock",
-            180.0, true, "https://videoB.com"
+            180.0
         );
-    
+
         playlist.adicionarMusica(musica1);
         playlist.adicionarMusica(musica2);
-    
-        // CORREÇÃO AQUI: atribuir à variável de instância
+
         utilizador = new Utilizador(
             "João", 
             "joao123@gmail.com", 
             "Rua das Flores, nº 317", 
             new PremiumTop()
         );
-    
+
         utilizador.setPlano(new PremiumTop());
         utilizador.adicionarPlaylist(playlist);
     }
-    
-    
+
     @Test
     public void testAdicionarMusica() {
         assertEquals(2, playlist.getMusicas().size());
         Musica musica3 = new Musica("Música C", "Artista Z", "Editora3",
             "Letra da música C", "A B C", "Jazz",
-            220.0, false, "https://videoC.com");
+            220.0);
         playlist.adicionarMusica(musica3);
         assertEquals(3, playlist.getMusicas().size());
     }
@@ -88,7 +85,7 @@ public class playlistTests {
     @Test
     public void testRetroceder() {
         playlist.reproduzirNormal(utilizador);
-        playlist.avancar(utilizador); // Avança para indice 1
+        playlist.avancar(utilizador); // Avança para índice 1
         playlist.retroceder(utilizador);
         assertEquals(musica1, playlist.getMusicaAtual());
     }
@@ -106,10 +103,10 @@ public class playlistTests {
         Playlist p2 = new Playlist("Favoritas");
         p2.adicionarMusica(new Musica("Música A", "Artista X", "Editora1",
             "Letra da música A", "C D E", "Pop",
-            200.0, false, "https://videoA.com"));
+            200.0));
         p2.adicionarMusica(new Musica("Música B", "Artista Y", "Editora2",
             "Letra da música B", "E F G", "Rock",
-            180.0, true, "https://videoB.com"));
+            180.0));
         assertEquals(playlist, p2);
     }
 
