@@ -12,7 +12,7 @@ public class musicTests {
 
     @BeforeEach
     public void setUp() {
-        musica = new Musica("Nome", "Artista", "Editora", "Letra", "C D E", "Pop", 3.5, true, "http://video.com");
+        musica = new Musica("Nome", "Artista", "Editora", "Letra", "C D E", "Pop", 3.5);
     }
 
     @Test
@@ -26,8 +26,6 @@ public class musicTests {
         assertEquals("", m.getGenero());
         assertEquals(0.0, m.getDuracao());
         assertEquals(0, m.getContador());
-        assertFalse(m.isExplicita());
-        assertEquals("", m.getVideoUrl());
     }
 
     @Test
@@ -40,8 +38,6 @@ public class musicTests {
         assertEquals("Pop", musica.getGenero());
         assertEquals(3.5, musica.getDuracao());
         assertEquals(0, musica.getContador());
-        assertTrue(musica.isExplicita());
-        assertEquals("http://video.com", musica.getVideoUrl());
     }
 
     @Test
@@ -52,19 +48,10 @@ public class musicTests {
     }
 
     @Test
-    public void testIsMultimedia() {
-        assertTrue(musica.isMultimedia());
-        musica.setVideoUrl("");
-        assertFalse(musica.isMultimedia());
-        musica.setVideoUrl(null);
-        assertFalse(musica.isMultimedia());
-    }
-
-    @Test
     public void testEquals() {
-        Musica igual = new Musica("Nome", "Artista", "Editora", "Letra", "C D E", "Pop", 3.5, true, "http://video.com");
-        Musica diferente = new Musica("Outro", "Outro", "Outro", "Outra", "Notas", "Rock", 4.0, false, "");
-        assertEquals(musica, igual);
+        Musica igual = new Musica("Nome", "Artista", "OutraEditora", "OutraLetra", "X Y Z", "OutroGenero", 10.0);
+        Musica diferente = new Musica("Outro", "Outro", "Editora", "Letra", "Notas", "Rock", 4.0);
+        assertEquals(musica, igual); // porque equals só compara nome e artista
         assertNotEquals(musica, diferente);
         assertNotEquals(musica, null);
         assertNotEquals(musica, new Object());
@@ -87,8 +74,6 @@ public class musicTests {
         musica.setGenero("Rock");
         musica.setDuracao(5.0);
         musica.setContador(10);
-        musica.setExplicita(false);
-        musica.setVideoUrl("novo.url");
 
         assertEquals("Nova", musica.getNome());
         assertEquals("Novo Artista", musica.getArtista());
@@ -98,8 +83,6 @@ public class musicTests {
         assertEquals("Rock", musica.getGenero());
         assertEquals(5.0, musica.getDuracao());
         assertEquals(10, musica.getContador());
-        assertFalse(musica.isExplicita());
-        assertEquals("novo.url", musica.getVideoUrl());
     }
 
     @Test

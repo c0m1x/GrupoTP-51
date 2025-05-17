@@ -1,10 +1,9 @@
 package tests;
 
 import model.*;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.*;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -12,11 +11,11 @@ public class albumTests {
 
     @Test
     public void testCriarMusicasEUtilizadores() {
-        Musica m1 = new Musica("001", "Shape of You", "Ed Sheeran", "Divide",
-                "Pop", "Letra da música", 3.5, false, "2017");
+        Musica m1 = new Musica("Shape of You", "Ed Sheeran", "Divide",
+                "Letra da música", "C D E", "Pop", 3.5);
 
-        Musica m2 = new Musica("002", "Blinding Lights", "The Weeknd", "After Hours",
-                "Synthwave", "Letra da música", 3.2, false, "2020");
+        Musica m2 = new Musica("Blinding Lights", "The Weeknd", "After Hours",
+                "Letra da música", "E F G", "Synthwave", 3.2);
 
         Utilizador u1 = new Utilizador("Alice", "alice@example.com", "Rua A", new Free());
         Utilizador u2 = new Utilizador("Bob", "bob@example.com", "Rua B", new PremiumBase());
@@ -30,15 +29,15 @@ public class albumTests {
     @Test
     public void testAdicionarPlaylistPrivada() {
         Utilizador u = new Utilizador("Carlos", "carlos@example.com", "Rua X", new PremiumBase());
-    
+
         Playlist p = new Playlist("Minhas Favoritas");
-        // Fix the parameter order to match the Musica constructor
+
         Musica m = new Musica("Happier Than Ever", "Billie Eilish", "Happier Than Ever",
-                "Letra", "Notas musicais", "Alternative", 4.5, false, "2021");
+                "Letra", "Notas musicais", "Alternative", 4.5);
         p.adicionarMusica(m);
-    
+
         u.adicionarPlaylist(p);
-    
+
         List<Playlist> playlists = u.getPlaylistsPrivadas();
         assertEquals(1, playlists.size());
         assertEquals("Minhas Favoritas", playlists.get(0).getNome());
@@ -61,8 +60,8 @@ public class albumTests {
 
     @Test
     public void testDuracaoMusicaValida() {
-        Musica m = new Musica("004", "Thunder", "Imagine Dragons", "Evolve",
-                "Rock", "Letra", 3.1, false, "2017");
+        Musica m = new Musica("Thunder", "Imagine Dragons", "Evolve",
+                "Letra", "A B C", "Rock", 3.1);
 
         assertTrue(m.getDuracao() > 0);
     }
