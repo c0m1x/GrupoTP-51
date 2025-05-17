@@ -49,7 +49,7 @@ public class AdminView implements ObserverM {
                 case "LISTAR_PLAYLISTS" -> controlador.listarPlaylists();
                 case "MENU_ESTATISTICAS" -> controlador.iniciarViewStats();
                 case "SAIR_ADMIN" -> System.out.println("🔙 A voltar ao menu principal...");
-                case "OPCAO_INVALIDA_ADMIN" -> mostrarOpcaoInvalida();
+                case "OPCAO_INVALIDA_ADMIN" -> System.out.println("Opção inválida. Tente novamente.");
     
                 case "PLAYLIST_ERRO" -> System.out.println("Erro ao criar playlist");
                 case "Playlist criada com sucesso" -> System.out.println("Playlist criada com sucesso!");
@@ -64,12 +64,12 @@ public class AdminView implements ObserverM {
                         content = msg.substring(msg.indexOf(":") + 1); // tira o prefixo
                     }
                 
-                    if (content.startsWith("\n📋 Lista de utilizadores") ||
-                        content.startsWith("\n📀 Lista de álbuns") ||
-                        content.startsWith("\n🎶 Lista de playlists") ||
-                        content.startsWith("ℹ️ Nenhum Utilizador") ||
-                        content.startsWith("ℹ️ Nenhum Álbum") ||
-                        content.startsWith("ℹ️ Nenhuma Playlist")) {
+                    if (content.startsWith("\nLista de utilizadores") ||
+                        content.startsWith("\nLista de álbuns") ||
+                        content.startsWith("\nLista de playlists") ||
+                        content.startsWith("Nenhum Utilizador") ||
+                        content.startsWith("Nenhum Álbum") ||
+                        content.startsWith("Nenhuma Playlist")) {
                 
                         System.out.println(content);
                     } else {
@@ -82,7 +82,7 @@ public class AdminView implements ObserverM {
 
     // ---------- MENUS PRINCIPAIS ----------
     public static String mostrarMenuAdministrador() {
-        System.out.println("\n🔧 Modo Administrador:");
+        System.out.println("\n Modo Administrador:");
         System.out.println("1. Adicionar álbum");
         System.out.println("2. Criar playlist");
         System.out.println("3. Listar utilizadores");
@@ -96,7 +96,7 @@ public class AdminView implements ObserverM {
 
     public static List<String> mostrarAdicionarAlbum() {
         List<String> dados = new ArrayList<>();
-        System.out.println("\n💿 Adicionar novo álbum");
+        System.out.println("\n Adicionar novo álbum");
         System.out.print("Nome do álbum: ");
         dados.add(scanner.nextLine());
         System.out.print("Artista: ");
@@ -106,7 +106,7 @@ public class AdminView implements ObserverM {
 
     public static List<String> mostrarCriarPlaylistAdmin() {
         List<String> dados = new ArrayList<>();
-        System.out.println("\n📻 Criar nova playlist");
+        System.out.println("\n Criar nova playlist");
         System.out.print("Nome da playlist: ");
         dados.add(scanner.nextLine());
 
@@ -117,7 +117,7 @@ public class AdminView implements ObserverM {
             System.out.print("Nome da música a adicionar: ");
             dados.add(scanner.nextLine());
 
-            System.out.print("➕ Adicionar outra música? (s/n): ");
+            System.out.print(" Adicionar outra música? (s/n): ");
             if (!scanner.nextLine().equalsIgnoreCase("s")) {
                 adicionarMais = false;
             }
@@ -127,43 +127,61 @@ public class AdminView implements ObserverM {
 
     public static List<String> mostrarAdicionarMusica() {
         List<String> dados = new ArrayList<>();
-
-        System.out.print("🎵 Título da música: ");
+        
+        System.out.print("Título da música: ");
         dados.add(scanner.nextLine());
-
-        System.out.print("🎤 Artista: ");
+        
+        System.out.print("Artista: ");
         dados.add(scanner.nextLine());
-
-        System.out.print("🏷️ Nome da editora: ");
+        
+        System.out.print("Nome da editora: ");
         dados.add(scanner.nextLine());
-
-        System.out.print("📝 Letra: ");
+        
+        System.out.print("Letra: ");
         dados.add(scanner.nextLine());
-
-        System.out.print("🎼 Notas musicais: ");
+        
+        System.out.print("Notas musicais: ");
         dados.add(scanner.nextLine());
-
-        System.out.print("🎧 Género: ");
+        
+        System.out.print("Género: ");
         dados.add(scanner.nextLine());
-
+        
         String duracao;
         while (true) {
-            System.out.print("⏱️ Duração (em minutos, ex: 3.5): ");
+            System.out.print("⏱Duração (em minutos): ");
             duracao = scanner.nextLine();
             try {
                 Double.parseDouble(duracao);
                 break;
             } catch (NumberFormatException e) {
-                System.out.println("⚠️ Duração inválida. Insira um número (ex: 2.75).");
+                System.out.println("Duração inválida. Insira um número.");
             }
         }
         dados.add(duracao);
-
+        
+        // Adicionar verificação para conteúdo multimídia
+        System.out.print("Esta música possui vídeo? (S/N): ");
+        boolean isMultimedia = scanner.nextLine().trim().equalsIgnoreCase("S");
+        dados.add(String.valueOf(isMultimedia));
+        
+        // Adicionar verificação para conteúdo explícito
+        System.out.print("Esta música contém conteúdo explícito? (S/N): ");
+        boolean isExplicita = scanner.nextLine().trim().equalsIgnoreCase("S");
+        dados.add(String.valueOf(isExplicita));
+        
+        // Se for multimídia, solicitar URL do vídeo
+        if (isMultimedia) {
+            System.out.print("URL do vídeo: ");
+            dados.add(scanner.nextLine());
+        } else {
+            dados.add(""); // Para manter a consistência dos índices
+        }
+        
         return dados;
     }
 
     // ---------- MENUS SECUNDÁRIOS ----------
-    private void processarCriacaoAlbum() throws ErroGuardarFicheiroException{
+    private void processarCriacaoAlbum() throws ErroGuardarFicheiroException {
         List<String> dadosAlbum = mostrarAdicionarAlbum();
         String nome = dadosAlbum.get(0);
         String artista = dadosAlbum.get(1);
@@ -172,20 +190,14 @@ public class AdminView implements ObserverM {
     
         boolean adicionarMais = true;
         while (adicionarMais) {
-            List<String> dadosMusica = mostrarAdicionarMusica();
-            String explicitaStr = perguntarSeMusicaExplicita();
-            String multimediaStr = perguntarSeMusicaMultimedia();
-            String url = multimediaStr.equalsIgnoreCase("s") ? perguntarUrlMusica() : "";
-    
-            dadosMusica.add(explicitaStr); // posição 7
-            dadosMusica.add(url);          // posição 8
-    
+            List<String> dadosMusica = mostrarAdicionarMusica(); 
             dadosMusicas.add(dadosMusica);
             adicionarMais = perguntarSeAdicionaMaisMusica().equalsIgnoreCase("s");
         }
     
         controlador.processarCriarAlbum(nome, artista, dadosMusicas);
     }
+    
 
     private void processarCriacaoPlaylist() throws ErroGuardarFicheiroException{
         List<String> dadosPlaylist = mostrarCriarPlaylistAdmin();
@@ -209,28 +221,8 @@ public class AdminView implements ObserverM {
 
     // ---------- MÉTODOS AUXILIARES ----------
     
-    public static void mostrarOpcaoInvalida() {
-        System.out.println("❌ Opção inválida. Tente novamente.");
-    }
-
-
     public static String perguntarSeAdicionaMaisMusica() {
-        System.out.print("➕ Deseja adicionar outra música? (s/n): ");
+        System.out.print("Deseja adicionar outra música? (s/n): ");
         return scanner.nextLine().trim();
-    }
-
-    public static String perguntarSeMusicaExplicita() {
-        System.out.print("⚠️ A música é explícita? (s/n): ");
-        return scanner.nextLine().trim();
-    }
-
-    public static String perguntarSeMusicaMultimedia() {
-        System.out.print("A música tem vídeo associado? (s/n): ");
-        return scanner.nextLine();
-    }
-
-    public static String perguntarUrlMusica() {
-        System.out.print("Insira o URL do vídeo: ");
-        return scanner.nextLine();
     }
 }

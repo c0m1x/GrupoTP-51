@@ -13,8 +13,7 @@ public class Musica implements Serializable {
     private String genero;
     private Double duracao;
     private int contador;
-    private boolean explicita;
-    private String videoUrl; // null ou "" se não for multimédia
+
 
 
 
@@ -27,12 +26,11 @@ public class Musica implements Serializable {
         this.genero = "";
         this.duracao = 0.0;
         this.contador = 0;
-        this.explicita = false;
-        this.videoUrl = "";
+
     }
 
     public Musica(String nome, String artista, String nomeEditora, String letra, String notasMusicais,
-                  String genero, Double duracao, boolean explicita, String videoUrl) {
+                  String genero, Double duracao) {
         this.nome = nome;
         this.artista = artista;
         this.nomeEditora = nomeEditora;
@@ -41,8 +39,6 @@ public class Musica implements Serializable {
         this.genero = genero;
         this.duracao = duracao;
         this.contador = 0;
-        this.explicita = explicita;
-        this.videoUrl = videoUrl;
     }
 
     public Musica(Musica umaMusica) {
@@ -54,8 +50,6 @@ public class Musica implements Serializable {
         this.genero = umaMusica.getGenero();
         this.duracao = umaMusica.getDuracao();
         this.contador = umaMusica.getContador();
-        this.explicita = umaMusica.isExplicita();
-        this.videoUrl = umaMusica.getVideoUrl();
     }
 
     public void setNome(String nome) {
@@ -90,13 +84,6 @@ public class Musica implements Serializable {
         this.contador = contador;
     }
 
-    public void setExplicita(boolean explicita) { 
-        this.explicita = explicita; 
-    }
-
-    public void setVideoUrl(String videoUrl) { 
-        this.videoUrl = videoUrl; 
-    }
 
     public Double getDuracao() {
         return duracao;
@@ -130,21 +117,11 @@ public class Musica implements Serializable {
         return contador;
     }
 
-    public String getVideoUrl() { 
-        return videoUrl; 
-    }
 
     public Musica clone() {
         return new Musica(this);
     }
 
-    public boolean isMultimedia() {
-        return videoUrl != null && !videoUrl.isEmpty();
-    }
-
-    public boolean isExplicita() {
-        return this.explicita;
-    }
 
     public void registarReproducao(){
         this.contador++;

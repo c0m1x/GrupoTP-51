@@ -75,15 +75,6 @@ public class ControllerUser extends ObservableM implements ObserverM{
         }
     }
 
-    public boolean musicaEstaNosFavoritos(Musica musica) {
-        return gestor.musicaEstaNosFavoritos(musica);
-    }
-    
-    public void alternarFavorito(Musica musica) throws ErroGuardarFicheiroException{
-        gestor.adicionarOuRemoverFavorito(musica);
-    }
-    
-
     public Musica getMusicaAtual() {
         return gestor.getMusicaAtual();
     }
@@ -108,4 +99,33 @@ public class ControllerUser extends ObservableM implements ObserverM{
         gestor.listarPlaylistsPrivadas();
 
     }
+
+    public String getNomeMusicaAtual() {
+        return gestor.getNomeMusicaAtual();
+    }
+
+    public String getLetraMusicaAtual() {
+        return gestor.getLetraMusicaAtual();
+    }
+
+    public boolean musicaAtualEhExplicita() {
+        return gestor.musicaAtualEhExplicita();
+    }
+
+    public boolean musicaAtualEhMultimedia() {
+        return gestor.musicaAtualEhMultimedia();
+    }
+
+    public String getLinkMusicaAtual() {
+        return gestor.getLinkMusicaAtual();
+    }
+
+    public boolean musicaEstaNosFavoritos() {
+        return gestor.musicaEstaNosFavoritos();
+    }
+    
+    public void alternarFavorito() throws ErroGuardarFicheiroException{
+        gestor.adicionarOuRemoverFavorito();
+    }
+    
 }

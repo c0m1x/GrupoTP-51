@@ -2,7 +2,6 @@ package view;
 
 import controller.ControllerUser;
 import exceptions.ErroGuardarFicheiroException;
-import model.*;
 import observer.*;
 import java.util.*;
 
@@ -52,8 +51,8 @@ public class UserView implements ObserverM {
                 }
             }
             case "LISTAR_PLAYLISTS_PRIVADAS" -> controlador.listarPlaylistsPrivadas();
-            case "SAIR_USER" -> System.out.println("🔙 A voltar ao menu principal...");
-            case "OPCAO_INVALIDA_USER" -> mostrarOpcaoInvalida();
+            case "SAIR_USER" -> System.out.println(" A voltar ao menu principal...");
+            case "OPCAO_INVALIDA_USER" -> System.out.println(" Opção inválida. Tente novamente.");
             default -> System.out.println(msg); 
         }
     }
@@ -97,7 +96,7 @@ public class UserView implements ObserverM {
         controlador.processarCriarPlaylist(nome, publica, dadosMusicas);
     }
 
-    private void menuReproducao() throws ErroGuardarFicheiroException{
+    private void menuReproducao() throws ErroGuardarFicheiroException {
         List<String> dados = mostrarReproduzirConteudo();
         String tipo = dados.get(0);
         String id = dados.get(1);
@@ -114,29 +113,39 @@ public class UserView implements ObserverM {
         controlador.processarReproducao(tipo, id, modo);
     
         while (true) {
-            Musica atual = controlador.getMusicaAtual();
-            if (atual == null) {
+            String nome = controlador.getNomeMusicaAtual();
+            if (nome == null) {
                 System.out.println("Sem música atual.");
                 break;
             }
     
-
-            System.out.println("\nA tocar: " + atual.getNome());
-            System.out.println("Letra:\n" + atual.getLetra());
-
-            
-            boolean nosFavoritos = controlador.musicaEstaNosFavoritos(atual);
+            StringBuilder sufixo = new StringBuilder();
+            if (controlador.musicaAtualEhExplicita()) {
+                sufixo.append(" [E]");
+            }
+            if (controlador.musicaAtualEhMultimedia()) {
+                String link = controlador.getLinkMusicaAtual();
+                if (link != null) {
+                    sufixo.append(" [link: ").append(link).append("]");
+                }
+            }
+    
+            System.out.println("\nA tocar: " + nome + sufixo);
+            System.out.println("Letra:\n" + controlador.getLetraMusicaAtual());
+    
+            boolean nosFavoritos = controlador.musicaEstaNosFavoritos();
             System.out.println(nosFavoritos ? "F - Remover dos Favoritos" : "F - Adicionar aos Favoritos");
-
+    
             switch (perguntarAcaoReproducao().toLowerCase()) {
                 case "a" -> controlador.avancarMusica();
                 case "r" -> controlador.retrocederMusica();
-                case "f" -> controlador.alternarFavorito(atual);
+                case "f" -> controlador.alternarFavorito();
                 case "s" -> { return; }
                 default -> System.out.println("Opção inválida.");
             }
         }
     }
+    
     
     
     
@@ -193,11 +202,6 @@ public class UserView implements ObserverM {
         System.out.println("S - Sair");
         System.out.print("Escolha: ");
         return scanner.nextLine().trim();
-    }
-    
-
-    private static void mostrarOpcaoInvalida() {
-        System.out.println("❌ Opção inválida. Tente novamente.");
     }
 
 }

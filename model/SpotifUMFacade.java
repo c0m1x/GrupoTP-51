@@ -109,7 +109,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
             return;
         }
         StringBuilder sb = new StringBuilder();
-        sb.append("ADMIN:\n📋 Lista de utilizadores registados:\n");
+        sb.append("ADMIN:\n Lista de utilizadores registados:\n");
         for (Utilizador u : utilizadores.values()) {
             sb.append("- ").append(u.getNome())
           .append(" | ").append(u.getEmail())
@@ -145,28 +145,52 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         DadosData.guardarEmFicheiroBinario(FICHEIRO_ALBUNS, this.albuns);
     }
 
-    public void criarAlbum(String nome, String artista, List<List<String>> dadosMusicas) throws AlbumExisteException ,ErroGuardarFicheiroException{
+    public void criarAlbum(String nome, String artista, List<List<String>> dadosMusicas)
+            throws AlbumExisteException, ErroGuardarFicheiroException {
+    
         if (albuns.containsKey(nome)) {
             throw new AlbumExisteException("Já existe um álbum com esse nome.");
         }
-    
+
         List<Musica> musicas = new ArrayList<>();
-    
         for (List<String> dados : dadosMusicas) {
-            Musica m = new Musica(
-                dados.get(0), dados.get(1), dados.get(2),
-                dados.get(3), dados.get(4), dados.get(5),
-                Double.parseDouble(dados.get(6)),
-                dados.get(7).equalsIgnoreCase("s"),
-                dados.get(8)
-            );
-            musicas.add(m);
+            musicas.add(criarMusicaAPartirDeDados(dados));
         }
-    
+
         Album album = new Album(nome, artista, musicas);
         albuns.put(nome, album.clone());
         guardarAlbuns();
         this.notificarObservers("ADMIN: Álbum criado com sucesso");
+    }
+
+    private Musica criarMusicaAPartirDeDados(List<String> dados) {
+        String nome = dados.get(0);
+        String artista = dados.get(1);
+        String nomeEditora = dados.get(2);
+        String letra = dados.get(3);
+        String notas = dados.get(4);
+        String genero = dados.get(5);
+        double duracao = Double.parseDouble(dados.get(6));
+        boolean isMultimedia = Boolean.parseBoolean(dados.get(7));
+        boolean isExplicita = Boolean.parseBoolean(dados.get(8));
+        String videoUrl = dados.size() > 9 ? dados.get(9) : "";
+
+        if (isMultimedia) {
+            return new MusicaMultimedia(nome, artista, nomeEditora, letra, notas, genero, duracao, videoUrl);
+        }
+
+        Musica musicaBase = new Musica(nome, artista, nomeEditora, letra, notas, genero, duracao);
+
+        if (isExplicita) {
+            return new Musica(nome, artista, nomeEditora, letra, notas, genero, duracao) {
+                @Override
+                public String toString() {
+                    return super.toString() + "AVISO: Esta música contém conteúdo explícito\n";
+                }
+            };
+        }
+
+        return musicaBase;
     }
     
     
@@ -382,17 +406,20 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
 
 
     
-    public boolean musicaEstaNosFavoritos(Musica musica) {
+    public boolean musicaEstaNosFavoritos() {
+        Musica musica = getMusicaAtual();
         if (UtilizadorAtual == null || musica == null) return false;
+    
         PlaylistFavoritos favoritos = UtilizadorAtual.getFavoritos();
         return favoritos.getMusicas().contains(musica);
     }
-
-    public void adicionarOuRemoverFavorito(Musica musica) throws ErroGuardarFicheiroException{
+    
+    public void adicionarOuRemoverFavorito() throws ErroGuardarFicheiroException {
+        Musica musica = getMusicaAtual();
         if (UtilizadorAtual == null || musica == null) return;
-
+    
         PlaylistFavoritos favoritos = UtilizadorAtual.getFavoritos();
-
+    
         if (favoritos.getMusicas().contains(musica)) {
             favoritos.removerMusica(musica);
             notificarObservers("USER:Musica removida dos favoritos.");
@@ -400,12 +427,11 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
             favoritos.adicionarMusica(musica);
             notificarObservers("USER:Musica adicionada aos favoritos.");
         }
-
-        // Atualiza os favoritos do utilizador após alteração
+    
         UtilizadorAtual.setFavoritos(favoritos);
-
         guardarUtilizadores();
     }
+    
 
         
 
@@ -454,6 +480,38 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         // Guarda o conteúdo em reprodução no estado do utilizador ou da fachada
         this.conteudoEmReproducao = conteudo;
     }
+
+    public boolean musicaAtualEhExplicita() {
+        Musica m = getMusicaAtual();
+        return m instanceof MusicaExplicita;
+    }
+    
+    
+    public boolean musicaAtualEhMultimedia() {
+        Musica m = getMusicaAtual();
+        return m instanceof MusicaMultimedia;
+    }
+    
+    public String getLinkMusicaAtual() {
+        Musica m = getMusicaAtual();
+        if (m instanceof MusicaMultimedia) {
+            MusicaMultimedia mm = (MusicaMultimedia) m;
+            return mm.getVideoUrl();
+        }
+        return null; 
+    }
+
+    public String getNomeMusicaAtual() {
+        return getMusicaAtual().getNome();
+    }
+
+    public String getLetraMusicaAtual(){
+        return getMusicaAtual().getLetra();
+    }
+
+
+    
+    
     
     //------------------------ESTATISTICAS-------------------------------------------//
 
