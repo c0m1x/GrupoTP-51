@@ -1,6 +1,6 @@
 package view;
-import java.util.*;
 import controller.ControllerStats;
+import java.util.*;
 import observer.ObservableM;
 import observer.ObserverM;
 
@@ -30,7 +30,7 @@ public void update(ObservableM source, Object dados) {
             case "ARTISTA_MAIS_OUVIDO" -> controlador.mostrarArtistaMaisOuvido();
             //case "UTILIZADOR_MAIS_MUSICAS_OUVIDAS" -> controlador.mostrarUtilizadorMaisMusicasOuvidas();
             case "UTILIZADOR_MAIS_PONTOS" -> controlador.mostrarUtilizadorMaisPontos();
-            //case "GENERO_MAIS_REPRODUZIDO" -> controlador.mostrarGeneroMaisReproduzido();
+            case "GENERO_MAIS_REPRODUZIDO" -> controlador.mostrarGeneroMaisReproduzido();
             case "PLAYLISTS_PUBLICAS" -> controlador.mostrarPlaylistsPublicas();
             case "UTILIZADOR_PLAYLISTS" -> controlador.mostrarUtilizadorMaisPlaylists();
             case "OPCAO_INVALIDA_STATS" -> System.out.println("Opção inválida. Tente novamente.");

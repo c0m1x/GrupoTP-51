@@ -58,6 +58,16 @@ public class ControllerStats extends ObservableM implements ObserverM{
         }
     }
     
+    public void mostrarGeneroMaisReproduzido(){
+        String nome = gestor.generoMaisOuvido();
+
+        if(nome != null){
+            notificarObservers(nome);
+        } else{
+            notificarObservers("Não existe género");
+        }
+    }
+
     public void mostrarUtilizadorMaisPontos(){
         String nome = gestor.utilizadorMaisPontos();
     
