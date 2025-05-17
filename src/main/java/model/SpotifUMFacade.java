@@ -2,6 +2,7 @@ package model;
 import Data.DadosData;
 import exceptions.*;
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.*;
 import observer.*;
 
@@ -592,20 +593,16 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         return (maisOuvida != null) ? maisOuvida.getArtista() : null;
     }
     
-    public String generoMaisOuvido(){
-        
-        Musica maisOuvida = null;
-        int max = -1;
-
-        for(Album album : albuns.values()){
-            for(Musica m : album.getMusicas()){
-                if(m.getContador() > max){
-                    max = m.getContador();
-                    maisOuvida = m;
-                }
-            }
-        }
-        return (maisOuvida != null) ? maisOuvida.getGenero() : null;
+    //3
+    public String utilizadorMaisAtivo(LocalDate inicio, LocalDate fim) {
+        return utilizadores.values().stream()
+            .map(u -> Map.entry(u.getNome(), (int) u.getHistorico().stream()
+                .filter(h -> (inicio == null || !h.getData().isBefore(inicio)) &&
+                             (fim == null || !h.getData().isAfter(fim)))
+                .count()))
+            .max(Map.Entry.comparingByValue())
+            .map(Map.Entry::getKey)
+            .orElse(null);
     }
 
     //4
@@ -623,6 +620,22 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         return (maisPontos != null) ? maisPontos.getNome() + " (" + maisPontos.getEmail() + ")" : null;
     }
 
+    //5
+    public String generoMaisOuvido(){
+        
+        Musica maisOuvida = null;
+        int max = -1;
+
+        for(Album album : albuns.values()){
+            for(Musica m : album.getMusicas()){
+                if(m.getContador() > max){
+                    max = m.getContador();
+                    maisOuvida = m;
+                }
+            }
+        }
+        return (maisOuvida != null) ? maisOuvida.getGenero() : null;
+    }
 
     //6
     public int numeroDePlaylists() {

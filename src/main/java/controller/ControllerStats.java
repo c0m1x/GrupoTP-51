@@ -1,5 +1,7 @@
 package controller;
 
+import java.time.LocalDate;
+
 import model.SpotifUMFacade;
 import observer.*;
 
@@ -93,15 +95,14 @@ public class ControllerStats extends ObservableM implements ObserverM{
         }
     }
 
-    //public void mostrarGeneroMaisReproduzido(){
-    //    String nome = gestor.generoMusicaMaisOuvido();
-//
-    //    if (nome != null) {
-    //        notificarObservers(nome);
-    //    } else {
-    //        notificarObservers("Não existem musicas");
-    //    }
-//
-    //}
+    public void mostrarUtilizadorMaisMusicasOuvidas(LocalDate d1, LocalDate d2){
+        String nome = gestor.utilizadorMaisAtivo(d1,d2);
+        
+        if (nome != null) {
+            notificarObservers(nome);
+        } else {
+            notificarObservers("Não existem utilizadores");
+        }
+    }
     
 }
