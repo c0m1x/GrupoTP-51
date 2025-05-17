@@ -420,6 +420,11 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     
         PlaylistFavoritos favoritos = UtilizadorAtual.getFavoritos();
     
+        System.out.println("DEBUG: Música atual = " + musica.getNome());
+        for (Musica m : favoritos.getMusicas()) {
+            System.out.println("DEBUG: Na playlist = " + m.getNome() + " | Igual? " + m.equals(musica));
+        }
+
         if (favoritos.getMusicas().contains(musica)) {
             favoritos.removerMusica(musica);
             notificarObservers("USER:Musica removida dos favoritos.");

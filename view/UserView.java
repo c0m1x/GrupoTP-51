@@ -63,10 +63,9 @@ public class UserView implements ObserverM {
         System.out.println("1. Criar playlist");
         System.out.println("2. Reproduzir conteúdo");
         System.out.println("3. Gerar playlist automática");
-        System.out.println("4. Ver estatísticas");
-        System.out.println("5. Listar Playlists do Utilizador");
-        System.out.println("6. Adicionar Playlist à biblioteca");
-        System.out.println("7. Ver pontos acumulados");
+        System.out.println("4. Listar Playlists do Utilizador");
+        System.out.println("5. Adicionar Playlist à biblioteca");
+        System.out.println("6. Ver pontos acumulados");
         System.out.println("0. Voltar");
         System.out.print("Escolha uma opção: ");
         return scanner.nextLine();
@@ -132,9 +131,6 @@ public class UserView implements ObserverM {
     
             System.out.println("\nA tocar: " + nome + sufixo);
             System.out.println("Letra:\n" + controlador.getLetraMusicaAtual());
-    
-            boolean nosFavoritos = controlador.musicaEstaNosFavoritos();
-            System.out.println(nosFavoritos ? "F - Remover dos Favoritos" : "F - Adicionar aos Favoritos");
     
             switch (perguntarAcaoReproducao().toLowerCase()) {
                 case "a" -> controlador.avancarMusica();

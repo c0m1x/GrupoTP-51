@@ -32,10 +32,9 @@ public class ControllerUser extends ObservableM implements ObserverM{
         }
             case "2" -> notificarObservers("PEDIR_DADOS_REPRODUZIR");
             case "3" -> notificarObservers("PEDIR_DADOS_GERAR_PLAYLIST_AUTOMATICA");
-            case "4" -> notificarObservers("VER_ESTATISTICAS");
-            case "5" -> listarPlaylistsPrivadas();
-            case "6" -> notificarObservers("PEDIR_DADOS_ADICIONAR_PLAYLIST");
-            case "7" -> notificarObservers("Pontos acumulados: " + gestor.getPontosUtilizadorAtual());
+            case "4" -> listarPlaylistsPrivadas();
+            case "5" -> notificarObservers("PEDIR_DADOS_ADICIONAR_PLAYLIST");
+            case "6" -> notificarObservers("Pontos acumulados: " + gestor.getPontosUtilizadorAtual());
             case "0" -> {
                 notificarObservers("SAIR_USER");
                 return true;

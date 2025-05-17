@@ -1,6 +1,7 @@
 package model;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 public class Musica implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -127,18 +128,20 @@ public class Musica implements Serializable {
         this.contador++;
     }
 
+    
     public boolean equals(Object o) {
-        if (o == this) return true;
-        if (o == null || o.getClass() != this.getClass()) return false;
-        Musica m = (Musica) o;
-        return this.nome.equals(m.getNome()) &&
-               this.artista.equals(m.getArtista()) &&
-               this.nomeEditora.equals(m.getNomeEditora()) &&
-               this.letra.equals(m.getLetra()) &&
-               this.notasMusicais.equals(m.getNotasMusicais()) &&
-               this.genero.equals(m.getGenero()) &&
-               Double.compare(this.duracao, m.getDuracao()) == 0;
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Musica musica = (Musica) o;
+        return nome.equals(musica.nome) &&
+               artista.equals(musica.artista);
     }
+
+    
+    public int hashCode() {
+        return Objects.hash(nome, artista);
+    }
+
     
     public String toString() {
         StringBuilder sb = new StringBuilder();
