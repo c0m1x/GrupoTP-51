@@ -18,10 +18,6 @@ public class PlaylistFavoritos extends Playlist {
         }
     }
 
-    @Override
-    public void setNome(String nome) {
-        System.out.println("⚠️ O nome da playlist Favoritos não pode ser alterado.");
-    }
 
     @Override
     public void adicionarMusica(Musica musica) {
@@ -36,13 +32,11 @@ public class PlaylistFavoritos extends Playlist {
         super.adicionarMusica(musica);
     }
 
+    @Override
     public void removerMusica(Musica musica) {
         if (musica == null) return;
-    
-        super.getMusicas().removeIf(m -> m.equals(musica));
-
+        super.removerMusica(musica);
     }
-    
 
     @Override
     public PlaylistFavoritos clone() {

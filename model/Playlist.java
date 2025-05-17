@@ -66,6 +66,11 @@ public class Playlist implements Playable, Serializable {
         this.musicas.add(musica);
     }
 
+    public void removerMusica(Musica musica) {
+        this.musicas.removeIf(m -> m.equals(musica));
+    }
+    
+
     public Playlist clone() {
         return new Playlist(this);
     }
