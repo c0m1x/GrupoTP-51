@@ -1,5 +1,8 @@
 package view;
 import controller.ControllerStats;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.*;
 import observer.ObservableM;
 import observer.ObserverM;
@@ -28,7 +31,7 @@ public void update(ObservableM source, Object dados) {
             case "VOLTAR_MENU_ADMIN" -> System.out.println("A voltar ao menu de administrador...");
             case "MUSICA_MAIS_OUVIDA" -> controlador.mostrarMusicaMaisOuvida();
             case "ARTISTA_MAIS_OUVIDO" -> controlador.mostrarArtistaMaisOuvido();
-            case "UTILIZADOR_MAIS_MUSICAS_OUVIDAS" -> controlador.mostrarUtilizadorMaisMusicasOuvidas(null,null);
+            case "UTILIZADOR_MAIS_MUSICAS_OUVIDAS" -> escolherIntervaloEExecutar();
             case "UTILIZADOR_MAIS_PONTOS" -> controlador.mostrarUtilizadorMaisPontos();
             case "GENERO_MAIS_REPRODUZIDO" -> controlador.mostrarGeneroMaisReproduzido();
             case "PLAYLISTS_PUBLICAS" -> controlador.mostrarPlaylistsPublicas();
@@ -52,5 +55,34 @@ public void update(ObservableM source, Object dados) {
         System.out.println("0. Voltar");
         System.out.print("Escolha uma opção: ");
         return scanner.nextLine();
+    }
+
+    public void escolherIntervaloEExecutar() {
+        System.out.println("Quer analisar desde sempre ou entre duas datas? (s/d)");
+        String escolha = scanner.nextLine().trim().toLowerCase();
+
+        if (escolha.equals("s")) {
+            // Desde sempre - datas null
+            controlador.mostrarUtilizadorMaisMusicasOuvidas(null, null);
+        } else if (escolha.equals("d")) {
+            try {
+                System.out.println("Insira a data inicial (yyyy-MM-dd):");
+                LocalDate d1 = LocalDate.parse(scanner.nextLine().trim());
+
+                System.out.println("Insira a data final (yyyy-MM-dd):");
+                LocalDate d2 = LocalDate.parse(scanner.nextLine().trim());
+
+                if (d2.isBefore(d1)) {
+                    System.out.println("Data final não pode ser anterior à inicial.");
+                    return;
+                }
+
+                controlador.mostrarUtilizadorMaisMusicasOuvidas(d1, d2);
+            } catch (DateTimeParseException e) {
+                System.out.println("Formato de data inválido.");
+            }
+        } else {
+            System.out.println("Opção inválida. Use 's' para desde sempre ou 'd' para datas.");
+        }
     }
 }
