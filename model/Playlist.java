@@ -19,6 +19,14 @@ public class Playlist implements Playable, Serializable {
         this.modoAleatorio = false;
     }
 
+    public Playlist(String nome) {
+        this.nome = nome;
+        this.musicas = new ArrayList<>();
+        this.indiceAtual = 0;
+        this.modoAleatorio = false;
+    }
+    
+
     public Playlist(String nome, List<Musica> musicas) {
         this.nome = nome;
         this.musicas = musicas;
