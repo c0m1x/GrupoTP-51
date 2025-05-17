@@ -1,0 +1,4 @@
+tests/playlistTests.class
+tests/albumTests.class
+tests/musicTests.class
+tests/userTests.class
