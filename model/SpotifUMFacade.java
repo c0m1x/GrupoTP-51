@@ -550,6 +550,22 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         return (maisOuvida != null) ? maisOuvida.getArtista() : null;
     }
     
+    public String generoMaisOuvido(){
+        
+        Musica maisOuvida = null;
+        int max = -1;
+
+        for(Album album : albuns.values()){
+            for(Musica m : album.getMusicas()){
+                if(m.getContador() > max){
+                    max = m.getContador();
+                    maisOuvida = m;
+                }
+            }
+        }
+        return (maisOuvida != null) ? maisOuvida.getGenero() : null;
+    }
+
     //4
     public String utilizadorMaisPontos(){
 
