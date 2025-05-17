@@ -8,8 +8,7 @@ public class Utilizador implements Serializable {
     private String email;
     private String morada;
     private PlanoSubscricao plano;
-    private List<Playlist> playlistsPrivadas;
-    private PlaylistFavoritos favoritos;
+    private Biblioteca biblioteca;
     private List<Historico> historico;
 
     public Utilizador() {
@@ -17,9 +16,8 @@ public class Utilizador implements Serializable {
         this.email = "";
         this.morada = "";
         this.plano = null;
-        this.playlistsPrivadas = new ArrayList<>();
+        this.biblioteca = new Biblioteca();
         this.historico = new ArrayList<>();
-        this.favoritos = new PlaylistFavoritos();
     }
 
     public Utilizador(String nome, String email, String morada, PlanoSubscricao plano) {
@@ -27,7 +25,7 @@ public class Utilizador implements Serializable {
         this.email = email;
         this.morada = morada;
         this.plano = plano;
-        this.playlistsPrivadas = new ArrayList<>();
+        this.biblioteca = new Biblioteca();
         this.historico = new ArrayList<>();
     }
 
@@ -36,8 +34,11 @@ public class Utilizador implements Serializable {
         this.email = umUtilizador.getEmail();
         this.morada = umUtilizador.getMorada();
         this.plano = umUtilizador.getPlano();
-        this.playlistsPrivadas = umUtilizador.getPlaylistsPrivadas();
-        this.historico = umUtilizador.getHistorico();
+        this.biblioteca = umUtilizador.getBiblioteca().clone();
+        this.historico = new ArrayList<>();
+        for (Historico h : umUtilizador.getHistorico()) {
+            this.historico.add(h.clone());
+        }
     }
 
     
@@ -57,12 +58,16 @@ public class Utilizador implements Serializable {
         return plano;
     }
 
+    public Biblioteca getBiblioteca() {
+        return biblioteca.clone();
+    }
+
     public List<Playlist> getPlaylistsPrivadas() {
-        List<Playlist> res = new ArrayList<>();
-        for (Playlist p : this.playlistsPrivadas) {
-            res.add(p.clone());
-        }
-        return res;
+        return biblioteca.getPlaylists();
+    }
+
+    public List<Album> getAlbunsPrivados() {
+        return biblioteca.getAlbuns();
     }
 
     public List<Historico> getHistorico() {
@@ -74,9 +79,8 @@ public class Utilizador implements Serializable {
     }
 
     public PlaylistFavoritos getFavoritos() {
-        return favoritos.clone();
+        return biblioteca.getFavoritos();
     }
-    
     
     
     public void setNome(String nome) {
@@ -95,11 +99,23 @@ public class Utilizador implements Serializable {
         this.plano = plano;
     }
 
+    public void setBiblioteca(Biblioteca biblioteca) {
+        this.biblioteca = biblioteca.clone();
+    }
+
     public void setPlaylistsPrivadas(List<Playlist> playlistsPrivadas) {
-        this.playlistsPrivadas = new ArrayList<>();
+        Biblioteca novaBiblioteca = new Biblioteca();
+        novaBiblioteca.setFavoritos(this.biblioteca.getFavoritos());
+        
         for (Playlist p : playlistsPrivadas) {
-            this.playlistsPrivadas.add(p.clone());
+            novaBiblioteca.adicionarPlaylist(p.clone());
         }
+        
+        for (Album a : this.biblioteca.getAlbuns()) {
+            novaBiblioteca.adicionarAlbum(a);
+        }
+        
+        this.biblioteca = novaBiblioteca;
     }
 
     public void setHistorico(List<Historico> historico) {
@@ -108,23 +124,20 @@ public class Utilizador implements Serializable {
             this.historico.add(h.clone());
         }
     }
+    
     public void setFavoritos(PlaylistFavoritos favoritos) {
         if (favoritos != null) {
-            this.favoritos = favoritos.clone();
+            this.biblioteca.setFavoritos(favoritos.clone());
         } else {
-            this.favoritos = new PlaylistFavoritos(); // evita null
+            this.biblioteca.setFavoritos(new PlaylistFavoritos());
         }
     }
     
     
     public Utilizador clone() {
-        Utilizador res = new Utilizador(this);
-        res.setFavoritos(this.favoritos);
-        return res;
+        return new Utilizador(this);
     }
     
-    
-
     public boolean equals(Object o) {
         if (o == this) return true;
         if (o == null || o.getClass() != this.getClass()) return false;
@@ -133,7 +146,7 @@ public class Utilizador implements Serializable {
                this.email.equals(u.getEmail()) &&
                this.morada.equals(u.getMorada()) &&
                this.plano.equals(u.getPlano()) &&
-               this.getPlaylistsPrivadas().equals(u.getPlaylistsPrivadas()) &&
+               this.biblioteca.equals(u.getBiblioteca()) &&
                this.getHistorico().equals(u.getHistorico());
     }
 
@@ -155,11 +168,14 @@ public class Utilizador implements Serializable {
     }
 
     public void adicionarPlaylist(Playlist p) {
-        for (Playlist existente : this.playlistsPrivadas) {
-            if (existente.getNome().equals(p.getNome())) {
-                throw new IllegalArgumentException("A playlist já existe nas playlists privadas do utilizador.");
-            }
+        if (!podeCriarPlaylist()) {
+            throw new IllegalStateException("Utilizadores com plano Free não podem criar playlists.");
         }
-        this.playlistsPrivadas.add(p.clone());
+        
+        this.biblioteca.adicionarPlaylist(p);
+    }
+
+    public void adicionarAlbum(Album a) {
+        this.biblioteca.adicionarAlbum(a);
     }
 }
