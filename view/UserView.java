@@ -2,8 +2,8 @@ package view;
 
 import controller.ControllerUser;
 import exceptions.ErroGuardarFicheiroException;
-import observer.*;
 import java.util.*;
+import observer.*;
 
 
 public class UserView implements ObserverM {
