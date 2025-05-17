@@ -248,6 +248,22 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         throw new MusicaNaoExisteException("Música não encontrada");
     }
 
+    public void adicionarAlbumABiblioteca(String nomeAlbum)throws AlbumNaoExisteException,
+    PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException,ErroGuardarFicheiroException{
+        
+        Album a = albuns.get(nomeAlbum);
+        
+        if (a == null) throw new AlbumNaoExisteException ("Playlist não encontrada.");
+        
+        if (!(UtilizadorAtual.getPlano() instanceof PremiumBase || UtilizadorAtual.getPlano() instanceof PremiumTop))
+            throw new PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException
+            ("Apenas utilizadores premium podem adicionar playlists do sistema.");
+        
+        UtilizadorAtual.adicionarAlbum(a);
+        guardarUtilizadores();
+        this.notificarObservers("USER:Playlist adicionada com sucesso ao User");
+    }
+
     // Playlists
     public void guardarPlaylists() throws ErroGuardarFicheiroException{
             DadosData.guardarEmFicheiroBinario(FICHEIRO_PLAYLISTS, playlists);
@@ -337,23 +353,44 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         }
     
         List<Playlist> priv = UtilizadorAtual.getPlaylistsPrivadas();
-        boolean temPrivadas = !priv.isEmpty();
+        List<Album> albuns = UtilizadorAtual.getAlbunsPrivados(); // Supõe-se que este método exista
     
-        System.out.println("\n📋 Playlists privadas de " + UtilizadorAtual.getNome() + ":");
-        for (Playlist p : priv) {
-            System.out.println("- " + p.getNome() + " (" + p.getMusicas().size() + " músicas)");
+        boolean temPlaylists = !priv.isEmpty();
+        boolean temAlbuns = !albuns.isEmpty();
+    
+        System.out.println("\n🎵 Biblioteca pessoal de " + UtilizadorAtual.getNome() + ":");
+    
+        // Listar playlists privadas
+        if (temPlaylists) {
+            System.out.println("\n📋 Playlists privadas:");
+            for (Playlist p : priv) {
+                System.out.println("- " + p.getNome() + " (" + p.getMusicas().size() + " músicas)");
+            }
         }
     
-        // Adicionar favoritos manualmente à listagem
+        // Adicionar favoritos, se existirem
         PlaylistFavoritos fav = UtilizadorAtual.getFavoritos();
-        if (fav != null) {
+        if (fav != null && !fav.getMusicas().isEmpty()) {
             System.out.println("- Favoritos (" + fav.getMusicas().size() + " músicas)");
         }
     
-        if (!temPrivadas && fav.getMusicas().isEmpty()) {
+        if (!temPlaylists && (fav == null || fav.getMusicas().isEmpty())) {
             System.out.println("ℹ️ O utilizador não tem playlists privadas.");
         }
+    
+        // Listar álbuns pessoais
+        if (temAlbuns) {
+            System.out.println("\n💿 Álbuns pessoais:");
+            for (Album a : albuns) {
+                System.out.println("- " + a.getNome() + " (" + a.getMusicas().size() + " músicas)");
+            }
+        }
+    
+        if (!temAlbuns) {
+            System.out.println("\nℹ️ O utilizador não tem álbuns pessoais.");
+        }
     }
+    
     
 
     public void adicionarPlaylistDoSistemaAoUtilizador(String nomePlaylist) throws PlaylistNaoExisteException,

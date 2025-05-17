@@ -34,7 +34,8 @@ public class ControllerUser extends ObservableM implements ObserverM{
             case "3" -> notificarObservers("PEDIR_DADOS_GERAR_PLAYLIST_AUTOMATICA");
             case "4" -> listarPlaylistsPrivadas();
             case "5" -> notificarObservers("PEDIR_DADOS_ADICIONAR_PLAYLIST");
-            case "6" -> notificarObservers("Pontos acumulados: " + gestor.getPontosUtilizadorAtual());
+            case "6" -> notificarObservers("PEDIR_DADOS_ADICIONAR_ALBUM");
+            case "7" -> notificarObservers("Pontos acumulados: " + gestor.getPontosUtilizadorAtual());
             case "0" -> {
                 notificarObservers("SAIR_USER");
                 return true;
@@ -60,6 +61,16 @@ public class ControllerUser extends ObservableM implements ObserverM{
             gestor.adicionarPlaylistDoSistemaAoUtilizador(nomePlaylist);
         } catch (PlaylistNaoExisteException e) {
             notificarObservers("Playlist não existe no sistema");
+        }catch (PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException e){
+            notificarObservers("Apenas utilizadores premium podem adicionar playlists do sistema.");
+        }
+    }
+
+    public void processarAdicionarAlbum(String nomeAlbum) throws ErroGuardarFicheiroException{
+        try {
+            gestor.adicionarAlbumABiblioteca(nomeAlbum);
+        } catch (AlbumNaoExisteException e) {
+            notificarObservers("Album não existe no sistema");
         }catch (PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException e){
             notificarObservers("Apenas utilizadores premium podem adicionar playlists do sistema.");
         }

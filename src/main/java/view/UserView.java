@@ -50,6 +50,13 @@ public class UserView implements ObserverM {
                     System.out.println("Erro ao guardar a playlist");
                 }
             }
+            case "PEDIR_DADOS_ADICIONAR_ALBUM" -> {
+                try {
+                    menuAdicionarAlbumSistema();
+                } catch (ErroGuardarFicheiroException e) {
+                    System.out.println("Erro ao guardar a playlist");
+                }
+            }
             case "LISTAR_PLAYLISTS_PRIVADAS" -> controlador.listarPlaylistsPrivadas();
             case "SAIR_USER" -> System.out.println(" A voltar ao menu principal...");
             case "OPCAO_INVALIDA_USER" -> System.out.println(" Opção inválida. Tente novamente.");
@@ -65,7 +72,8 @@ public class UserView implements ObserverM {
         System.out.println("3. Gerar playlist automática");
         System.out.println("4. Listar Playlists do Utilizador");
         System.out.println("5. Adicionar Playlist à biblioteca");
-        System.out.println("6. Ver pontos acumulados");
+        System.out.println("6. Adicionar Album à biblioteca");
+        System.out.println("7. Ver pontos acumulados");
         System.out.println("0. Voltar");
         System.out.print("Escolha uma opção: ");
         return scanner.nextLine();
@@ -149,6 +157,12 @@ public class UserView implements ObserverM {
         System.out.print("Nome da playlist a adicionar: ");
         String nome = scanner.nextLine();
         controlador.processarAdicionarPlaylist(nome);
+    }
+
+    private void menuAdicionarAlbumSistema() throws ErroGuardarFicheiroException{
+        System.out.print("Nome do Album a adicionar: ");
+        String nome = scanner.nextLine();
+        controlador.processarAdicionarAlbum(nome);
     }
 
     // ---------- MÉTODOS AUXILIARES ----------
