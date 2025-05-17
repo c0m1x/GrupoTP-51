@@ -48,7 +48,7 @@ public class AdminView implements ObserverM {
                 case "LISTAR_ALBUNS" -> controlador.listarAlbuns();
                 case "LISTAR_PLAYLISTS" -> controlador.listarPlaylists();
                 case "MENU_ESTATISTICAS" -> controlador.iniciarViewStats();
-                case "SAIR_ADMIN" -> System.out.println("🔙 A voltar ao menu principal...");
+                case "SAIR_ADMIN" -> System.out.println("A voltar ao menu principal...");
                 case "OPCAO_INVALIDA_ADMIN" -> System.out.println("Opção inválida. Tente novamente.");
     
                 case "PLAYLIST_ERRO" -> System.out.println("Erro ao criar playlist");
