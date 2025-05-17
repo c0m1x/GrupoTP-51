@@ -1,5 +1,6 @@
 package model;
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -157,6 +158,11 @@ public class Utilizador implements Serializable {
         sb.append("Morada: ").append(this.morada).append("\n");
         sb.append("Plano: ").append(this.plano.getClass().getSimpleName()).append("\n");
         return sb.toString();
+    }
+
+    public void adicionarAoHistorico(String nomeMusica) {
+        Historico h = new Historico(nomeMusica, LocalDate.now());
+        this.historico.add(h);
     }
 
     public boolean isFree() {

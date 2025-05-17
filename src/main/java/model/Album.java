@@ -107,6 +107,7 @@ public class Album implements Playable, Serializable {
         for (Musica musica : musicas) {
             musica.registarReproducao();
             utilizador.getPlano().registarReproducao();
+            utilizador.adicionarAoHistorico(musica.getNome());
         }
     }
 
@@ -117,11 +118,10 @@ public class Album implements Playable, Serializable {
         Musica musica = musicas.get(indiceAtual);
         musica.registarReproducao();
         utilizador.getPlano().registarReproducao();
+        utilizador.adicionarAoHistorico(musica.getNome());
     }
 
     public void avancar(Utilizador utilizador) {
-        
-    
         if (!utilizador.isFree()) {
     
             if (!modoAleatorio && indiceAtual < musicas.size() - 1) {
