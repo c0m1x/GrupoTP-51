@@ -2,8 +2,8 @@ package view;
 
 import controller.ControllerUser;
 import exceptions.ErroGuardarFicheiroException;
-import observer.*;
 import java.util.*;
+import observer.*;
 
 
 public class UserView implements ObserverM {
@@ -63,10 +63,9 @@ public class UserView implements ObserverM {
         System.out.println("1. Criar playlist");
         System.out.println("2. Reproduzir conteúdo");
         System.out.println("3. Gerar playlist automática");
-        System.out.println("4. Ver estatísticas");
-        System.out.println("5. Listar Playlists do Utilizador");
-        System.out.println("6. Adicionar Playlist à biblioteca");
-        System.out.println("7. Ver pontos acumulados");
+        System.out.println("4. Listar Playlists do Utilizador");
+        System.out.println("5. Adicionar Playlist à biblioteca");
+        System.out.println("6. Ver pontos acumulados");
         System.out.println("0. Voltar");
         System.out.print("Escolha uma opção: ");
         return scanner.nextLine();
