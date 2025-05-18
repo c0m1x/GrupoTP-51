@@ -9,11 +9,19 @@ public class MainView implements ObserverM {
     private static final Scanner scanner = new Scanner(System.in);
     private Controller controlador;
 
+    /**
+     * Construtor da classe MainView.
+     * 
+     * @param controlador Instância do controlador que gerencia a lógica.
+     */
     public MainView(Controller controlador) {
         this.controlador = controlador;
         this.controlador.adicionarObserver(this);
     }
 
+    /**
+     * Método principal que inicia o menu inicial do sistema.
+     */
     public void correrMenu() {
         boolean sair = false;
         while (!sair) {
@@ -23,6 +31,11 @@ public class MainView implements ObserverM {
         }
     }
 
+    /**
+     * Método que exibe o menu inicial e processa a escolha do utilizador.
+     * 
+     * @return A opção escolhida pelo utilizador.
+     */
     @Override
     public void update(ObservableM source, Object dados) {
         if (dados instanceof String msg) {
@@ -64,8 +77,12 @@ public class MainView implements ObserverM {
 
 
     // ---------- MENUS PRINCIPAIS ----------
+
+    /**
+     * Método que exibe o menu inicial do sistema.
+     */
     private void mostrarMenuInicial() {
-        System.out.println("\n🎵 Bem-vindo ao SpotifUM 🎵");
+        System.out.println("\nBem-vindo ao SpotifUM 🎵");
         System.out.println("1. Criar novo utilizador");
         System.out.println("2. Login como utilizador");
         System.out.println("3. Modo administrador");
@@ -75,6 +92,11 @@ public class MainView implements ObserverM {
 
     // ---------- MENUS SECUNDÁRIOS ----------
 
+    /**
+     * Método que exibe o menu de criação de utilizador.
+     * 
+     * @return Lista com os dados do utilizador.
+     */
     private List<String> mostrarCriarUtilizador() {
         List<String> dados = new ArrayList<>();
     
@@ -98,19 +120,37 @@ public class MainView implements ObserverM {
     // ---------- MÉTODOS AUXILIARES ----------
 
 
+    /**
+     * Método que exibe o menu de login do utilizador.
+     * 
+     * @return O email do utilizador.
+     */
     private String mostrarEmailLogin() {
         System.out.print("Email: ");
         return scanner.nextLine();
     }
 
+    /**
+     * Método que exibe uma mensagem de saída.
+     */
     private void mostrarSair() {
-        System.out.println("A sair... Até à próxima! 👋");
+        System.out.println("A sair... Até à próxima! ");
     }
 
+    /**
+     * Método que exibe uma mensagem de erro ao utilizador.
+     * 
+     * @param erro Mensagem de erro a ser exibida.
+     */
     private void mostrarOpcaoInvalida() {
         System.out.println("Opção inválida. Tente novamente.");
     }
 
+    /**
+     * Método que exibe uma mensagem de erro ao utilizador.
+     * 
+     * @param erro Mensagem de erro a ser exibida.
+     */
     private void mostrarErroUtilizador(String erro) {
         System.out.println("Erro: " + erro);
     }

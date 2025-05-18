@@ -11,6 +11,11 @@ public class StatsView implements ObserverM{
     private final ControllerStats controlador;
     private static final Scanner scanner = new Scanner(System.in);
 
+    /**
+     * Construtor da classe StatsView.
+     * 
+     * @param controlador Instância do controlador que gerencia a lógica.
+     */
     public StatsView(ControllerStats controlador) {
         this.controlador = controlador;
         this.controlador.adicionarObserver(this);
@@ -24,25 +29,34 @@ public class StatsView implements ObserverM{
         }
     }
 
+    /**
+     * Método que exibe o menu de estatísticas e processa a escolha do utilizador.
+     * 
+     * @return A opção escolhida pelo utilizador.
+     */
     @Override
-public void update(ObservableM source, Object dados) {
-    if (dados instanceof String msg) {
-        switch (msg) {
-            case "VOLTAR_MENU_ADMIN" -> System.out.println("A voltar ao menu de administrador...");
-            case "MUSICA_MAIS_OUVIDA" -> controlador.mostrarMusicaMaisOuvida();
-            case "ARTISTA_MAIS_OUVIDO" -> controlador.mostrarArtistaMaisOuvido();
-            case "UTILIZADOR_MAIS_MUSICAS_OUVIDAS" -> escolherIntervaloEExecutar();
-            case "UTILIZADOR_MAIS_PONTOS" -> controlador.mostrarUtilizadorMaisPontos();
-            case "GENERO_MAIS_REPRODUZIDO" -> controlador.mostrarGeneroMaisReproduzido();
-            case "PLAYLISTS_PUBLICAS" -> controlador.mostrarPlaylistsPublicas();
-            case "UTILIZADOR_PLAYLISTS" -> controlador.mostrarUtilizadorMaisPlaylists();
-            case "OPCAO_INVALIDA_STATS" -> System.out.println("Opção inválida. Tente novamente.");
-            default -> System.out.println(msg); 
+    public void update(ObservableM source, Object dados) {
+        if (dados instanceof String msg) {
+            switch (msg) {
+                case "VOLTAR_MENU_ADMIN" -> System.out.println("A voltar ao menu de administrador...");
+                case "MUSICA_MAIS_OUVIDA" -> controlador.mostrarMusicaMaisOuvida();
+                case "ARTISTA_MAIS_OUVIDO" -> controlador.mostrarArtistaMaisOuvido();
+                case "UTILIZADOR_MAIS_MUSICAS_OUVIDAS" -> escolherIntervaloEExecutar();
+                case "UTILIZADOR_MAIS_PONTOS" -> controlador.mostrarUtilizadorMaisPontos();
+                case "GENERO_MAIS_REPRODUZIDO" -> controlador.mostrarGeneroMaisReproduzido();
+                case "PLAYLISTS_PUBLICAS" -> controlador.mostrarPlaylistsPublicas();
+                case "UTILIZADOR_PLAYLISTS" -> controlador.mostrarUtilizadorMaisPlaylists();
+                case "OPCAO_INVALIDA_STATS" -> System.out.println("Opção inválida. Tente novamente.");
+                default -> System.out.println(msg); 
+            }
         }
     }
-}
 
-
+    /**
+     * Método que exibe o menu de estatísticas.
+     * 
+     * @return A opção escolhida pelo utilizador.
+     */
     public static String mostrarMenuEstatisticas() {
         System.out.println("\n📈 Estatísticas:");
         System.out.println("1. Músicas mais reproduzidas");
@@ -57,6 +71,10 @@ public void update(ObservableM source, Object dados) {
         return scanner.nextLine();
     }
 
+    
+    /**
+     * Método que solicita ao utilizador um intervalo de datas e executa a ação correspondente.
+     */
     public void escolherIntervaloEExecutar() {
         System.out.println("Quer analisar desde sempre ou entre duas datas? (s/d)");
         String escolha = scanner.nextLine().trim().toLowerCase();

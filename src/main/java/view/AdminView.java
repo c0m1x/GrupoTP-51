@@ -11,11 +11,21 @@ public class AdminView implements ObserverM {
     private static final Scanner scanner = new Scanner(System.in);
     private ControllerAdmin controlador;
 
+    /**
+     * Construtor da classe AdminView.
+     * Inicializa o controlador e adiciona a view como observador.
+     *
+     * @param controlador Controlador associado à view
+     */
     public AdminView(ControllerAdmin controlador) {
         this.controlador = controlador;
         this.controlador.adicionarObserver(this);
     }
 
+    /**
+     * Método que inicia o menu do administrador.
+     * Permite ao administrador escolher opções como adicionar álbuns, criar playlists, listar utilizadores, etc.
+     */
     public void correrMenu() {
         boolean voltar = false;
         while (!voltar) {
@@ -25,6 +35,12 @@ public class AdminView implements ObserverM {
         }
     }
 
+    /**
+     * Método que processa a atualização da view com base nas mensagens recebidas do controlador.
+     *
+     * @param source Fonte da atualização (controlador)
+     * @param dados Dados recebidos (mensagem)
+     */
     @Override
     public void update(ObservableM source, Object dados) {
         if (dados instanceof String msg) {
@@ -81,6 +97,12 @@ public class AdminView implements ObserverM {
     }
 
     // ---------- MENUS PRINCIPAIS ----------
+
+    /**
+     * Mostra o menu do administrador com várias opções.
+     *
+     * @return A opção escolhida pelo utilizador
+     */
     public static String mostrarMenuAdministrador() {
         System.out.println("\n Modo Administrador:");
         System.out.println("1. Adicionar álbum");
@@ -94,6 +116,11 @@ public class AdminView implements ObserverM {
         return scanner.nextLine();
     }
 
+    /**
+     * Mostra o menu de adicionar álbum.
+     *
+     * @return Lista com os dados do álbum
+     */
     public static List<String> mostrarAdicionarAlbum() {
         List<String> dados = new ArrayList<>();
         System.out.println("\n Adicionar novo álbum");
@@ -104,6 +131,11 @@ public class AdminView implements ObserverM {
         return dados;
     }
 
+    /**
+     * Mostra o menu de criar playlist.
+     *
+     * @return Lista com os dados da playlist
+     */
     public static List<String> mostrarCriarPlaylistAdmin() {
         List<String> dados = new ArrayList<>();
         System.out.println("\n Criar nova playlist");
@@ -125,6 +157,11 @@ public class AdminView implements ObserverM {
         return dados;
     }
 
+    /**
+     * Mostra o menu de adicionar música.
+     *
+     * @return Lista com os dados da música
+     */
     public static List<String> mostrarAdicionarMusica() {
         List<String> dados = new ArrayList<>();
         
@@ -181,6 +218,14 @@ public class AdminView implements ObserverM {
     }
 
     // ---------- MENUS SECUNDÁRIOS ----------
+
+    
+    /**
+     * Processa a criação de um álbum.
+     * Solicita os dados do álbum e das músicas, e chama o controlador para processar a criação.
+     *
+     * @throws ErroGuardarFicheiroException Se ocorrer um erro ao guardar o ficheiro
+     */
     private void processarCriacaoAlbum() throws ErroGuardarFicheiroException {
         List<String> dadosAlbum = mostrarAdicionarAlbum();
         String nome = dadosAlbum.get(0);
@@ -199,6 +244,12 @@ public class AdminView implements ObserverM {
     }
     
 
+    /**
+     * Processa a criação de uma playlist.
+     * Solicita os dados da playlist e das músicas, e chama o controlador para processar a criação.
+     *
+     * @throws ErroGuardarFicheiroException Se ocorrer um erro ao guardar o ficheiro
+     */
     private void processarCriacaoPlaylist() throws ErroGuardarFicheiroException{
         List<String> dadosPlaylist = mostrarCriarPlaylistAdmin();
         String nome = dadosPlaylist.get(0);
@@ -221,6 +272,11 @@ public class AdminView implements ObserverM {
 
     // ---------- MÉTODOS AUXILIARES ----------
     
+    /**
+     * Pergunta ao utilizador se deseja adicionar mais uma música.
+     *
+     * @return A resposta do utilizador (s/n)
+     */
     public static String perguntarSeAdicionaMaisMusica() {
         System.out.print("Deseja adicionar outra música? (s/n): ");
         return scanner.nextLine().trim();

@@ -10,11 +10,21 @@ public class UserView implements ObserverM {
     private static final Scanner scanner = new Scanner(System.in);
     private final ControllerUser controlador;
 
+
+    /**
+     * Construtor da classe UserView.
+     * 
+     * @param controlador Instância do controlador que gerencia a lógica.
+     */
     public UserView(ControllerUser controlador) {
         this.controlador = controlador;
         this.controlador.adicionarObserver(this);
     }
 
+
+    /**
+     * Método principal que inicia o menu do utilizador.
+     */
     public void correrMenu() {
         boolean sair = false;
         while (!sair) {
@@ -23,6 +33,12 @@ public class UserView implements ObserverM {
         }
     }
 
+
+    /**
+     * Método que exibe o menu do utilizador e processa a escolha do utilizador.
+     * 
+     * @return A opção escolhida pelo utilizador.
+     */
     @Override
     public void update(ObservableM source, Object dados) {
         if (!(dados instanceof String msg)) return;
@@ -71,8 +87,14 @@ public class UserView implements ObserverM {
 
 
     // ---------- MENUS PRINCIPAIS ----------
+
+    /**
+     * Método que exibe o menu do utilizador.
+     * 
+     * @return A opção escolhida pelo utilizador.
+     */
     private static String mostrarMenuUtilizador() {
-        System.out.println("\n📋 Menu Utilizador:");
+        System.out.println("\nMenu Utilizador:");
         System.out.println("1. Criar playlist");
         System.out.println("2. Reproduzir conteúdo");
         System.out.println("3. Gerar playlist automática");
@@ -86,8 +108,14 @@ public class UserView implements ObserverM {
     }
 
     // ---------- MENUS SECUNDÁRIOS ----------
+
+    /**
+     * Método que exibe o menu de criação de uma nova playlist.
+     * 
+     * @throws ErroGuardarFicheiroException Se ocorrer um erro ao guardar a playlist.
+     */
     private void menuCriarPlaylist() throws ErroGuardarFicheiroException{
-        System.out.println("\n🎵 Criar nova playlist personalizada");
+        System.out.println("\nCriar nova playlist personalizada");
         System.out.print("Nome da playlist: ");
         String nome = scanner.nextLine();
 
@@ -109,6 +137,12 @@ public class UserView implements ObserverM {
         controlador.processarCriarPlaylist(nome, publica, dadosMusicas);
     }
 
+
+    /**
+     * Método que exibe o menu de reprodução de conteúdo.
+     * 
+     * @throws ErroGuardarFicheiroException Se ocorrer um erro ao guardar o conteúdo.
+     */
     private void menuReproducao() throws ErroGuardarFicheiroException {
         List<String> dados = mostrarReproduzirConteudo();
         String tipo = dados.get(0);
@@ -157,14 +191,22 @@ public class UserView implements ObserverM {
     }
     
     
-    
-    
+    /**
+     * Método que exibe o menu de adição de uma playlist do sistema à biblioteca do utilizador.
+     * 
+     * @throws ErroGuardarFicheiroException Se ocorrer um erro ao guardar a playlist.
+     */
     private void menuAdicionarPlaylistSistema() throws ErroGuardarFicheiroException{
         System.out.print("Nome da playlist a adicionar: ");
         String nome = scanner.nextLine();
         controlador.processarAdicionarPlaylist(nome);
     }
 
+    /**
+     * Método que exibe o menu de adição de um álbum do sistema à biblioteca do utilizador.
+     * 
+     * @throws ErroGuardarFicheiroException Se ocorrer um erro ao guardar o álbum.
+     */
     private void menuAdicionarAlbumSistema() throws ErroGuardarFicheiroException{
         System.out.print("Nome do Album a adicionar: ");
         String nome = scanner.nextLine();
@@ -172,9 +214,14 @@ public class UserView implements ObserverM {
     }
 
     // ---------- MÉTODOS AUXILIARES ----------
+    /**
+     * Método que exibe o menu de reprodução de conteúdo.
+     * 
+     * @return Uma lista com o tipo e o nome do conteúdo a reproduzir.
+     */
     private static List<String> mostrarReproduzirConteudo() {
         List<String> dados = new ArrayList<>();
-        System.out.println("\n▶️ Reproduzir conteúdo");
+        System.out.println("\nReproduzir conteúdo");
         System.out.println("1. Playlist");
         System.out.println("2. Música");
         System.out.println("3. Álbum");
@@ -195,6 +242,11 @@ public class UserView implements ObserverM {
         return dados;
     }
 
+    /**
+     * Método que pergunta ao utilizador o modo de reprodução.
+     * 
+     * @return O modo de reprodução escolhido pelo utilizador.
+     */
     private static String perguntarModoReproducao() {
         System.out.println("Escolha o modo de reprodução:");
         System.out.println("1. Normal");
@@ -205,13 +257,18 @@ public class UserView implements ObserverM {
             switch (opcao) {
                 case "1" -> { return "normal"; }
                 case "2" -> { return "aleatorio"; }
-                default -> System.out.println("❌ Opção inválida. Escolha 1 ou 2.");
+                default -> System.out.println("Opção inválida. Escolha 1 ou 2.");
             }
         }
     }
 
+    /**
+     * Método que pergunta ao utilizador a ação a realizar na reprodução.
+     * 
+     * @return A ação escolhida pelo utilizador.
+     */
     private static String perguntarAcaoReproducao() {
-        System.out.println("\n🎵 Ações disponíveis:");
+        System.out.println("\nAções disponíveis:");
         System.out.println("A - Avançar");
         System.out.println("R - Retroceder");
         System.out.println("F - Adicionar/Remover Favorito");
