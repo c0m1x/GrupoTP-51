@@ -4,6 +4,10 @@ import model.*;
 
 
 import org.junit.jupiter.api.Test;
+
+import exceptions.PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException;
+import exceptions.PlaylistErroException;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.ArrayList;
@@ -50,27 +54,43 @@ public class userTests {
         assertFalse(u.isFree());
         assertTrue(u.podeCriarPlaylist());
     }
-
     @Test
-    public void testAdicionarPlaylist() {
-        Utilizador u = new Utilizador();
-        Playlist p1 = new Playlist("Chill");
-        u.adicionarPlaylist(p1);
+    public void testAdicionarPlaylistPrivada() {
+        Utilizador u = new Utilizador("Ana", "ana@email.com", "Rua B", new PremiumBase());
+        Playlist p = new Playlist("Rock");
+
+        try {
+            u.adicionarPlaylist(p);
+        } catch (PlaylistErroException | PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException e) {
+            fail("Não deveria lançar exceção: " + e.getMessage());
+        }
 
         assertEquals(1, u.getPlaylistsPrivadas().size());
-        assertEquals("Chill", u.getPlaylistsPrivadas().get(0).getNome());
+        assertEquals("Rock", u.getPlaylistsPrivadas().get(0).getNome());
+    }
+    
+    @Test
+    public void testAdicionarPlaylistFreeLancaExcecao() {
+        Utilizador u = new Utilizador("Carlos", "carlos@email.com", "Rua C", new Free());
+        Playlist p = new Playlist("Pop");
+
+        Exception thrown = assertThrows(
+            PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException.class,
+            () -> u.adicionarPlaylist(p)
+        );
+
+        assertEquals("Utilizadores com plano Free não podem criar playlists.", thrown.getMessage());
     }
 
     @Test
-    public void testAdicionarPlaylistDuplicadaLancaErro() {
-        Utilizador u = new Utilizador();
-        Playlist p1 = new Playlist("Chill");
-        u.adicionarPlaylist(p1);
+    public void testCloneDoUtilizador() {
+        Utilizador u1 = new Utilizador("João", "joao@email.com", "Rua 123", new Free());
+        Utilizador u2 = u1.clone();
 
-        IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class, () -> {
-            u.adicionarPlaylist(new Playlist("Chill"));
-        });
-
-        assertEquals("A playlist já existe nas playlists privadas do utilizador.", thrown.getMessage());
+        assertNotSame(u1, u2);
+        assertEquals(u1, u2);
+        assertEquals("João", u2.getNome());
     }
+
+    
 }
