@@ -10,11 +10,19 @@ public class musicTests {
 
     private Musica musica;
 
+    /**
+     * Configuração inicial para os testes.
+     * Cria uma instância de Musica com valores padrão.
+     */
     @BeforeEach
     public void setUp() {
         musica = new Musica("Nome", "Artista", "Editora", "Letra", "C D E", "Pop", 3.5);
     }
 
+    /**
+     * Testa a criação de um objeto Musica com o construtor vazio.
+     * Verifica se os valores padrão são atribuídos corretamente.
+     */
     @Test
     public void testConstrutorVazio() {
         Musica m = new Musica();
@@ -28,6 +36,10 @@ public class musicTests {
         assertEquals(0, m.getContador());
     }
 
+    /**
+     * Testa a criação de um objeto Musica com o construtor que recebe parâmetros.
+     * Verifica se os valores atribuídos são corretamente recuperados.
+     */
     @Test
     public void testConstrutorParametros() {
         assertEquals("Nome", musica.getNome());
@@ -40,6 +52,10 @@ public class musicTests {
         assertEquals(0, musica.getContador());
     }
 
+    /**
+    * Testa o método clone da classe Musica.
+    * Verifica se o objeto clonado é igual ao original mas não é o mesmo objeto (referência diferente).
+    */
     @Test
     public void testClone() {
         Musica clone = musica.clone();
@@ -47,6 +63,10 @@ public class musicTests {
         assertNotSame(musica, clone);
     }
 
+    /**
+    * Testa o método equals da classe Musica.
+    * Verifica igualdade baseada em nome e artista, e que objetos diferentes, nulos ou de outras classes não são iguais.
+    */
     @Test
     public void testEquals() {
         Musica igual = new Musica("Nome", "Artista", "OutraEditora", "OutraLetra", "X Y Z", "OutroGenero", 10.0);
@@ -57,6 +77,10 @@ public class musicTests {
         assertNotEquals(musica, new Object());
     }
 
+    /**
+    * Testa o método registarReproducao da classe Musica.
+    * Verifica se o contador de reproduções é incrementado corretamente.
+    */
     @Test
     public void testRegistarReproducao() {
         assertEquals(0, musica.getContador());
@@ -64,6 +88,10 @@ public class musicTests {
         assertEquals(1, musica.getContador());
     }
 
+    /**
+    * Testa os métodos setters e getters da classe Musica.
+    * Verifica se os valores atribuídos via setters são corretamente recuperados pelos getters.
+    */
     @Test
     public void testSettersAndGetters() {
         musica.setNome("Nova");
@@ -85,6 +113,10 @@ public class musicTests {
         assertEquals(10, musica.getContador());
     }
 
+    /**
+    * Testa o método toString da classe Musica.
+    * Verifica se a string gerada contém informações essenciais da música.
+    */
     @Test
     public void testToStringNotEmpty() {
         String toString = musica.toString();

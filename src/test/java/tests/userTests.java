@@ -19,6 +19,10 @@ import java.util.List;
 
 public class userTests {
 
+    /**
+     * Testa a criação de um objeto {@link Utilizador} com o construtor vazio.
+     * Verifica se os valores padrão são atribuídos corretamente.
+     */
     @Test
     public void testConstrutorComParametros() {
         PlanoSubscricao plano = new Free(); 
@@ -30,6 +34,10 @@ public class userTests {
         assertEquals(plano, u.getPlano());
     }
 
+    /**
+    * Testa os métodos setters e getters da classe {@link Utilizador}.
+    * Verifica se os valores atribuídos são corretamente recuperados.
+    */
     @Test
     public void testSettersAndGetters() {
         Utilizador u = new Utilizador();
@@ -42,6 +50,10 @@ public class userTests {
         assertEquals("Av. Central", u.getMorada());
     }
 
+    /**
+    * Testa os métodos {@code isFree} e {@code podeCriarPlaylist} da classe {@link Utilizador}.
+    * Verifica o comportamento correto conforme o tipo do plano de subscrição.
+    */
     @Test
     public void testIsFreeAndPodeCriarPlaylist() {
         Utilizador u = new Utilizador();
@@ -54,6 +66,11 @@ public class userTests {
         assertFalse(u.isFree());
         assertTrue(u.podeCriarPlaylist());
     }
+
+    /**
+    * Testa a adição de uma playlist privada para um utilizador com plano Premium.
+    * Verifica se a playlist é adicionada corretamente sem exceções.
+    */
     @Test
     public void testAdicionarPlaylistPrivada() {
         Utilizador u = new Utilizador("Ana", "ana@email.com", "Rua B", new PremiumBase());
@@ -69,6 +86,10 @@ public class userTests {
         assertEquals("Rock", u.getPlaylistsPrivadas().get(0).getNome());
     }
     
+    /**
+    * Testa a tentativa de adicionar uma playlist privada para um utilizador com plano Free.
+    * Espera-se que seja lançada a exceção {@link PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException}.
+    */
     @Test
     public void testAdicionarPlaylistFreeLancaExcecao() {
         Utilizador u = new Utilizador("Carlos", "carlos@email.com", "Rua C", new Free());
@@ -82,6 +103,10 @@ public class userTests {
         assertEquals("Utilizadores com plano Free não podem criar playlists.", thrown.getMessage());
     }
 
+    /**
+    * Testa o método clone da classe {@link Utilizador}.
+    * Verifica se o objeto clonado é igual ao original, mas com referência diferente.
+    */
     @Test
     public void testCloneDoUtilizador() {
         Utilizador u1 = new Utilizador("João", "joao@email.com", "Rua 123", new Free());
