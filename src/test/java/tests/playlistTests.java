@@ -4,6 +4,9 @@ import model.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import exceptions.PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException;
+import exceptions.PlaylistErroException;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class playlistTests {
@@ -16,32 +19,37 @@ public class playlistTests {
     @BeforeEach
     public void setUp() {
         playlist = new Playlist("Favoritas");
-
+    
         musica1 = new Musica(
             "Música A", "Artista X", "Editora1",
             "Letra da música A", "C D E", "Pop",
             200.0
         );
-
+    
         musica2 = new Musica(
             "Música B", "Artista Y", "Editora2",
             "Letra da música B", "E F G", "Rock",
             180.0
         );
-
+    
         playlist.adicionarMusica(musica1);
         playlist.adicionarMusica(musica2);
-
+    
         utilizador = new Utilizador(
             "João", 
             "joao123@gmail.com", 
             "Rua das Flores, nº 317", 
             new PremiumTop()
         );
-
-        utilizador.setPlano(new PremiumTop());
-        utilizador.adicionarPlaylist(playlist);
+    
+        try {
+            utilizador.setPlano(new PremiumTop());
+            utilizador.adicionarPlaylist(playlist);
+        } catch (PlaylistErroException | PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException e) {
+            fail("Falha ao preparar setup: " + e.getMessage());
+        }
     }
+
 
     @Test
     public void testAdicionarMusica() {

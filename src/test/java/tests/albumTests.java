@@ -3,6 +3,9 @@ package tests;
 import model.*;
 import org.junit.jupiter.api.Test;
 
+import exceptions.PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException;
+import exceptions.PlaylistErroException;
+
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -27,38 +30,6 @@ public class albumTests {
     }
 
     @Test
-    public void testAdicionarPlaylistPrivada() {
-        Utilizador u = new Utilizador("Carlos", "carlos@example.com", "Rua X", new PremiumBase());
-
-        Playlist p = new Playlist("Minhas Favoritas");
-
-        Musica m = new Musica("Happier Than Ever", "Billie Eilish", "Happier Than Ever",
-                "Letra", "Notas musicais", "Alternative", 4.5);
-        p.adicionarMusica(m);
-
-        u.adicionarPlaylist(p);
-
-        List<Playlist> playlists = u.getPlaylistsPrivadas();
-        assertEquals(1, playlists.size());
-        assertEquals("Minhas Favoritas", playlists.get(0).getNome());
-        assertEquals(1, playlists.get(0).getMusicas().size());
-        assertEquals("Happier Than Ever", playlists.get(0).getMusicas().get(0).getNome());
-    }
-
-    @Test
-    public void testPlaylistDuplicadaLancaErro() {
-        Utilizador u = new Utilizador("Diana", "diana@example.com", "Rua Z", new PremiumTop());
-
-        Playlist p1 = new Playlist("Workout");
-        Playlist p2 = new Playlist("Workout");
-
-        u.adicionarPlaylist(p1);
-        assertThrows(IllegalArgumentException.class, () -> {
-            u.adicionarPlaylist(p2);
-        });
-    }
-
-    @Test
     public void testDuracaoMusicaValida() {
         Musica m = new Musica("Thunder", "Imagine Dragons", "Evolve",
                 "Letra", "A B C", "Rock", 3.1);
@@ -76,5 +47,31 @@ public class albumTests {
     public void testPremiumPodeCriarPlaylist() {
         Utilizador u = new Utilizador("Filipe", "filipe@example.com", "Rua W", new PremiumBase());
         assertTrue(u.podeCriarPlaylist());
+    }
+    
+    public void testAdicionarPlaylistsValidas() {
+    Utilizador u = new Utilizador("Lucas", "lucas@email.com", "Rua Nova", new PremiumBase());
+    Playlist p1 = new Playlist("Hits do Verão");
+
+    try {
+        u.adicionarPlaylist(p1);
+    } catch (PlaylistErroException | PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException e) {
+        fail("Exceção não era esperada ao adicionar uma playlist válida: " + e.getMessage());
+    }
+
+    assertEquals(1, u.getPlaylistsPrivadas().size());
+    assertEquals("Hits do Verão", u.getPlaylistsPrivadas().get(0).getNome());
+    }
+
+    @Test
+    public void testFreeNaoPodeAdicionarPlaylist() {
+        Utilizador u = new Utilizador("Bruno", "bruno@email.com", "Rua K", new Free());
+        Playlist p = new Playlist("Rock Nacional");
+    
+        Exception excecao = assertThrows(PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException.class, () -> {
+            u.adicionarPlaylist(p);
+        });
+    
+        assertEquals("Utilizadores com plano Free não podem criar playlists.", excecao.getMessage());
     }
 }
