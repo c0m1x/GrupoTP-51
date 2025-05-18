@@ -52,11 +52,10 @@ public class ControllerUser extends ObservableM implements ObserverM {
                 }
             }
             case "2" -> notificarObservers("PEDIR_DADOS_REPRODUZIR");
-            case "3" -> notificarObservers("PEDIR_DADOS_GERAR_PLAYLIST_AUTOMATICA");
-            case "4" -> listarBiblioteca();
-            case "5" -> notificarObservers("PEDIR_DADOS_ADICIONAR_PLAYLIST");
-            case "6" -> notificarObservers("PEDIR_DADOS_ADICIONAR_ALBUM");
-            case "7" -> {
+            case "3" -> listarBiblioteca();
+            case "4" -> notificarObservers("PEDIR_DADOS_ADICIONAR_PLAYLIST");
+            case "5" -> notificarObservers("PEDIR_DADOS_ADICIONAR_ALBUM");
+            case "6" -> {
                 try {
                     notificarObservers("Pontos acumulados: " + gestor.getPontosUtilizadorAtual());
                 } catch (UtilizadorNaoExisteException e) {
