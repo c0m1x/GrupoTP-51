@@ -485,7 +485,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         }
     
         if (!temPlaylists && !temFavoritos) {
-            sb.append("\nℹ️ O utilizador não tem playlists privadas.\n");
+            sb.append("\nO utilizador não tem playlists privadas.\n");
         }
     
         if (temAlbuns) {

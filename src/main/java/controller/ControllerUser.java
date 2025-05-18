@@ -70,11 +70,11 @@ public class ControllerUser extends ObservableM implements ObserverM{
         try {
             gestor.adicionarPlaylistDoSistemaAoUtilizador(nomePlaylist);
         } catch (PlaylistNaoExisteException e) {
-            notificarObservers("Playlist não existe no sistema: " + e.getMessage());
+            notificarObservers("Playlist não existe no sistema");
         } catch (PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException e) {
             notificarObservers("Apenas utilizadores premium podem adicionar playlists do sistema.");
         } catch (PlaylistErroException e) {
-            notificarObservers("Erro ao adicionar playlist: " + e.getMessage());
+            notificarObservers("Erro ao adicionar playlist");
         }
     }
 
@@ -82,7 +82,7 @@ public class ControllerUser extends ObservableM implements ObserverM{
         try {
             gestor.adicionarAlbumABiblioteca(nomeAlbum);
         } catch (AlbumNaoExisteException e) {
-            notificarObservers("Album não existe no sistema: " + e.getMessage());
+            notificarObservers("Album não existe no sistema");
         } catch (PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException e) {
             notificarObservers("Apenas utilizadores premium podem adicionar playlists do sistema.");
         } catch (AlbumExisteException e) {

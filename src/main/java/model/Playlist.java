@@ -114,6 +114,13 @@ public class Playlist implements Playable, Serializable {
         return new Playlist(this);
     }
 
+    /**
+     * Compara esta playlist com outro objeto para verificar igualdade.
+     *
+     * @param o Objeto a comparar com esta playlist.
+     * @return true se o objeto for uma Playlist com o mesmo nome e músicas; false caso contrário.
+     */
+    @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
@@ -121,12 +128,29 @@ public class Playlist implements Playable, Serializable {
         return this.nome.equals(p.getNome()) && this.musicas.equals(p.musicas);
     }
 
+    /**
+     * Gera um código hash para a playlist, consistente com o método equals.
+     *
+     * @return Código hash inteiro representando esta playlist.
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(nome, musicas);
+    }
+
+    /**
+     * Retorna uma representação textual da playlist.
+     *
+     * @return String representando a playlist.
+     */
+    @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("Nome da Playlist: ").append(this.nome).append("\n");
         sb.append(this.musicas.toString());
         return sb.toString();
     }
+
 
     // Métodos da interface Playable
 

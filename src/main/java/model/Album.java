@@ -135,6 +135,16 @@ public class Album implements Playable, Serializable {
     }
 
     /**
+     * Gera um código hash para o álbum, consistente com o método equals.
+     *
+     * @return Código hash inteiro representando este álbum.
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(nome, artista, musicas);
+    }
+
+    /**
      * Retorna a representação em string do álbum, incluindo suas músicas.
      *
      * @return String descritiva do álbum.
