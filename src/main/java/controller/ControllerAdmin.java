@@ -17,7 +17,7 @@ public class ControllerAdmin extends ObservableM implements ObserverM{
     @Override
     public void update(ObservableM source, Object dados) {
         if (dados instanceof String msg && msg.startsWith("ADMIN:")) {
-            this.notificarObservers(msg.substring(6)); // remove "ADMIN:"
+            this.notificarObservers(msg.substring(6)); 
         }
     }
 
@@ -52,7 +52,7 @@ public class ControllerAdmin extends ObservableM implements ObserverM{
         try {
             gestor.criarAlbum(nomeAlbum, artista, dadosMusicas);
         } catch (AlbumExisteException e) {
-            notificarObservers("❌ " + e.getMessage());
+            notificarObservers("Album já existe");
         }
     }
     

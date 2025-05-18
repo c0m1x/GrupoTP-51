@@ -98,7 +98,7 @@ public class Controller extends ObservableM implements ObserverM {
             case "FREE" -> new Free();
             case "PREMIUMBASE" -> new PremiumBase();
             case "PREMIUMTOP" -> new PremiumTop();
-            default -> new Free(); // Nunca deve acontecer se a validação for correta
+            default -> new Free(); 
         };
         try {
             gestor.criarUtilizador(nome, email, morada, plano);

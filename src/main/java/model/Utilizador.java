@@ -4,6 +4,8 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+
 import exceptions.*;
 
 /**
@@ -258,6 +260,16 @@ public class Utilizador implements Serializable {
                this.plano.equals(u.getPlano()) &&
                this.biblioteca.equals(u.getBiblioteca()) &&
                this.getHistorico().equals(u.getHistorico());
+    }
+
+    /**
+     * Gera um código hash para o utilizador, consistente com o método equals.
+     *
+     * @return Código hash inteiro representando este utilizador.
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(nome, email, morada, plano, biblioteca, historico);
     }
 
     /**
