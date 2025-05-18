@@ -12,6 +12,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class albumTests {
 
+    /**
+     * Testa a criação de objetos {@link Musica} e {@link Utilizador} com diferentes planos de subscrição.
+     * Verifica se os valores atribuídos são corretamente recuperados e se o método {@code isFree()} funciona.
+     */
     @Test
     public void testCriarMusicasEUtilizadores() {
         Musica m1 = new Musica("Shape of You", "Ed Sheeran", "Divide",
@@ -29,6 +33,10 @@ public class albumTests {
         assertFalse(u2.isFree());
     }
 
+    /**
+     * Testa a criação de uma playlist e a adição de músicas a ela.
+     * Verifica se as músicas foram corretamente adicionadas à playlist.
+     */
     @Test
     public void testDuracaoMusicaValida() {
         Musica m = new Musica("Thunder", "Imagine Dragons", "Evolve",
@@ -37,18 +45,32 @@ public class albumTests {
         assertTrue(m.getDuracao() > 0);
     }
 
+    /**
+     * Testa a criação de uma playlist e a adição de músicas a ela.
+     * Verifica se as músicas foram corretamente adicionadas à playlist.
+     */
     @Test
     public void testFreeNaoPodeCriarPlaylist() {
         Utilizador u = new Utilizador("Eva", "eva@example.com", "Rua Y", new Free());
         assertFalse(u.podeCriarPlaylist());
     }
 
+    /**
+     * Testa a criação de uma playlist e a adição de músicas a ela.
+     * Verifica se as músicas foram corretamente adicionadas à playlist.
+     */
     @Test
     public void testPremiumPodeCriarPlaylist() {
         Utilizador u = new Utilizador("Filipe", "filipe@example.com", "Rua W", new PremiumBase());
         assertTrue(u.podeCriarPlaylist());
     }
-    
+
+
+    /**
+     * Testa a adição de uma playlist a um utilizador com plano Free.
+     * Espera-se que uma exceção seja lançada.
+     */
+    @Test
     public void testAdicionarPlaylistsValidas() {
     Utilizador u = new Utilizador("Lucas", "lucas@email.com", "Rua Nova", new PremiumBase());
     Playlist p1 = new Playlist("Hits do Verão");
@@ -63,15 +85,19 @@ public class albumTests {
     assertEquals("Hits do Verão", u.getPlaylistsPrivadas().get(0).getNome());
     }
 
+    /**
+     * Testa a adição de uma playlist a um utilizador com plano Free.
+     * Espera-se que uma exceção seja lançada.
+     */
     @Test
     public void testFreeNaoPodeAdicionarPlaylist() {
         Utilizador u = new Utilizador("Bruno", "bruno@email.com", "Rua K", new Free());
         Playlist p = new Playlist("Rock Nacional");
-    
+
         Exception excecao = assertThrows(PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException.class, () -> {
             u.adicionarPlaylist(p);
         });
-    
+
         assertEquals("Utilizadores com plano Free não podem criar playlists.", excecao.getMessage());
     }
 }

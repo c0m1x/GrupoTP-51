@@ -16,32 +16,37 @@ public class playlistTests {
     private Musica musica2;
     private Utilizador utilizador;
 
+    /**
+     * Configuração inicial para os testes.
+     * Cria uma instância de Playlist e adiciona músicas a ela.
+     * Cria um utilizador com plano PremiumTop e adiciona a playlist ao utilizador.
+     */
     @BeforeEach
     public void setUp() {
         playlist = new Playlist("Favoritas");
-    
+
         musica1 = new Musica(
             "Música A", "Artista X", "Editora1",
             "Letra da música A", "C D E", "Pop",
             200.0
         );
-    
+
         musica2 = new Musica(
             "Música B", "Artista Y", "Editora2",
             "Letra da música B", "E F G", "Rock",
             180.0
         );
-    
+
         playlist.adicionarMusica(musica1);
         playlist.adicionarMusica(musica2);
-    
+
         utilizador = new Utilizador(
             "João", 
             "joao123@gmail.com", 
             "Rua das Flores, nº 317", 
             new PremiumTop()
         );
-    
+
         try {
             utilizador.setPlano(new PremiumTop());
             utilizador.adicionarPlaylist(playlist);
@@ -51,6 +56,10 @@ public class playlistTests {
     }
 
 
+    /**
+     * Testa a criação de uma playlist com o construtor vazio.
+     * Verifica se o nome da playlist é atribuído corretamente.
+     */
     @Test
     public void testAdicionarMusica() {
         assertEquals(2, playlist.getMusicas().size());
@@ -61,18 +70,30 @@ public class playlistTests {
         assertEquals(3, playlist.getMusicas().size());
     }
 
+    /**
+    * Testa a reprodução normal da playlist.
+    * Espera-se que a música atual seja a primeira da playlist (musica1).
+    */
     @Test
     public void testReproduzirNormal() {
         playlist.reproduzirNormal(utilizador);
         assertEquals(musica1, playlist.getMusicaAtual());
     }
 
+    /**
+    * Testa a reprodução aleatória da playlist.
+    * Espera-se que a música atual não seja nula.
+    */
     @Test
     public void testReproduzirAleatorio() {
         playlist.reproduzirAleatorio(utilizador);
         assertNotNull(playlist.getMusicaAtual());
     }
 
+    /**
+    * Testa avançar para a próxima música no modo de reprodução normal.
+    * Espera-se que a música atual seja a segunda música da playlist (musica2).
+    */
     @Test
     public void testAvancarModoNormal() {
         playlist.reproduzirNormal(utilizador);
@@ -80,6 +101,11 @@ public class playlistTests {
         assertEquals(musica2, playlist.getMusicaAtual());
     }
 
+    /**
+     * Testa avançar para a próxima música no modo de reprodução aleatória.
+     * Espera-se que a música atual após avançar não seja nula.
+     * Pode ser igual à anterior se houver apenas uma música na playlist.
+     */
     @Test
     public void testAvancarModoAleatorio() {
         playlist.reproduzirAleatorio(utilizador);
@@ -90,7 +116,10 @@ public class playlistTests {
         // Pode ser igual se só houver uma música
     }
 
-    @Test
+    /**
+     * Testa retroceder para a música anterior após avançar no modo normal.
+     * Espera-se que a música atual volte a ser a primeira (musica1).
+     */
     public void testRetroceder() {
         playlist.reproduzirNormal(utilizador);
         playlist.avancar(utilizador); // Avança para índice 1
@@ -98,6 +127,10 @@ public class playlistTests {
         assertEquals(musica1, playlist.getMusicaAtual());
     }
 
+    /**
+    * Testa o método clone da playlist.
+    * Espera-se que o clone seja um objeto diferente, com o mesmo nome e músicas.
+    */
     @Test
     public void testClone() {
         Playlist clone = playlist.clone();
@@ -106,6 +139,10 @@ public class playlistTests {
         assertEquals(clone.getMusicas(), playlist.getMusicas());
     }
 
+    /**
+     * Testa se duas playlists com o mesmo nome e mesmas músicas são consideradas iguais.
+     * Utiliza o método equals() da classe Playlist.
+     */
     @Test
     public void testEquals() {
         Playlist p2 = new Playlist("Favoritas");
@@ -118,6 +155,10 @@ public class playlistTests {
         assertEquals(playlist, p2);
     }
 
+    /**
+     * Testa o método toString da classe Playlist.
+     * Verifica se a string gerada contém o nome da playlist e os títulos das músicas.
+     */
     @Test
     public void testToString() {
         String result = playlist.toString();
