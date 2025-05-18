@@ -94,8 +94,12 @@ public class ControllerUser extends ObservableM implements ObserverM{
         try {
             gestor.iniciarReproducao(tipo, id, modo);
             notificarObservers("REPRODUCAO_INICIADA:" + tipo + ":" + id + ":" + modo);
-        } catch (Exception e) {
-            notificarObservers("Erro ao reproduzir: " + e.getMessage());
+        } catch (AlbumNaoExisteException e) {
+            notificarObservers("Album não existe");
+        }catch(MusicaNaoExisteException e){
+            notificarObservers("Musica não existe");
+        }catch(PlaylistNaoExisteException e){
+            notificarObservers("Playlist nao exxiste exception");
         }
     }
 
