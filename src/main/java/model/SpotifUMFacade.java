@@ -508,16 +508,19 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     }
 
     public String getNomeMusicaAtual() {
-        return getMusicaAtual().getNome();
+        Musica atual = getMusicaAtual();
+        return (atual != null) ? atual.getNome() : "Nenhuma música em reprodução";
     }
-
+    
     public String getLetraMusicaAtual(){
-        return getMusicaAtual().getLetra();
+        Musica atual = getMusicaAtual();
+        if (atual == null) {
+            return "Nenhuma música em reprodução";
+        }
+        return atual.getLetra();
     }
 
 
-    
-    
     
     //------------------------ESTATISTICAS-------------------------------------------//
 
