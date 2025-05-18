@@ -6,6 +6,12 @@ import java.time.LocalDate;
 import java.util.*;
 import observer.*;
 
+/**
+ * Classe que representa a fachada principal do sistema SpotifUM.
+ * Atua como ponto de entrada para gerir utilizadores, álbuns e playlists.
+ * Responsável por operações de login, criação de utilizadores, 
+ * adição de playlists, reprodução de faixas e persistência de dados.
+ */
 public class SpotifUMFacade extends ObservableM implements Serializable {
     private Playable conteudoEmReproducao;
     private Utilizador UtilizadorAtual;
@@ -17,6 +23,9 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     private static final String FICHEIRO_ALBUNS = "albuns.bin";
     private static final String FICHEIRO_PLAYLISTS = "playlists.bin";
 
+    /**
+     * Construtor por omissão. Inicializa as estruturas de dados.
+     */
     public SpotifUMFacade() {
         try {
             this.utilizadores = DadosData.carregarDeFicheiroBinario(FICHEIRO_UTILIZADORES);
@@ -42,7 +51,12 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         this.UtilizadorAtual = null;
     }
 
-    // Sessão
+    /**
+    * Autentica um utilizador no sistema.
+    *
+    * @param email Email do utilizador a autenticar
+    * @throws UtilizadorNaoExisteException Se o utilizador com o email fornecido não existir
+    */
     public void login(String email) throws UtilizadorNaoExisteException {
         Utilizador u = utilizadores.get(email);
         if (u != null) {
@@ -53,12 +67,20 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         }
     }
 
-    // Utilizadores
+    /**
+    * Guarda a informação dos utilizadores num ficheiro binário.
+    *
+    * @throws ErroGuardarFicheiroException Se ocorrer um erro ao guardar os dados
+    */
     public void guardarUtilizadores() throws ErroGuardarFicheiroException {
         DadosData.guardarEmFicheiroBinario(FICHEIRO_UTILIZADORES, this.utilizadores);
     }
     
-
+    /**
+    * Devolve uma cópia do mapa de utilizadores.
+    *
+    * @return Mapa com os utilizadores (clonados) indexados por email
+    */
     public Map<String, Utilizador> getUtilizadorMap() {
         Map<String, Utilizador> res = new HashMap<>();
         for (Map.Entry<String, Utilizador> entry : this.utilizadores.entrySet()) {
@@ -67,10 +89,25 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         return res;
     }
 
+    
+    /**
+    * Verifica se existe um utilizador com o email especificado.
+    *
+    * @param email Email a verificar
+    * @return true se existir, false caso contrário
+    */
     public boolean existeUtilizador(String email) {
         return utilizadores.containsKey(email);
     }
 
+    /**
+     * Regista um novo utilizador no sistema.
+     *
+     * @param nome  Nome do utilizador
+     * @param email Email do utilizador (chave única)
+     * @param morada Morada do utilizador
+     * @param plano Plano de subscrição ("Premium" ou outro)
+     */
     public void criarUtilizador(String nome, String email, String morada, PlanoSubscricao plano) throws UtilizadorExisteException, ErroGuardarFicheiroException{
         if (existeUtilizador(email)) {
             throw new UtilizadorExisteException("Já existe um utilizador com esse email.");
@@ -82,6 +119,10 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     }
     
 
+    /**
+    * Lista todos os utilizadores registados e envia a informação aos observadores.
+    * Caso não existam utilizadores registados, notifica os observadores com uma mensagem apropriada.
+    */
     public void listarUtilizadores() {
         if (utilizadores.isEmpty()) {
             notificarObservers("Nenhum Utilizador Registado");
@@ -99,6 +140,13 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         notificarObservers(sb.toString());
     }
 
+
+    /**
+    * Verifica se o utilizador atual pode criar uma playlist.
+    *
+    * @return true se puder criar, false caso contrário
+    * @throws UtilizadorNaoPodeCriarPlaylistException Se o utilizador atual não estiver autorizado a criar playlists
+    */
     public boolean podeUtilizadorCriarPlaylist() throws UtilizadorNaoPodeCriarPlaylistException{
         if(UtilizadorAtual != null && UtilizadorAtual.podeCriarPlaylist()){
             return true;
@@ -107,11 +155,22 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         }
     }
 
+    /**
+    * Devolve uma cópia do utilizador atualmente autenticado.
+    *
+    * @return Clone do utilizador atual, ou null se não houver nenhum autenticado
+    */
     public Utilizador getUtilizadorAtual() {
         if (this.UtilizadorAtual == null) return null;
         return this.UtilizadorAtual.clone(); 
     }
     
+    /**
+    * Obtém os pontos do plano do utilizador atualmente autenticado.
+    *
+    * @return Número de pontos do plano
+    * @throws UtilizadorNaoExisteException Se não houver utilizador autenticado
+    */
     public int getPontosUtilizadorAtual() throws UtilizadorNaoExisteException{
         if (UtilizadorAtual == null) throw new UtilizadorNaoExisteException ("Nenhum utilizador com sessão iniciada.");
         return UtilizadorAtual.getPlano().getPontos();
@@ -119,11 +178,24 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     
     
 
-    // Álbuns
+    /**
+    * Guarda o mapa de álbuns num ficheiro binário.
+    *
+    * @throws ErroGuardarFicheiroException Se ocorrer um erro durante a gravação do ficheiro
+    */
     public void guardarAlbuns() throws ErroGuardarFicheiroException{
         DadosData.guardarEmFicheiroBinario(FICHEIRO_ALBUNS, this.albuns);
     }
 
+    /**
+    * Cria um novo álbum com um conjunto de músicas.
+    *
+    * @param nome Nome do álbum
+    * @param artista Nome do artista
+    * @param dadosMusicas Lista com os dados das músicas
+    * @throws AlbumExisteException Se já existir um álbum com o mesmo nome
+    * @throws ErroGuardarFicheiroException Se ocorrer um erro ao guardar o ficheiro
+    */
     public void criarAlbum(String nome, String artista, List<List<String>> dadosMusicas)
             throws AlbumExisteException, ErroGuardarFicheiroException {
     
@@ -142,6 +214,12 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         this.notificarObservers("ADMIN: Álbum criado com sucesso");
     }
 
+    /**
+    * Cria uma instância de música a partir de dados.
+    *
+    * @param dados Lista com os atributos da música
+    * @return Instância de Musica ou MusicaMultimedia, consoante os dados
+    */
     private Musica criarMusicaAPartirDeDados(List<String> dados) {
         String nome = dados.get(0);
         String artista = dados.get(1);
@@ -168,7 +246,9 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     }
     
     
-
+    /**
+     * Lista todos os álbuns registados com as respetivas músicas e envia para os observadores.
+     */
     public void listarAlbuns() {
         if (albuns.isEmpty()) {
             notificarObservers("Nenhum álbum criado.");
@@ -195,12 +275,26 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         notificarObservers(sb.toString());
     }
     
-
+    /**
+    * Procura e devolve um álbum pelo seu nome.
+    *
+    * @param nome Nome do álbum
+    * @return Álbum correspondente ou null se não existir
+    */
     public Album procurarAlbum(String nome) {
         return albuns.get(nome);
     }
 
 
+    /**
+    * Procura uma música dentro de um álbum específico.
+    *
+    * @param nomeAlbum Nome do álbum
+    * @param nomeMusica Nome da música
+    * @return Música encontrada
+    * @throws AlbumNaoExisteException Se o álbum não existir
+    * @throws MusicaNaoExisteException Se a música não existir no álbum
+    */
     public Musica procurarMusica(String nomeAlbum, String nomeMusica) throws AlbumNaoExisteException, MusicaNaoExisteException {
         Album album = albuns.get(nomeAlbum);
         if (album == null) {
@@ -216,6 +310,16 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         throw new MusicaNaoExisteException("Música não encontrada");
     }
 
+
+    /**
+    * Adiciona um álbum da biblioteca do sistema ao utilizador atual, se este tiver um plano premium.
+    *
+    * @param nomeAlbum Nome do álbum a adicionar
+    * @throws AlbumNaoExisteException Se o álbum não existir
+    * @throws PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException Se o plano do utilizador não permitir adicionar playlists do sistema
+    * @throws ErroGuardarFicheiroException Se ocorrer um erro ao guardar os dados do utilizador
+    * @throws AlbumExisteException Se o álbum já estiver na biblioteca do utilizador
+    */
     public void adicionarAlbumABiblioteca(String nomeAlbum)throws AlbumNaoExisteException,
     PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException,ErroGuardarFicheiroException,AlbumExisteException{
         
@@ -232,11 +336,30 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         this.notificarObservers("USER:Playlist adicionada com sucesso ao User");
     }
 
-    // Playlists
+    
+    /**
+     * Guarda as playlists num ficheiro binário.
+     *
+     * @throws ErroGuardarFicheiroException Se ocorrer um erro ao guardar o ficheiro
+     */
     public void guardarPlaylists() throws ErroGuardarFicheiroException{
             DadosData.guardarEmFicheiroBinario(FICHEIRO_PLAYLISTS, playlists);
         }
 
+    
+    /**
+     * Cria uma nova playlist com um conjunto de músicas.
+     *
+     * @param nome Nome da playlist
+     * @param dadosMusicas Lista com os dados das músicas
+     * @param publica Indica se a playlist é pública ou privada
+     * @throws PlanoSoPermiteCriarPlaylistsPrivadasException Se o plano do utilizador não permitir criar playlists públicas
+     * @throws AlbumNaoExisteException Se o álbum não existir
+     * @throws MusicaNaoExisteException Se a música não existir no álbum
+     * @throws ErroGuardarFicheiroException Se ocorrer um erro ao guardar o ficheiro
+     * @throws PlaylistErroException Se ocorrer um erro ao criar a playlist
+     * @throws PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException Se o plano do utilizador não permitir adicionar playlists do sistema
+     */
     public void criarPlaylist(String nome, List<String> dadosMusicas, boolean publica)
             throws PlanoSoPermiteCriarPlaylistsPrivadasException,
                    AlbumNaoExisteException, MusicaNaoExisteException , ErroGuardarFicheiroException,PlaylistErroException,
@@ -273,6 +396,16 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
 
     
 
+    /**
+     * Cria uma nova playlist pública com um conjunto de músicas.
+     *
+     * @param nome Nome da playlist
+     * @param musicasRef Lista com referências às músicas (álbum e título)
+     * @throws PlaylistErroException Se ocorrer um erro ao criar a playlist
+     * @throws AlbumNaoExisteException Se o álbum não existir
+     * @throws MusicaNaoExisteException Se a música não existir no álbum
+     * @throws ErroGuardarFicheiroException Se ocorrer um erro ao guardar o ficheiro
+     */
     public void criarPlaylistPublicaAdmin(String nome, List<List<String>> musicasRef)
         throws PlaylistErroException, AlbumNaoExisteException, MusicaNaoExisteException,ErroGuardarFicheiroException {
 
@@ -298,6 +431,10 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         this.notificarObservers("ADMIN: Playlist criada com sucesso");
     }
 
+    /**
+     * Lista todas as playlists registadas e envia a informação aos observadores.
+     * Caso não existam playlists registadas, notifica os observadores com uma mensagem apropriada.
+     */
     public void listarPlaylists() {
         if (playlists.isEmpty()) {
             notificarObservers("NENHUMA_PLAYLIST");
@@ -315,6 +452,10 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     }
     
 
+    /**
+     * Lista a biblioteca pessoal do utilizador atual, incluindo playlists privadas e álbuns pessoais.
+     * Caso não existam playlists ou álbuns, notifica os observadores com uma mensagem apropriada.
+     */
     public void listarBiblioteca() {
         if (UtilizadorAtual == null) {
             notificarObservers("Utilizador não encontrado.");
@@ -362,7 +503,15 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     
     
     
-
+    /**
+     * Adiciona uma playlist do sistema à biblioteca do utilizador atual.
+     *
+     * @param nomePlaylist Nome da playlist a adicionar
+     * @throws PlaylistNaoExisteException Se a playlist não existir
+     * @throws PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException Se o plano do utilizador não permitir adicionar playlists do sistema
+     * @throws ErroGuardarFicheiroException Se ocorrer um erro ao guardar os dados do utilizador
+     * @throws PlaylistErroException Se ocorrer um erro ao adicionar a playlist
+     */
     public void adicionarPlaylistDoSistemaAoUtilizador(String nomePlaylist) throws PlaylistNaoExisteException,
     PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException,ErroGuardarFicheiroException,PlaylistErroException{
         
@@ -379,6 +528,12 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         this.notificarObservers("USER:Playlist adicionada com sucesso ao User");
     }
 
+    /**
+     * Procura uma playlist pelo seu nome.
+     *
+     * @param nome Nome da playlist
+     * @return Playlist correspondente ou null se não existir
+     */
     public Playlist procurarPlaylist(String nome) {
         if (playlists.containsKey(nome)) {
             return playlists.get(nome);
@@ -400,6 +555,12 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     }
     
     
+    /**
+     * Procura uma música em todos os álbuns registados.
+     *
+     * @param nomeMusica Nome da música a procurar
+     * @return Música correspondente ou null se não existir
+     */
     public Musica procurarMusicaEmTodosAlbuns(String nomeMusica) {
         for (Album album : albuns.values()) {
             for (Musica m : album.getMusicas()) {
@@ -413,6 +574,11 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
 
 
     
+    /**
+     * Verifica se a música atual está na lista de favoritos do utilizador.
+     *
+     * @return true se a música estiver nos favoritos, false caso contrário
+     */
     public boolean musicaEstaNosFavoritos() {
         Musica musica = getMusicaAtual();
         if (UtilizadorAtual == null || musica == null) return false;
@@ -421,6 +587,12 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         return favoritos.getMusicas().contains(musica);
     }
     
+
+    /**
+     * Adiciona ou remove a música atual da lista de favoritos do utilizador.
+     *
+     * @throws ErroGuardarFicheiroException Se ocorrer um erro ao guardar os dados do utilizador
+     */
     public void adicionarOuRemoverFavorito() throws ErroGuardarFicheiroException {
         Musica musica = getMusicaAtual();
         if (UtilizadorAtual == null || musica == null) return;
@@ -441,20 +613,44 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     }
     
 
+    /**
+     * Adiciona uma música à lista de favoritos do utilizador atual.
+     *
+     * @param musica Música a adicionar
+     * @throws ErroGuardarFicheiroException Se ocorrer um erro ao guardar os dados do utilizador
+     */
     public Musica getMusicaAtual() {
         return conteudoEmReproducao != null ? conteudoEmReproducao.getMusicaAtual() : null;
     }
 
+    /**
+     * Avança a música atual na reprodução.
+     */
     public void avancarMusica() {
         if (conteudoEmReproducao != null)
             conteudoEmReproducao.avancar(UtilizadorAtual);
     }
 
+
+    /**
+     * Retrocede a música atual na reprodução.
+     */
     public void retrocederMusica() {
         if (conteudoEmReproducao != null)
             conteudoEmReproducao.retroceder(UtilizadorAtual);
     }
 
+
+    /**
+     * Inicia a reprodução de um conteúdo (álbum, playlist ou música) para o utilizador atual.
+     *
+     * @param tipo Tipo de conteúdo ("album", "playlist" ou "musica")
+     * @param id Identificador do conteúdo (nome do álbum ou playlist)
+     * @param modo Modo de reprodução ("normal" ou "aleatorio")
+     * @throws AlbumNaoExisteException Se o álbum não existir
+     * @throws PlaylistNaoExisteException Se a playlist não existir
+     * @throws MusicaNaoExisteException Se a música não existir
+     */
     public void iniciarReproducao(String tipo, String id, String modo) throws AlbumNaoExisteException,
     PlaylistNaoExisteException,MusicaNaoExisteException{
         if (UtilizadorAtual == null)
@@ -487,17 +683,34 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         this.conteudoEmReproducao = conteudo;
     }
 
+
+    /**
+     * Verifica se a música atual é explícita.
+     *
+     * @return true se a música for explícita, false caso contrário
+     */
     public boolean musicaAtualEhExplicita() {
         Musica m = getMusicaAtual();
         return m instanceof MusicaExplicita;
     }
     
     
+    /**
+     * Verifica se a música atual é multimédia.
+     *
+     * @return true se a música for multimédia, false caso contrário
+     */
     public boolean musicaAtualEhMultimedia() {
         Musica m = getMusicaAtual();
         return m instanceof MusicaMultimedia;
     }
     
+
+    /**
+     * Verifica se a música atual é uma playlist.
+     *
+     * @return true se a música for uma playlist, false caso contrário
+     */
     public String getLinkMusicaAtual() {
         Musica m = getMusicaAtual();
         if (m instanceof MusicaMultimedia) {
@@ -507,11 +720,23 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         return null; 
     }
 
+
+    /**
+     * Verifica se a música atual é uma playlist.
+     *
+     * @return true se a música for uma playlist, false caso contrário
+     */
     public String getNomeMusicaAtual() {
         Musica atual = getMusicaAtual();
         return (atual != null) ? atual.getNome() : "Nenhuma música em reprodução";
     }
     
+
+    /**
+     * Verifica se a música atual é uma playlist.
+     *
+     * @return true se a música for uma playlist, false caso contrário
+     */
     public String getLetraMusicaAtual(){
         Musica atual = getMusicaAtual();
         if (atual == null) {
@@ -525,6 +750,11 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     //------------------------ESTATISTICAS-------------------------------------------//
 
     //1
+    /**
+     * Devolve o nome da música mais reproduzida em todos os álbuns.
+     *
+     * @return Nome da música mais reproduzida ou null se não houver músicas
+     */
     public String musicaMaisReproduzida() {
         
         Musica maisOuvida = null;
@@ -543,6 +773,11 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     }
     
     //2
+    /**
+     * Devolve o nome do artista da música mais reproduzida em todos os álbuns.
+     *
+     * @return Nome do artista da música mais reproduzida ou null se não houver músicas
+     */
     public String interpreteMaisOuvido(){
         
         Musica maisOuvida = null;
@@ -560,6 +795,13 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     }
     
     //3
+    /**
+     * Devolve o nome do utilizador mais ativo no sistema, considerando o histórico de reprodução.
+     *
+     * @param inicio Data de início do período a considerar (null para sem limite inferior)
+     * @param fim Data de fim do período a considerar (null para sem limite superior)
+     * @return Nome do utilizador mais ativo ou null se não houver utilizadores
+     */
     public String utilizadorMaisAtivo(LocalDate inicio, LocalDate fim) {
         return utilizadores.values().stream()
             .map(u -> Map.entry(u.getNome(), (int) u.getHistorico().stream()
@@ -572,6 +814,11 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     }
 
     //4
+    /**
+     * Devolve o nome do utilizador com mais pontos acumulados no sistema.
+     *
+     * @return Nome do utilizador com mais pontos ou null se não houver utilizadores
+     */
     public String utilizadorMaisPontos(){
 
         Utilizador maisPontos = null;
@@ -587,6 +834,11 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     }
 
     //5
+    /**
+     * Devolve o género da música mais reproduzida em todos os álbuns.
+     *
+     * @return Género da música mais reproduzida ou null se não houver músicas
+     */
     public String generoMaisOuvido(){
         
         Musica maisOuvida = null;
@@ -604,11 +856,21 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     }
 
     //6
+    /**
+     * Devolve o número total de playlists registadas no sistema.
+     *
+     * @return Número total de playlists
+     */
     public int numeroDePlaylists() {
         return playlists.size();
     }
 
     //7
+    /**
+     * Devolve o nome do utilizador com mais playlists privadas.
+     *
+     * @return Nome do utilizador com mais playlists ou null se não houver utilizadores
+     */
     public String utilizadorMaisPlaylists() {
         Utilizador maisPlaylists = null;
         int max = -1;
