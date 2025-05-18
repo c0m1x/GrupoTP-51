@@ -1,5 +1,5 @@
 package model;
-import Data.DadosData;
+import Data.*;
 import exceptions.*;
 import java.io.Serializable;
 import java.time.LocalDate;
@@ -21,7 +21,6 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         try {
             this.utilizadores = DadosData.carregarDeFicheiroBinario(FICHEIRO_UTILIZADORES);
             this.notificarObservers("MAIN:Utilizadores carregados com sucesso");
-            System.out.println("User carregados");
         } catch (ErroCarregarFicheiroException e) {
             this.utilizadores = new HashMap<>();
         }
@@ -29,7 +28,6 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         try {
             this.albuns = DadosData.carregarDeFicheiroBinario(FICHEIRO_ALBUNS);
             this.notificarObservers("MAIN:Albuns carregados com sucesso");
-            System.out.println("Albuns carregados");
         } catch (ErroCarregarFicheiroException e) {
             this.albuns = new HashMap<>();
         }
@@ -37,7 +35,6 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         try {
             this.playlists = DadosData.carregarDeFicheiroBinario(FICHEIRO_PLAYLISTS);
             this.notificarObservers("MAIN:Playlists carregadas com sucesso");
-            System.out.println("Playlists carregados");
         } catch (ErroCarregarFicheiroException e) {
             this.playlists = new HashMap<>();
         }
@@ -54,25 +51,6 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         } else {
             throw new UtilizadorNaoExisteException("Utilizador não encontrado.");
         }
-    }
-
-
-    public void logout() {
-        this.UtilizadorAtual = null;
-    }
-
-    public boolean isSessaoAtiva() {
-        return this.UtilizadorAtual != null;
-    }
-
-    public String getEmailUtilizadorAtual() {
-        if (UtilizadorAtual == null) return null;
-        return UtilizadorAtual.getEmail();
-    }
-
-    public PlanoSubscricao getPlanoUtilizadorAtual() {
-        if (UtilizadorAtual == null) return null;
-        return UtilizadorAtual.getPlano();
     }
 
     // Utilizadores
@@ -134,8 +112,8 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         return this.UtilizadorAtual.clone(); 
     }
     
-    public int getPontosUtilizadorAtual() {
-        if (UtilizadorAtual == null) throw new IllegalStateException("Nenhum utilizador com sessão iniciada.");
+    public int getPontosUtilizadorAtual() throws UtilizadorNaoExisteException{
+        if (UtilizadorAtual == null) throw new UtilizadorNaoExisteException ("Nenhum utilizador com sessão iniciada.");
         return UtilizadorAtual.getPlano().getPontos();
     }
     
@@ -183,12 +161,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         Musica musicaBase = new Musica(nome, artista, nomeEditora, letra, notas, genero, duracao);
 
         if (isExplicita) {
-            return new Musica(nome, artista, nomeEditora, letra, notas, genero, duracao) {
-                @Override
-                public String toString() {
-                    return super.toString() + "AVISO: Esta música contém conteúdo explícito\n";
-                }
-            };
+            return new Musica(nome, artista, nomeEditora, letra, notas, genero, duracao);
         }
 
         return musicaBase;
@@ -210,7 +183,6 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
               .append(" | Artista: ").append(a.getArtista())
               .append(" | ").append(a.getMusicas().size()).append(" música(s)\n");
     
-            // Listar músicas do álbum com número de reproduções
             for (Musica m : a.getMusicas()) {
                 sb.append("    • ").append(m.getNome())
                   .append(" |Artista: ").append(m.getArtista())
@@ -224,15 +196,10 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     }
     
 
-    
-
     public Album procurarAlbum(String nome) {
         return albuns.get(nome);
     }
 
-    public void removerAlbum(String nome) {
-        albuns.remove(nome);
-    }
 
     public Musica procurarMusica(String nomeAlbum, String nomeMusica) throws AlbumNaoExisteException, MusicaNaoExisteException {
         Album album = albuns.get(nomeAlbum);
@@ -242,7 +209,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
 
         for (Musica m : album.getMusicas()) {
             if (m.getNome().equalsIgnoreCase(nomeMusica)) {
-                return m.clone(); // devolvemos clone para manter encapsulamento
+                return m; 
             }
         }
 
@@ -250,7 +217,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     }
 
     public void adicionarAlbumABiblioteca(String nomeAlbum)throws AlbumNaoExisteException,
-    PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException,ErroGuardarFicheiroException{
+    PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException,ErroGuardarFicheiroException,AlbumExisteException{
         
         Album a = albuns.get(nomeAlbum);
         
@@ -272,7 +239,8 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
 
     public void criarPlaylist(String nome, List<String> dadosMusicas, boolean publica)
             throws PlanoSoPermiteCriarPlaylistsPrivadasException,
-                   AlbumNaoExisteException, MusicaNaoExisteException , ErroGuardarFicheiroException{
+                   AlbumNaoExisteException, MusicaNaoExisteException , ErroGuardarFicheiroException,PlaylistErroException,
+                   PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException{
 
         List<Musica> musicas = new ArrayList<>();
 
@@ -311,7 +279,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         List<Musica> musicas = new ArrayList<>();
 
         for (List<String> ref : musicasRef) {
-            if (ref.size() < 2) continue; // Proteção extra
+            if (ref.size() < 2) continue; 
 
             String nomeAlbum = ref.get(0);
             String tituloMusica = ref.get(1);
@@ -347,55 +315,56 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     }
     
 
-    public void listarPlaylistsPrivadas() {
+    public void listarBiblioteca() {
         if (UtilizadorAtual == null) {
-            System.out.println("❌ Utilizador não encontrado.");
+            notificarObservers("Utilizador não encontrado.");
             return;
         }
-    
         List<Playlist> priv = UtilizadorAtual.getPlaylistsPrivadas();
-        List<Album> albuns = UtilizadorAtual.getAlbunsPrivados(); // Supõe-se que este método exista
+        List<Album> albuns = UtilizadorAtual.getAlbunsPrivados();
+        PlaylistFavoritos fav = UtilizadorAtual.getFavoritos();
     
         boolean temPlaylists = !priv.isEmpty();
         boolean temAlbuns = !albuns.isEmpty();
+        boolean temFavoritos = fav != null && !fav.getMusicas().isEmpty();
     
-        System.out.println("\n🎵 Biblioteca pessoal de " + UtilizadorAtual.getNome() + ":");
+        StringBuilder sb = new StringBuilder();
+        sb.append("Biblioteca pessoal de ").append(UtilizadorAtual.getNome()).append(":\n");
     
-        // Listar playlists privadas
         if (temPlaylists) {
-            System.out.println("\n📋 Playlists privadas:");
+            sb.append("\nPlaylists privadas:\n");
             for (Playlist p : priv) {
-                System.out.println("- " + p.getNome() + " (" + p.getMusicas().size() + " músicas)");
+                sb.append("- ").append(p.getNome())
+                  .append(" (").append(p.getMusicas().size()).append(" músicas)\n");
             }
         }
     
-        // Adicionar favoritos, se existirem
-        PlaylistFavoritos fav = UtilizadorAtual.getFavoritos();
-        if (fav != null && !fav.getMusicas().isEmpty()) {
-            System.out.println("- Favoritos (" + fav.getMusicas().size() + " músicas)");
+        if (temFavoritos) {
+            sb.append("- Favoritos (").append(fav.getMusicas().size()).append(" músicas)\n");
         }
     
-        if (!temPlaylists && (fav == null || fav.getMusicas().isEmpty())) {
-            System.out.println("ℹ️ O utilizador não tem playlists privadas.");
+        if (!temPlaylists && !temFavoritos) {
+            sb.append("\nℹ️ O utilizador não tem playlists privadas.\n");
         }
     
-        // Listar álbuns pessoais
         if (temAlbuns) {
-            System.out.println("\n💿 Álbuns pessoais:");
+            sb.append("\nÁlbuns pessoais:\n");
             for (Album a : albuns) {
-                System.out.println("- " + a.getNome() + " (" + a.getMusicas().size() + " músicas)");
+                sb.append("- ").append(a.getNome())
+                  .append(" (").append(a.getMusicas().size()).append(" músicas)\n");
             }
+        } else {
+            sb.append("\nO utilizador não tem álbuns pessoais.\n");
         }
     
-        if (!temAlbuns) {
-            System.out.println("\nℹ️ O utilizador não tem álbuns pessoais.");
-        }
+        notificarObservers("USER:" + sb.toString());
     }
+    
     
     
 
     public void adicionarPlaylistDoSistemaAoUtilizador(String nomePlaylist) throws PlaylistNaoExisteException,
-    PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException,ErroGuardarFicheiroException{
+    PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException,ErroGuardarFicheiroException,PlaylistErroException{
         
         Playlist p = playlists.get(nomePlaylist);
         
@@ -417,7 +386,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
     
         if (UtilizadorAtual != null) {
             if ("Favoritos".equalsIgnoreCase(nome)) {
-                return UtilizadorAtual.getFavoritos(); // Adiciona essa verificação
+                return UtilizadorAtual.getFavoritos();
             }
     
             for (Playlist p : UtilizadorAtual.getPlaylistsPrivadas()) {
@@ -457,11 +426,7 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         if (UtilizadorAtual == null || musica == null) return;
     
         PlaylistFavoritos favoritos = UtilizadorAtual.getFavoritos();
-    
-        System.out.println("DEBUG: Música atual = " + musica.getNome());
-        for (Musica m : favoritos.getMusicas()) {
-            System.out.println("DEBUG: Na playlist = " + m.getNome() + " | Igual? " + m.equals(musica));
-        }
+
 
         if (favoritos.getMusicas().contains(musica)) {
             favoritos.removerMusica(musica);
@@ -475,8 +440,6 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         guardarUtilizadores();
     }
     
-
-        
 
     public Musica getMusicaAtual() {
         return conteudoEmReproducao != null ? conteudoEmReproducao.getMusicaAtual() : null;
@@ -492,7 +455,8 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
             conteudoEmReproducao.retroceder(UtilizadorAtual);
     }
 
-    public void iniciarReproducao(String tipo, String id, String modo) {
+    public void iniciarReproducao(String tipo, String id, String modo) throws AlbumNaoExisteException,
+    PlaylistNaoExisteException,MusicaNaoExisteException{
         if (UtilizadorAtual == null)
             throw new IllegalStateException("Nenhum utilizador com sessão ativa.");
     
@@ -500,15 +464,15 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
         switch (tipo.toLowerCase()) {
             case "album" -> {
                 conteudo = procurarAlbum(id);
-                if (conteudo == null) throw new IllegalArgumentException("Álbum não encontrado: " + id);
+                if (conteudo == null) throw new AlbumNaoExisteException ("Álbum não encontrado: " + id);
             }
             case "playlist" -> {
                 conteudo = procurarPlaylist(id);
-                if (conteudo == null) throw new IllegalArgumentException("Playlist não encontrada: " + id);
+                if (conteudo == null) throw new PlaylistNaoExisteException("Playlist não encontrada: " + id);
             }
             case "musica" -> {
                 Musica m = procurarMusicaEmTodosAlbuns(id);
-                if (m == null) throw new IllegalArgumentException("Música não encontrada: " + id);
+                if (m == null) throw new MusicaNaoExisteException("Música não encontrada: " + id);
                 conteudo = new Playlist("Música única: " + id, List.of(m));
             }
             default -> throw new IllegalArgumentException("Tipo de conteúdo inválido: " + tipo);
@@ -520,7 +484,6 @@ public class SpotifUMFacade extends ObservableM implements Serializable {
             conteudo.reproduzirNormal(UtilizadorAtual);
         }
     
-        // Guarda o conteúdo em reprodução no estado do utilizador ou da fachada
         this.conteudoEmReproducao = conteudo;
     }
 

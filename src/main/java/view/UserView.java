@@ -27,42 +27,48 @@ public class UserView implements ObserverM {
     public void update(ObservableM source, Object dados) {
         if (!(dados instanceof String msg)) return;
 
+        if (source != controlador) return;
+
         switch (msg) {
             case "PEDIR_DADOS_CRIAR_PLAYLIST" -> {
                 try {
                     menuCriarPlaylist();
                 } catch (ErroGuardarFicheiroException e) {
-                    System.out.println("Erro ao guardar a playlist");
+                    System.out.println("Erro ao guardar a playlist: " + e.getMessage());
                 }
             }
-            case "PEDIR_DADOS_REPRODUZIR" ->{
-                try{
+            case "PEDIR_DADOS_REPRODUZIR" -> {
+                try {
                     menuReproducao();
+                } catch (ErroGuardarFicheiroException e) {
+                    System.out.println("Erro na reprodução: " + e.getMessage());
                 }
-                catch (ErroGuardarFicheiroException e){
-                    System.out.println(msg);
-                }
-            } 
+            }
             case "PEDIR_DADOS_ADICIONAR_PLAYLIST" -> {
                 try {
                     menuAdicionarPlaylistSistema();
                 } catch (ErroGuardarFicheiroException e) {
-                    System.out.println("Erro ao guardar a playlist");
+                    System.out.println("Erro ao guardar a playlist: " + e.getMessage());
                 }
             }
             case "PEDIR_DADOS_ADICIONAR_ALBUM" -> {
                 try {
                     menuAdicionarAlbumSistema();
                 } catch (ErroGuardarFicheiroException e) {
-                    System.out.println("Erro ao guardar a playlist");
+                    System.out.println("Erro ao guardar o album: " + e.getMessage());
                 }
             }
-            case "LISTAR_PLAYLISTS_PRIVADAS" -> controlador.listarPlaylistsPrivadas();
+            case "LISTAR_BIBLIOTECA" -> controlador.listarBiblioteca();
             case "SAIR_USER" -> System.out.println(" A voltar ao menu principal...");
             case "OPCAO_INVALIDA_USER" -> System.out.println(" Opção inválida. Tente novamente.");
-            default -> System.out.println(msg); 
+            default -> {
+                // Processamos mensagens que não são comandos como mensagens para exibir
+                if (!msg.startsWith("PEDIR_") && !msg.startsWith("REPRODUCAO_"))
+                    System.out.println(msg);
+            }
         }
     }
+
 
     // ---------- MENUS PRINCIPAIS ----------
     private static String mostrarMenuUtilizador() {
@@ -70,7 +76,7 @@ public class UserView implements ObserverM {
         System.out.println("1. Criar playlist");
         System.out.println("2. Reproduzir conteúdo");
         System.out.println("3. Gerar playlist automática");
-        System.out.println("4. Listar Playlists do Utilizador");
+        System.out.println("4. Listar Biblioteca do Utilizador");
         System.out.println("5. Adicionar Playlist à biblioteca");
         System.out.println("6. Adicionar Album à biblioteca");
         System.out.println("7. Ver pontos acumulados");

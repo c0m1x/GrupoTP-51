@@ -2,6 +2,10 @@ package model;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import exceptions.AlbumExisteException;
+import exceptions.PlaylistErroException;
+
 import java.io.Serializable;
 
 public class Biblioteca implements Serializable {
@@ -51,19 +55,19 @@ public class Biblioteca implements Serializable {
         }
     }
 
-    public void adicionarPlaylist(Playlist p) {
+    public void adicionarPlaylist(Playlist p) throws PlaylistErroException{
         for (Playlist existente : this.playlists) {
             if (existente.getNome().equals(p.getNome())) {
-                throw new IllegalArgumentException("Playlist já existe na biblioteca.");
+                throw new PlaylistErroException ("Playlist já existe na biblioteca.");
             }
         }
         this.playlists.add(p.clone());
     }
 
-    public void adicionarAlbum(Album a) {
+    public void adicionarAlbum(Album a) throws AlbumExisteException{
         for (Album existente : this.albuns) {
             if (existente.getNome().equals(a.getNome())) {
-                throw new IllegalArgumentException("Álbum já existe na biblioteca.");
+                throw new AlbumExisteException ("Álbum já existe na biblioteca.");
             }
         }
         this.albuns.add(a.clone());

@@ -61,7 +61,7 @@ public class AdminView implements ObserverM {
                 default -> {
                     String content = msg;
                     if (msg.startsWith("MAIN:") || msg.startsWith("ADMIN:") || msg.startsWith("USER:")) {
-                        content = msg.substring(msg.indexOf(":") + 1); // tira o prefixo
+                        content = msg.substring(msg.indexOf(":") + 1); 
                     }
                 
                     if (content.startsWith("\nLista de utilizadores") ||

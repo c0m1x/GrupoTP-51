@@ -3,6 +3,8 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import exceptions.*;
+
 
 public class Utilizador implements Serializable {
     private String nome;
@@ -104,21 +106,6 @@ public class Utilizador implements Serializable {
         this.biblioteca = biblioteca.clone();
     }
 
-    public void setPlaylistsPrivadas(List<Playlist> playlistsPrivadas) {
-        Biblioteca novaBiblioteca = new Biblioteca();
-        novaBiblioteca.setFavoritos(this.biblioteca.getFavoritos());
-        
-        for (Playlist p : playlistsPrivadas) {
-            novaBiblioteca.adicionarPlaylist(p.clone());
-        }
-        
-        for (Album a : this.biblioteca.getAlbuns()) {
-            novaBiblioteca.adicionarAlbum(a);
-        }
-        
-        this.biblioteca = novaBiblioteca;
-    }
-
     public void setHistorico(List<Historico> historico) {
         this.historico = new ArrayList<>();
         for (Historico h : historico) {
@@ -173,15 +160,14 @@ public class Utilizador implements Serializable {
         return !isFree();
     }
 
-    public void adicionarPlaylist(Playlist p) {
+    public void adicionarPlaylist(Playlist p) throws PlaylistErroException,PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException{
         if (!podeCriarPlaylist()) {
-            throw new IllegalStateException("Utilizadores com plano Free não podem criar playlists.");
+            throw new PlanoNaoPermiteAdicionarPlaylistsDoSistemaAoUserException("Utilizadores com plano Free não podem criar playlists.");
         }
-        
         this.biblioteca.adicionarPlaylist(p);
     }
 
-    public void adicionarAlbum(Album a) {
+    public void adicionarAlbum(Album a) throws AlbumExisteException{
         this.biblioteca.adicionarAlbum(a);
     }
 }
