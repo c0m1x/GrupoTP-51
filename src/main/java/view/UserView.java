@@ -97,11 +97,10 @@ public class UserView implements ObserverM {
         System.out.println("\nMenu Utilizador:");
         System.out.println("1. Criar playlist");
         System.out.println("2. Reproduzir conteúdo");
-        System.out.println("3. Gerar playlist automática");
-        System.out.println("4. Listar Biblioteca do Utilizador");
-        System.out.println("5. Adicionar Playlist à biblioteca");
-        System.out.println("6. Adicionar Album à biblioteca");
-        System.out.println("7. Ver pontos acumulados");
+        System.out.println("3. Listar Biblioteca do Utilizador");
+        System.out.println("4. Adicionar Playlist à biblioteca");
+        System.out.println("5. Adicionar Album à biblioteca");
+        System.out.println("6. Ver pontos acumulados");
         System.out.println("0. Voltar");
         System.out.print("Escolha uma opção: ");
         return scanner.nextLine();
