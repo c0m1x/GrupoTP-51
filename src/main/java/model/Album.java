@@ -1,7 +1,7 @@
 package model;
+
 import java.io.Serializable;
 import java.util.*;
-
 
 public class Album implements Playable, Serializable {
     private static final long serialVersionUID = 1L;
@@ -12,7 +12,9 @@ public class Album implements Playable, Serializable {
     private int indiceAtual;
     private boolean modoAleatorio;
 
-
+    /**
+     * Construtor padrão que inicializa um álbum vazio.
+     */
     public Album() {
         this.nome = "";
         this.artista = "";
@@ -21,6 +23,13 @@ public class Album implements Playable, Serializable {
         this.modoAleatorio = false;
     }
 
+    /**
+     * Construtor que inicializa o álbum com nome, artista e lista de músicas.
+     *
+     * @param nome Nome do álbum.
+     * @param artista Nome do artista.
+     * @param musicas Lista de músicas do álbum.
+     */
     public Album(String nome, String artista, List<Musica> musicas) {
         this.nome = nome;
         this.artista = artista;
@@ -29,6 +38,11 @@ public class Album implements Playable, Serializable {
         this.modoAleatorio = false;
     }
 
+    /**
+     * Construtor de cópia que cria uma nova instância baseada em outro álbum.
+     *
+     * @param umAlbum Álbum a ser copiado.
+     */
     public Album (Album umAlbum){
         this.nome = umAlbum.getNome();
         this.artista=umAlbum.getArtista();
@@ -37,23 +51,47 @@ public class Album implements Playable, Serializable {
         this.modoAleatorio = umAlbum.modoAleatorio;
     }
 
+    /**
+     * Retorna o nome do álbum.
+     *
+     * @return Nome do álbum.
+     */
     public String getNome() {
         return nome;
     }
 
+    /**
+     * Define o nome do álbum.
+     *
+     * @param nome Novo nome do álbum.
+     */
     public void setNome(String nome) {
         this.nome = nome;
     }
 
+    /**
+     * Retorna o nome do artista do álbum.
+     *
+     * @return Nome do artista.
+     */
     public String getArtista() {
         return artista;
     }
 
+    /**
+     * Define o nome do artista do álbum.
+     *
+     * @param artista Novo nome do artista.
+     */
     public void setArtista(String artista) {
         this.artista = artista;
     }
 
-
+    /**
+     * Retorna uma cópia da lista de músicas do álbum.
+     *
+     * @return Lista das músicas.
+     */
     public List<Musica> getMusicas() {
         List<Musica> res = new ArrayList<>();
         for(Musica m : this.musicas) {
@@ -62,18 +100,32 @@ public class Album implements Playable, Serializable {
         return res;
     }
 
+    /**
+     * Define a lista de músicas do álbum e reinicia o índice atual.
+     *
+     * @param musicas Nova lista de músicas.
+     */
     public void setMusicas(List<Musica> musicas) {
         this.musicas = new ArrayList<>();
         for(Musica m : musicas) this.musicas.add(m);
         this.indiceAtual = 0;
     }
- 
 
+    /**
+     * Cria e retorna uma cópia do álbum atual.
+     *
+     * @return Uma nova instância (clone) do álbum.
+     */
     public Album clone(){
         return new Album(this);
     }
 
-
+    /**
+     * Compara o álbum atual com outro objeto para verificar igualdade.
+     *
+     * @param o Objeto a comparar.
+     * @return true se forem iguais; caso contrário, false.
+     */
     public boolean equals(Object o) {
         if (o == this) return true;
         if (o == null || o.getClass() != this.getClass()) return false;
@@ -82,7 +134,11 @@ public class Album implements Playable, Serializable {
                this.musicas.equals(a.getMusicas());
     }
 
-
+    /**
+     * Retorna a representação em string do álbum, incluindo suas músicas.
+     *
+     * @return String descritiva do álbum.
+     */
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
@@ -95,11 +151,15 @@ public class Album implements Playable, Serializable {
         sb.append("]");
         return sb.toString();
     }
-    
-    
 
     // Métodos do Playable
 
+    /**
+     * Reproduz o álbum sequencialmente do início ao fim para um utilizador,
+     * registando reproduções e adicionando músicas ao histórico do utilizador.
+     *
+     * @param utilizador Utilizador que está a ouvir o álbum.
+     */
     public void reproduzirNormal(Utilizador utilizador) {
         this.indiceAtual = 0;
         this.modoAleatorio = false;
@@ -111,6 +171,12 @@ public class Album implements Playable, Serializable {
         }
     }
 
+    /**
+     * Reproduz uma música aleatória do álbum para um utilizador,
+     * registando a reprodução e adicionando a música ao histórico do utilizador.
+     *
+     * @param utilizador Utilizador que está a ouvir o álbum.
+     */
     public void reproduzirAleatorio(Utilizador utilizador) {
         this.modoAleatorio = true;
         this.indiceAtual = new Random().nextInt(musicas.size());
@@ -121,6 +187,12 @@ public class Album implements Playable, Serializable {
         utilizador.adicionarAoHistorico(musica.getNome());
     }
 
+    /**
+     * Avança para a próxima música no álbum, considerando o modo aleatório,
+     * apenas se o utilizador não for do plano gratuito.
+     *
+     * @param utilizador Utilizador que está a ouvir o álbum.
+     */
     public void avancar(Utilizador utilizador) {
         if (!utilizador.isFree()) {
     
@@ -139,8 +211,13 @@ public class Album implements Playable, Serializable {
             }
         }
     }
-    
-    
+
+    /**
+     * Retrocede para a música anterior no álbum, se não estiver em modo aleatório,
+     * apenas se o utilizador não for do plano gratuito.
+     *
+     * @param utilizador Utilizador que está a ouvir o álbum.
+     */
     public void retroceder(Utilizador utilizador) {
         if (!utilizador.isFree()) {
             if (!modoAleatorio && indiceAtual > 0) {
@@ -148,11 +225,14 @@ public class Album implements Playable, Serializable {
             }
         }
     }
-    
+
+    /**
+     * Obtém a música atualmente selecionada no álbum.
+     *
+     * @return Música atual, ou null se a lista de músicas estiver vazia.
+     */
     public Musica getMusicaAtual() {
         if (musicas.isEmpty()) return null;
         return musicas.get(indiceAtual);
     }
 }
-
-
