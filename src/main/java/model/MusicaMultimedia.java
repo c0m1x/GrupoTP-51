@@ -64,24 +64,6 @@ public class MusicaMultimedia extends Musica implements MusicaExplicita {
         this.videoUrl = videoUrl;
     }
 
-    /**
-     * Retorna o aviso de conteúdo explícito.
-     * 
-     * @return String com o aviso
-     */
-    public String getAvisoConteudoExplicito() {
-        return "AVISO: Esta música contém conteúdo explícito";
-    }
-    
-    /**
-     * Verifica se o conteúdo é adequado para menores.
-     * Como implementa MusicaExplicita, não é adequado para menores.
-     * 
-     * @return false
-     */
-    public boolean adequadoParaMenores() {
-        return false;
-    }
 
     /**
      * Cria e retorna uma cópia do objeto.
@@ -117,7 +99,6 @@ public class MusicaMultimedia extends Musica implements MusicaExplicita {
     public String toString() {
         StringBuilder sb = new StringBuilder(super.toString());
         sb.append("URL do Vídeo: ").append(this.videoUrl).append("\n");
-        sb.append(getAvisoConteudoExplicito()).append("\n");
         return sb.toString();
     }
 }

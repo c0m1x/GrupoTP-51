@@ -141,15 +141,13 @@ public class Album implements Playable, Serializable {
     }
     
     
-        public void retroceder(Utilizador utilizador) {
-            if (!utilizador.isFree()) {
-                if (!modoAleatorio && indiceAtual > 0) {
-                    indiceAtual--;
-                }
-            } else {
-                System.out.println("⚠️ Não tem permissão para retroceder nesta playlist.");
+    public void retroceder(Utilizador utilizador) {
+        if (!utilizador.isFree()) {
+            if (!modoAleatorio && indiceAtual > 0) {
+                indiceAtual--;
             }
         }
+    }
     
     public Musica getMusicaAtual() {
         if (musicas.isEmpty()) return null;

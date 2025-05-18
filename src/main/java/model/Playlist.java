@@ -103,9 +103,9 @@ public class Playlist implements Playable, Serializable {
 
     public void reproduzirAleatorio(Utilizador utilizador) {
         if (getMusicas().isEmpty()) {
-            System.out.println("⚠️ Não há músicas para reproduzir.");
             return;
         }
+        
         this.modoAleatorio = true;
         this.indiceAtual = new Random().nextInt(musicas.size());
     
@@ -141,8 +141,6 @@ public class Playlist implements Playable, Serializable {
             if (!modoAleatorio && indiceAtual > 0) {
                 indiceAtual--;
             }
-        } else {
-            System.out.println("⚠️ Não tem permissão para retroceder nesta playlist.");
         }
     }
 
